@@ -1,0 +1,16 @@
+// Cartão base: superfície com cantos arredondados, borda sutil
+// e sombra suave — elemento central da linguagem visual.
+
+import { Colors } from "../theme/colors.slint";
+import { Spacing } from "../theme/spacing.slint";
+
+export component Card inherits Rectangle {
+    border-radius: Spacing.radius-lg;
+    background: Colors.surface;
+    border-width: 1px;
+    border-color: Colors.border;
+    drop-shadow-blur: 14px;
+    drop-shadow-color: rgba(23, 30, 54, 0.06);
+
+    @children
+}

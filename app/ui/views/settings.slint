@@ -1,0 +1,92 @@
+// Tela de configurações.
+// Fase 1: alternância funcional entre tema claro e escuro.
+// Fases seguintes: idiomas, painéis, pesquisa, histórico,
+// descoberta e preferências de inicialização.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { Card } from "../components/card.slint";
+import { ScrollView, Switch } from "std-widgets.slint";
+
+export component SettingsView inherits Rectangle {
+    background: transparent;
+
+    ScrollView {
+        VerticalLayout {
+            padding: Spacing.spacing-xl;
+            padding-left: Spacing.spacing-2xl;
+            padding-right: Spacing.spacing-2xl;
+            spacing: Spacing.spacing-lg;
+            alignment: start;
+
+            Text {
+                text: "Configurações";
+                font-size: Typography.font-display;
+                font-weight: 700;
+                color: Colors.text;
+            }
+
+            Card {
+                VerticalLayout {
+                    padding: Spacing.spacing-lg;
+                    spacing: Spacing.spacing-md;
+
+                    Text {
+                        text: "Aparência";
+                        font-size: Typography.font-lg;
+                        font-weight: 600;
+                        color: Colors.text;
+                    }
+
+                    HorizontalLayout {
+                        spacing: Spacing.spacing-lg;
+
+                        VerticalLayout {
+                            spacing: Spacing.spacing-xs;
+
+                            Text {
+                                text: "Tema escuro";
+                                font-size: Typography.font-md;
+                                color: Colors.text;
+                            }
+
+                            Text {
+                                text: "Alterna entre os temas claro e escuro do aplicativo.";
+                                font-size: Typography.font-sm;
+                                color: Colors.text-secondary;
+                            }
+                        }
+
+                        Rectangle { horizontal-stretch: 1; }
+
+                        Switch {
+                            checked <=> Colors.dark-mode;
+                        }
+                    }
+                }
+            }
+
+            Card {
+                VerticalLayout {
+                    padding: Spacing.spacing-lg;
+                    spacing: Spacing.spacing-sm;
+
+                    Text {
+                        text: "Outras categorias";
+                        font-size: Typography.font-lg;
+                        font-weight: 600;
+                        color: Colors.text;
+                    }
+
+                    Text {
+                        text: "Idiomas e pacotes, painéis paralelos, preferências de pesquisa, histórico, descoberta de palavras e inicialização serão configuráveis nas fases seguintes do desenvolvimento.";
+                        font-size: Typography.font-sm;
+                        color: Colors.text-secondary;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+    }
+}

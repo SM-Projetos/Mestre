@@ -1,0 +1,58 @@
+// Campo de pesquisa da barra superior.
+// Ao pressionar Enter, registra a consulta e abre a tela de pesquisa.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState, View } from "../state.slint";
+import { IconSearch } from "icons.slint";
+
+export component SearchBar inherits Rectangle {
+    height: 38px;
+    min-width: 260px;
+    border-radius: Spacing.radius-full;
+    background: Colors.surface-alt;
+    border-width: 1px;
+    border-color: input.has-focus ? Colors.accent : Colors.border;
+    animate border-color { duration: 120ms; }
+
+    area := TouchArea {
+        clicked => { input.focus(); }
+    }
+
+    HorizontalLayout {
+        padding-left: Spacing.spacing-lg;
+        padding-right: Spacing.spacing-lg;
+        spacing: Spacing.spacing-md;
+
+        IconSearch {
+            width: 16px;
+            height: 16px;
+            stroke: input.has-focus ? Colors.accent : Colors.text-tertiary;
+        }
+
+        field := Rectangle {
+            horizontal-stretch: 1;
+            clip: true;
+
+            input := TextInput {
+                width: 100%;
+                font-size: Typography.font-md;
+                color: Colors.text;
+                vertical-alignment: center;
+
+                accepted => {
+                    AppState.search-query = input.text;
+                    AppState.open-view(View.search);
+                }
+            }
+
+            if input.text == "" : Text {
+                text: "Pesquisar palavras e expressões…";
+                font-size: Typography.font-md;
+                color: Colors.text-tertiary;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

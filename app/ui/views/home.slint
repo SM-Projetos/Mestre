@@ -1,0 +1,128 @@
+// Tela inicial — "Descobrir palavras".
+// Fase 1: estrutura visual com as quatro seções planejadas.
+// Fase 4: conteúdo real das seções (palavra do dia, pouco conhecidas,
+// curiosas e expressão popular), com atualização independente.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { Card } from "../components/card.slint";
+import { ScrollView } from "std-widgets.slint";
+
+component SectionCard inherits Card {
+    in property <string> section-title;
+    in property <string> note;
+    in property <color> marker-color;
+
+    height: 170px;
+
+    VerticalLayout {
+        padding: Spacing.spacing-lg;
+        spacing: Spacing.spacing-md;
+
+        HorizontalLayout {
+            spacing: Spacing.spacing-sm;
+
+            Rectangle {
+                width: 10px;
+                height: 10px;
+                y: 4px;
+                border-radius: 5px;
+                background: root.marker-color;
+            }
+
+            Text {
+                text: root.section-title;
+                font-size: Typography.font-lg;
+                font-weight: 600;
+                color: Colors.text;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+        }
+
+        Text {
+            text: root.note;
+            font-size: Typography.font-sm;
+            color: Colors.text-secondary;
+            wrap: word-wrap;
+            vertical-stretch: 1;
+        }
+
+        Rectangle {
+            height: 26px;
+            border-radius: Spacing.radius-full;
+            background: Colors.surface-alt;
+
+            HorizontalLayout {
+                padding-left: Spacing.spacing-md;
+                padding-right: Spacing.spacing-md;
+
+                Text {
+                    text: "Disponível na Fase 4";
+                    font-size: Typography.font-xs;
+                    color: Colors.text-tertiary;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+export component HomeView inherits Rectangle {
+    background: transparent;
+
+    ScrollView {
+        VerticalLayout {
+            padding: Spacing.spacing-xl;
+            padding-left: Spacing.spacing-2xl;
+            padding-right: Spacing.spacing-2xl;
+            spacing: Spacing.spacing-lg;
+            alignment: start;
+
+            Text {
+                text: "Descobrir palavras";
+                font-size: Typography.font-display;
+                font-weight: 700;
+                color: Colors.text;
+            }
+
+            Text {
+                text: "Uma seleção diária para alimentar a sua curiosidade linguística.";
+                font-size: Typography.font-md;
+                color: Colors.text-secondary;
+            }
+
+            // Palavra do dia — destaque da página
+            SectionCard {
+                section-title: "Palavra do dia";
+                marker-color: Colors.accent;
+                note: "Um verbete em destaque, renovado uma vez por dia com separação silábica, pronúncia, definição e exemplo de uso.";
+            }
+
+            HorizontalLayout {
+                spacing: Spacing.spacing-lg;
+
+                SectionCard {
+                    horizontal-stretch: 1;
+                    section-title: "Palavras pouco conhecidas";
+                    marker-color: Colors.lilac;
+                    note: "Vocabulário raro, erudito e regional — três palavras por vez, com verbetes completos.";
+                }
+
+                SectionCard {
+                    horizontal-stretch: 1;
+                    section-title: "Palavras curiosas";
+                    marker-color: Colors.lilac;
+                    note: "Etimologias documentadas, significados surpreendentes e particularidades da língua.";
+                }
+            }
+
+            SectionCard {
+                section-title: "Expressão popular";
+                marker-color: Colors.accent;
+                note: "Expressões idiomáticas e coloquiais com significado resumido, exemplo e região de uso.";
+            }
+        }
+    }
+}

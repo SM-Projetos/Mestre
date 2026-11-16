@@ -1,0 +1,15 @@
+// Tela do dicionário.
+// Fase 3: navegação pelo acervo por letra e verbetes detalhados
+// por acepção, com exemplos, sinônimos, antônimos e etimologia.
+
+import { EmptyState } from "../components/empty-state.slint";
+
+export component DictionaryView inherits Rectangle {
+    background: transparent;
+
+    EmptyState {
+        title: "Dicionário";
+        description: "Navegue pelo acervo completo do idioma, letra por letra, com verbetes detalhados por acepção.";
+        phase-note: "Fase 3";
+    }
+}

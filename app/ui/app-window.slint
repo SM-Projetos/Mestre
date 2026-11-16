@@ -1,0 +1,98 @@
+// Janela principal do Mestre.
+// Quatro regiões: sidebar, barra superior, área principal e
+// painéis auxiliares (os painéis chegam na Fase 6).
+
+import { Colors } from "theme/colors.slint";
+import { Typography } from "theme/typography.slint";
+import { Spacing } from "theme/spacing.slint";
+import { AppState, View } from "state.slint";
+import { Sidebar } from "components/sidebar.slint";
+import { SearchBar } from "components/search-bar.slint";
+import { IconSliders } from "components/icons.slint";
+import { HomeView } from "views/home.slint";
+import { SearchView } from "views/search.slint";
+import { DictionaryView } from "views/dictionary.slint";
+import { ExploreView } from "views/explore.slint";
+import { LanguagesView } from "views/languages.slint";
+import { FavoritesView } from "views/favorites.slint";
+import { HistoryView } from "views/history.slint";
+import { SettingsView } from "views/settings.slint";
+
+// Exporta o estado global para a API Rust (fases seguintes).
+export { AppState, View }
+
+export component AppWindow inherits Window {
+    title: "Mestre — Dicionário Multilíngue";
+    min-width: 960px;
+    min-height: 620px;
+    preferred-width: 1220px;
+    preferred-height: 780px;
+    background: Colors.background;
+
+    property <bool> sidebar-collapsed <=> sidebar.collapsed;
+
+    HorizontalLayout {
+
+        // 4.1 — Barra lateral
+        sidebar := Sidebar {}
+
+        VerticalLayout {
+
+            // 4.2 — Barra superior
+            Rectangle {
+                height: Spacing.topbar-height;
+                background: Colors.background;
+
+                HorizontalLayout {
+                    padding-left: Spacing.spacing-xl;
+                    padding-right: Spacing.spacing-lg;
+                    spacing: Spacing.spacing-lg;
+
+                    SearchBar {
+                        horizontal-stretch: 1;
+                        max-width: 620px;
+                    }
+
+                    settings-btn := Rectangle {
+                        width: 36px;
+                        height: 36px;
+                        border-radius: Spacing.radius-full;
+                        background: settings-btn-area.has-hover ? Colors.hover-overlay : transparent;
+
+                        settings-btn-area := TouchArea {
+                            mouse-cursor: MouseCursor.pointer;
+                            clicked => { AppState.open-view(View.settings); }
+                        }
+
+                        IconSliders {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 18px;
+                            height: 18px;
+                            stroke: settings-btn-area.has-hover ? Colors.text : Colors.text-secondary;
+                        }
+                    }
+                }
+
+                Rectangle {
+                    y: parent.height - 1px;
+                    width: 100%;
+                    height: 1px;
+                    background: Colors.border;
+                }
+            }
+
+            // 4.3 — Área principal
+            Rectangle {
+                if AppState.current-view == View.home : HomeView { }
+                if AppState.current-view == View.search : SearchView { }
+                if AppState.current-view == View.dictionary : DictionaryView { }
+                if AppState.current-view == View.explore : ExploreView { }
+                if AppState.current-view == View.languages : LanguagesView { }
+                if AppState.current-view == View.favorites : FavoritesView { }
+                if AppState.current-view == View.history : HistoryView { }
+                if AppState.current-view == View.settings : SettingsView { }
+            }
+        }
+    }
+}

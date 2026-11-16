@@ -1,0 +1,15 @@
+// Tela de gerenciamento de idiomas.
+// Fase 6: instalação individual de pacotes (pt-BR, en, es, fr, de, it),
+// verificação de versões e painéis de idiomas secundários.
+
+import { EmptyState } from "../components/empty-state.slint";
+
+export component LanguagesView inherits Rectangle {
+    background: transparent;
+
+    EmptyState {
+        title: "Idiomas";
+        description: "Instale pacotes de idiomas individualmente (pt-BR, en, es, fr, de, it) e gerencie painéis de idiomas secundários.";
+        phase-note: "Fase 6";
+    }
+}

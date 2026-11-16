@@ -1,0 +1,65 @@
+// Tela de pesquisa.
+// Fase 1: registra e exibe a consulta digitada na barra superior.
+// Fase 3: resultados com suporte a acentuação, sugestões e histórico.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState } from "../state.slint";
+import { Card } from "../components/card.slint";
+
+export component SearchView inherits Rectangle {
+    background: transparent;
+
+    VerticalLayout {
+        alignment: center;
+        padding: Spacing.spacing-2xl;
+        spacing: Spacing.spacing-md;
+
+        Text {
+            text: "Pesquisar";
+            font-size: Typography.font-display;
+            font-weight: 700;
+            color: Colors.text;
+            horizontal-alignment: center;
+        }
+
+        if AppState.search-query == "" : Text {
+            text: "Digite uma palavra ou expressão na barra superior.\nA pesquisa é executada localmente, sem internet.";
+            font-size: Typography.font-md;
+            color: Colors.text-secondary;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+
+        if AppState.search-query != "" : Card {
+            horizontal-stretch: 0;
+            vertical-stretch: 0;
+
+            VerticalLayout {
+                padding: Spacing.spacing-lg;
+                spacing: Spacing.spacing-sm;
+
+                Text {
+                    text: "Consulta registrada:";
+                    font-size: Typography.font-sm;
+                    color: Colors.text-secondary;
+                }
+
+                Text {
+                    text: AppState.search-query;
+                    font-size: Typography.font-xl;
+                    font-weight: 600;
+                    color: Colors.accent;
+                }
+
+                Text {
+                    text: "A indexação, as sugestões e a listagem de resultados chegam na Fase 3.";
+                    font-size: Typography.font-sm;
+                    color: Colors.text-tertiary;
+                    wrap: word-wrap;
+                }
+            }
+        }
+    }
+}

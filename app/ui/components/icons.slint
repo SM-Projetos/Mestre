@@ -1,0 +1,55 @@
+// Ícones vetoriais da aplicação.
+// Desenhados com Path (viewBox 24×24, traço 1.8px, sem preenchimento),
+// herdam a cor de `stroke` do contexto em que são usados.
+
+import { Colors } from "../theme/colors.slint";
+
+component IconBase inherits Path {
+    width: 20px;
+    height: 20px;
+    viewbox-width: 24;
+    viewbox-height: 24;
+    stroke-width: 1.8px;
+    stroke: Colors.text-secondary;
+}
+
+export component IconHome inherits IconBase {
+    commands: "M 3 11 L 12 3 L 21 11 M 5.5 10 L 5.5 20.5 L 18.5 20.5 L 18.5 10";
+}
+
+export component IconSearch inherits IconBase {
+    commands: "M 10.5 3.5 A 7 7 0 1 0 10.5 17.5 A 7 7 0 1 0 10.5 3.5 M 15.8 15.8 L 21 21";
+}
+
+export component IconBook inherits IconBase {
+    commands: "M 12 5.2 C 9.8 3.9 7 3.4 3.5 3.4 L 3.5 19 C 7 19 9.8 19.5 12 20.8 C 14.2 19.5 17 19 20.5 19 L 20.5 3.4 C 17 3.4 14.2 3.9 12 5.2 M 12 5.2 L 12 20.8";
+}
+
+export component IconGlobe inherits IconBase {
+    commands: "M 12 3 A 9 9 0 1 0 12 21 A 9 9 0 1 0 12 3 M 3 12 L 21 12 M 12 3 C 8.6 6.2 8.6 17.8 12 21 C 15.4 17.8 15.4 6.2 12 3";
+}
+
+export component IconCompass inherits IconBase {
+    commands: "M 12 3 A 9 9 0 1 0 12 21 A 9 9 0 1 0 12 3 M 15.8 8.2 L 13.4 13.4 L 8.2 15.8 L 10.6 10.6 Z";
+}
+
+export component IconStar inherits IconBase {
+    commands: "M 12 3.5 L 14.4 8.8 L 20.2 9.5 L 16 13.5 L 17.1 19.2 L 12 16.4 L 6.9 19.2 L 8 13.5 L 3.8 9.5 L 9.6 8.8 Z";
+}
+
+export component IconClock inherits IconBase {
+    commands: "M 12 3 A 9 9 0 1 0 12 21 A 9 9 0 1 0 12 3 M 12 7.2 L 12 12 L 15.4 14.2";
+}
+
+// Ícone de "configurações": três controles deslizantes.
+export component IconSliders inherits IconBase {
+    commands: "M 4 6.5 L 11.6 6.5 M 16.4 6.5 L 20 6.5 M 4 12 L 6.6 12 M 11.4 12 L 20 12 M 4 17.5 L 13.1 17.5 M 17.9 17.5 L 20 17.5 M 14 4.5 A 2 2 0 1 0 14 8.5 A 2 2 0 1 0 14 4.5 M 9 10 A 2 2 0 1 0 9 14 A 2 2 0 1 0 9 10 M 15.5 15.5 A 2 2 0 1 0 15.5 19.5 A 2 2 0 1 0 15.5 15.5";
+}
+
+export component IconChevronLeft inherits IconBase {
+    commands: "M 14.5 5.5 L 8 12 L 14.5 18.5";
+}
+
+export component IconChevronRight inherits IconBase {
+    commands: "M 9.5 5.5 L 16 12 L 9.5 18.5";
+}

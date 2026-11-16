@@ -1,0 +1,15 @@
+// Tela de exploração de palavras.
+// Fase 4: navegação guiada por classificações editoriais
+// (pouco conhecidas, curiosas, regionalismos, arcaísmos…).
+
+import { EmptyState } from "../components/empty-state.slint";
+
+export component ExploreView inherits Rectangle {
+    background: transparent;
+
+    EmptyState {
+        title: "Explorar palavras";
+        description: "Percorra o vocabulário por classificações editoriais: palavras pouco conhecidas, curiosas, regionalismos e mais.";
+        phase-note: "Fase 4";
+    }
+}

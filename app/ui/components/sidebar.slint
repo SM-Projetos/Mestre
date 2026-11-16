@@ -1,0 +1,142 @@
+// Barra lateral: navegação principal com recolhimento.
+// O item ativo recebe destaque com a cor de apoio do tema.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState, View } from "../state.slint";
+import { IconHome, IconSearch, IconBook, IconGlobe, IconCompass, IconStar, IconClock, IconSliders, IconChevronLeft, IconChevronRight } from "icons.slint";
+
+component NavItem inherits Rectangle {
+    in property <string> icon;
+    in property <string> label;
+    in property <View> target;
+    in property <bool> collapsed;
+
+    property <bool> is-active: AppState.current-view == root.target;
+    property <color> icon-color: is-active ? Colors.accent : Colors.text-secondary;
+
+    height: 40px;
+    border-radius: Spacing.radius-md;
+    background: is-active ? Colors.accent-soft : (area.has-hover ? Colors.hover-overlay : transparent);
+
+    area := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { AppState.open-view(root.target); }
+    }
+
+    HorizontalLayout {
+        padding-left: root.collapsed ? 0 : Spacing.spacing-md;
+        padding-right: root.collapsed ? 0 : Spacing.spacing-md;
+        spacing: Spacing.spacing-md;
+        alignment: root.collapsed ? LayoutAlignment.center : LayoutAlignment.stretch;
+
+        if root.icon == "home" : IconHome { stroke: root.icon-color; }
+        if root.icon == "search" : IconSearch { stroke: root.icon-color; }
+        if root.icon == "book" : IconBook { stroke: root.icon-color; }
+        if root.icon == "globe" : IconGlobe { stroke: root.icon-color; }
+        if root.icon == "compass" : IconCompass { stroke: root.icon-color; }
+        if root.icon == "star" : IconStar { stroke: root.icon-color; }
+        if root.icon == "clock" : IconClock { stroke: root.icon-color; }
+        if root.icon == "sliders" : IconSliders { stroke: root.icon-color; }
+
+        Text {
+            text: root.label;
+            font-size: Typography.font-md;
+            font-weight: root.is-active ? 600 : 400;
+            color: root.is-active ? Colors.accent : Colors.text-secondary;
+            vertical-alignment: center;
+            overflow: elide;
+            visible: !root.collapsed;
+        }
+    }
+}
+
+export component Sidebar inherits Rectangle {
+    in-out property <bool> collapsed: false;
+
+    background: Colors.sidebar;
+    width: root.collapsed ? Spacing.sidebar-collapsed-width : Spacing.sidebar-width;
+    animate width { duration: 160ms; easing: ease-out; }
+
+    // Borda direita sutil
+    Rectangle {
+        x: parent.width - 1px;
+        width: 1px;
+        height: 100%;
+        background: Colors.border;
+    }
+
+    VerticalLayout {
+        padding: Spacing.spacing-md;
+        spacing: Spacing.spacing-sm;
+
+        // Cabeçalho
+        HorizontalLayout {
+            height: 48px;
+            padding-left: root.collapsed ? 0 : Spacing.spacing-sm;
+            alignment: root.collapsed ? LayoutAlignment.center : LayoutAlignment.start;
+            spacing: Spacing.spacing-md;
+
+            Rectangle {
+                width: 34px;
+                height: 34px;
+                border-radius: Spacing.radius-md;
+                background: Colors.accent;
+
+                Text {
+                    text: "M";
+                    color: #ffffff;
+                    font-size: Typography.font-lg;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+
+            Text {
+                text: "Mestre";
+                font-size: Typography.font-lg;
+                font-weight: 700;
+                color: Colors.text;
+                vertical-alignment: center;
+                visible: !root.collapsed;
+            }
+        }
+
+        // Navegação
+        VerticalLayout {
+            spacing: Spacing.spacing-xs;
+
+            NavItem { icon: "home"; label: "Início"; target: View.home; collapsed: root.collapsed; }
+            NavItem { icon: "search"; label: "Pesquisar"; target: View.search; collapsed: root.collapsed; }
+            NavItem { icon: "book"; label: "Dicionário"; target: View.dictionary; collapsed: root.collapsed; }
+            NavItem { icon: "globe"; label: "Idiomas"; target: View.languages; collapsed: root.collapsed; }
+            NavItem { icon: "compass"; label: "Explorar palavras"; target: View.explore; collapsed: root.collapsed; }
+            NavItem { icon: "star"; label: "Favoritos"; target: View.favorites; collapsed: root.collapsed; }
+            NavItem { icon: "clock"; label: "Histórico"; target: View.history; collapsed: root.collapsed; }
+            NavItem { icon: "sliders"; label: "Configurações"; target: View.settings; collapsed: root.collapsed; }
+        }
+
+        Rectangle { vertical-stretch: 1; }
+
+        // Recolher / expandir
+        Rectangle {
+            height: 40px;
+            border-radius: Spacing.radius-md;
+            background: toggle.has-hover ? Colors.hover-overlay : transparent;
+
+            toggle := TouchArea {
+                mouse-cursor: MouseCursor.pointer;
+                clicked => { root.collapsed = !root.collapsed; }
+
+                HorizontalLayout {
+                    alignment: center;
+
+                    if root.collapsed : IconChevronRight { stroke: toggle.has-hover ? Colors.text : Colors.text-secondary; }
+                    if !root.collapsed : IconChevronLeft { stroke: toggle.has-hover ? Colors.text : Colors.text-secondary; }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+// Tela de histórico de pesquisas.
+// Fase 5: registro de consultas com palavra, idioma, data e horário,
+// com opção de limpar e de reabrir verbetes.
+
+import { EmptyState } from "../components/empty-state.slint";
+
+export component HistoryView inherits Rectangle {
+    background: transparent;
+
+    EmptyState {
+        title: "Histórico";
+        description: "Registre as consultas realizadas com palavra, idioma, data e horário — e reabra qualquer verbete com um clique.";
+        phase-note: "Fase 5";
+    }
+}

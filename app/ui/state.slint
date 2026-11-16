@@ -1,0 +1,26 @@
+// Estado global do aplicativo: navegação e contexto compartilhado.
+
+// Telas principais do aplicativo.
+export enum View {
+    home,
+    search,
+    dictionary,
+    explore,
+    languages,
+    favorites,
+    history,
+    settings,
+}
+
+export global AppState {
+    // Tela atualmente exibida na área principal.
+    out property <View> current-view: View.home;
+
+    // Última consulta digitada na barra de pesquisa.
+    in-out property <string> search-query: "";
+
+    // Abre uma tela da aplicação.
+    public function open-view(view: View) {
+        current-view = view;
+    }
+}

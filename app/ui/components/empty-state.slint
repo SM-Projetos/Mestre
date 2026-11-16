@@ -1,0 +1,61 @@
+// Estado vazio padrão: título, descrição e etiqueta de fase.
+// Usado nas telas cujo conteúdo chega em fases posteriores,
+// deixando claro que a funcionalidade ainda não está implementada.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+
+export component EmptyState inherits Rectangle {
+    in property <string> title;
+    in property <string> description;
+    in property <string> phase-note: "";
+
+    background: transparent;
+
+    VerticalLayout {
+        alignment: center;
+        padding: Spacing.spacing-2xl;
+        spacing: Spacing.spacing-md;
+
+        Text {
+            text: root.title;
+            font-size: Typography.font-title;
+            font-weight: 700;
+            color: Colors.text;
+            horizontal-alignment: center;
+        }
+
+        HorizontalLayout {
+            alignment: center;
+
+            if root.phase-note != "" : Rectangle {
+                height: 26px;
+                border-radius: Spacing.radius-full;
+                background: Colors.accent-soft;
+
+                HorizontalLayout {
+                    padding-left: Spacing.spacing-md;
+                    padding-right: Spacing.spacing-md;
+
+                    Text {
+                        text: root.phase-note;
+                        font-size: Typography.font-xs;
+                        font-weight: 600;
+                        color: Colors.accent;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+
+        Text {
+            text: root.description;
+            font-size: Typography.font-md;
+            color: Colors.text-secondary;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+            max-width: 480px;
+        }
+    }
+}
