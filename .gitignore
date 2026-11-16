@@ -31,3 +31,7 @@ rustc-ice-*.txt
 
 # Editores e sistema
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
