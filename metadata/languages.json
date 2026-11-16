@@ -1,0 +1,44 @@
+{
+  "$comment": "Registro central dos idiomas suportados pelo Mestre. status: planned | seed | available",
+  "schema_version": 1,
+  "languages": [
+    {
+      "id": "pt-BR",
+      "name": "Português",
+      "variant": "Português brasileiro",
+      "status": "seed",
+      "package_version": "0.1.0",
+      "note": "Dados de semeadura para validação do fluxo de dados; conteúdo editorial em rascunho."
+    },
+    {
+      "id": "en",
+      "name": "Inglês",
+      "variant": "en",
+      "status": "planned"
+    },
+    {
+      "id": "es",
+      "name": "Espanhol",
+      "variant": "es",
+      "status": "planned"
+    },
+    {
+      "id": "fr",
+      "name": "Francês",
+      "variant": "fr",
+      "status": "planned"
+    },
+    {
+      "id": "de",
+      "name": "Alemão",
+      "variant": "de",
+      "status": "planned"
+    },
+    {
+      "id": "it",
+      "name": "Italiano",
+      "variant": "it",
+      "status": "planned"
+    }
+  ]
+}

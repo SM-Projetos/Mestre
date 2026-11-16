@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Construção do banco SQLite de um idioma a partir dos dados editoriais.
+
+Fluxo: JSONL (dictionaries/<id>/) → validação → SQLite (dictionaries/<id>/<id>.db)
+
+Uso: build_database.py <idioma>   ex.: build_database.py pt-BR
+"""
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+from tools.lib import (
+    ALLOWED_RELATION_TYPES,
+    ALLOWED_STATUS,
+    execute_schema,
+    language_dir,
+    normalize,
+    read_entries,
+    read_expressions,
+    utc_now_iso,
+    validate_entry,
+    validate_expression,
+)
+
+
+def json_dumps(value) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def insert_entry(conn: sqlite3.Connection, entry: dict) -> None:
+    syllables = entry.get("syllables") or []
+    parts_of_speech = entry.get("part_of_speech") or []
+    etymology = (entry.get("etymology") or {}).get("text")
+    notes = entry.get("notes")
+    tags = entry.get("tags") or []
+    status = entry.get("editorial_status", "draft")
+
+    conn.execute(
+        """
+        INSERT INTO entries (id, word, normalized, syllables, pronunciation,
+                             parts_of_speech, etymology, notes, tags,
+                             editorial_status, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            entry["id"],
+            entry["word"],
+            normalize(entry["word"]),
+            json_dumps(syllables),
+            entry.get("pronunciation"),
+            json_dumps(parts_of_speech),
+            etymology,
+            notes,
+            json_dumps(tags),
+            status,
+            entry.get("updated_at") or utc_now_iso(),
+        ),
+    )
+
+    for sense in entry.get("senses", []):
+        conn.execute(
+            """
+            INSERT INTO senses (id, entry_id, position, definition, register, region)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                sense["id"],
+                entry["id"],
+                sense.get("position", 1),
+                sense["definition"],
+                sense.get("register"),
+                sense.get("region"),
+            ),
+        )
+
+        for position, example in enumerate(sense.get("examples", [])):
+            conn.execute(
+                """
+                INSERT INTO examples (sense_id, position, text)
+                VALUES (?, ?, ?)
+                """,
+                (sense["id"], position, example),
+            )
+
+        for relation_type in ("synonym", "antonym", "related"):
+            for word in sense.get(relation_type + "s", []):
+                conn.execute(
+                    """
+                    INSERT INTO relations (entry_id, sense_id, type, word, target_id)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (entry["id"], sense["id"], relation_type, word, None),
+                )
+
+    for tag in entry.get("discovery", []):
+        conn.execute(
+            "INSERT INTO discovery_tags (entry_id, tag) VALUES (?, ?)",
+            (entry["id"], tag),
+        )
+
+    for source in entry.get("sources", []):
+        conn.execute(
+            """
+            INSERT INTO sources (entry_id, expression_id, name, detail)
+            VALUES (?, NULL, ?, ?)
+            """,
+            (entry["id"], source.get("name", ""), source.get("detail")),
+        )
+
+
+def insert_expression(conn: sqlite3.Connection, expr: dict) -> None:
+    examples = expr.get("examples", [])
+    tags = expr.get("tags", [])
+    conn.execute(
+        """
+        INSERT INTO expressions (id, text, normalized, meaning, region, context,
+                                 examples, tags, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            expr["id"],
+            expr["expression"],
+            normalize(expr["expression"]),
+            expr["meaning"],
+            expr.get("region"),
+            expr.get("context"),
+            json_dumps(examples),
+            json_dumps(tags),
+            utc_now_iso(),
+        ),
+    )
+
+
+def build(language_id: str) -> int:
+    lang_dir = language_dir(language_id)
+    if not lang_dir.is_dir():
+        print(f"Idioma não encontrado: {language_id} (esperado em {lang_dir})", file=sys.stderr)
+        return 1
+
+    entries, entry_errors = read_entries(language_id)
+    expressions, expr_errors = read_expressions(language_id)
+
+    # Validação — aborta se houver erros
+    all_problems: list[str] = []
+    for entry in entries:
+        all_problems.extend(validate_entry(entry, language_id))
+    for expr in expressions:
+        all_problems.extend(validate_expression(expr, language_id))
+
+    if entry_errors or expr_errors:
+        print("Erros de leitura de JSONL:", file=sys.stderr)
+        for err in entry_errors + expr_errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    if all_problems:
+        print(f"Validação falhou com {len(all_problems)} problema(s):", file=sys.stderr)
+        for p in all_problems:
+            print(f"  - {p}", file=sys.stderr)
+        return 1
+
+    db_path = lang_dir / f"{language_id}.db"
+    if db_path.exists():
+        db_path.unlink()
+
+    conn = sqlite3.connect(str(db_path))
+    try:
+        conn.execute("PRAGMA foreign_keys = ON")
+        execute_schema(conn)
+
+        for entry in entries:
+            insert_entry(conn, entry)
+        for expr in expressions:
+            insert_expression(conn, expr)
+
+        conn.execute(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            ("language_id", language_id),
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            ("name", _meta_value(language_id, "name")),
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            ("variant", _meta_value(language_id, "variant")),
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            ("version", _meta_value(language_id, "package_version")),
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            ("entry_count", str(len(entries))),
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            ("expression_count", str(len(expressions))),
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            ("updated_at", utc_now_iso()),
+        )
+
+        conn.commit()
+
+        # Verificação de integridade
+        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+        if integrity != "ok":
+            print(f"Falha de integridade: {integrity}", file=sys.stderr)
+            return 1
+
+    finally:
+        conn.close()
+
+    print(f"Banco construído: {db_path}")
+    print(f"  Verbetes:    {len(entries)}")
+    print(f"  Expressões:  {len(expressions)}")
+    return 0
+
+
+def _meta_value(language_id: str, key: str) -> str:
+    """Lê metadata/languages.json para obter um valor do idioma."""
+    metadata_path = Path(__file__).resolve().parent.parent / "metadata" / "languages.json"
+    if not metadata_path.exists():
+        return ""
+    data = json.loads(metadata_path.read_text(encoding="utf-8"))
+    for lang in data.get("languages", []):
+        if lang.get("id") == language_id:
+            return lang.get(key, "")
+    return ""
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        print("Uso: build_database.py <idioma>   ex.: build_database.py pt-BR", file=sys.stderr)
+        sys.exit(1)
+
+    language_id = sys.argv[1]
+    sys.exit(build(language_id))
+
+
+if __name__ == "__main__":
+    main()

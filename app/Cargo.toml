@@ -8,6 +8,8 @@ publish = false
 
 [dependencies]
 slint = "1.18"
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde_json = "1"
 
 [build-dependencies]
 slint-build = "1.18"

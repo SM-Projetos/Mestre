@@ -1,0 +1,466 @@
+//! Acesso aos bancos de idiomas (SQLite, via rusqlite).
+//!
+//! Cada idioma é distribuído em um banco independente, construído
+//! a partir dos dados editoriais (JSONL) pelas ferramentas em
+//! `tools/`. Este módulo é somente leitura: abertura, verificação
+//! de versão de esquema e consultas básicas.
+
+use crate::core::normalize;
+use rusqlite::{Connection, OptionalExtension, params};
+use std::path::Path;
+
+/// Esquema SQL compartilhado com as ferramentas de construção.
+pub const SCHEMA_SQL: &str = include_str!("../../../database/schema.sql");
+
+/// Versão do esquema suportada por este código.
+pub const SCHEMA_VERSION: i64 = 1;
+
+/// Banco de dados de um idioma.
+pub struct LanguageDb {
+    conn: Connection,
+}
+
+/// Verbete completo, com acepções e relações semânticas.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Entry {
+    pub id: String,
+    pub word: String,
+    pub syllables: Vec<String>,
+    pub pronunciation: Option<String>,
+    pub parts_of_speech: Vec<String>,
+    pub etymology: Option<String>,
+    pub notes: Option<String>,
+    pub tags: Vec<String>,
+    pub editorial_status: String,
+    pub senses: Vec<Sense>,
+}
+
+/// Acepção (definição numerada) de um verbete.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Sense {
+    pub id: String,
+    pub position: i64,
+    pub definition: String,
+    pub register: Option<String>,
+    pub region: Option<String>,
+    pub examples: Vec<String>,
+    pub synonyms: Vec<String>,
+    pub antonyms: Vec<String>,
+}
+
+/// Metadados do pacote de idioma (tabela `meta`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct PackageMeta {
+    pub language_id: String,
+    pub name: String,
+    pub variant: String,
+    pub version: String,
+    pub entry_count: i64,
+    pub updated_at: String,
+}
+
+impl LanguageDb {
+    /// Abre um banco de idioma em arquivo.
+    pub fn open(path: &Path) -> rusqlite::Result<Self> {
+        Self::configure(Connection::open(path)?)
+    }
+
+    /// Abre um banco em memória (usado em testes).
+    pub fn open_in_memory() -> rusqlite::Result<Self> {
+        Self::configure(Connection::open_in_memory()?)
+    }
+
+    fn configure(conn: Connection) -> rusqlite::Result<Self> {
+        conn.pragma_update(None, "foreign_keys", "ON")?;
+        Ok(Self { conn })
+    }
+
+    /// Acesso direto à conexão (consultas personalizadas e testes).
+    pub fn conn(&self) -> &Connection {
+        &self.conn
+    }
+
+    /// Aplica o esquema SQL compartilhado (construção e testes).
+    pub fn apply_schema(&self) -> rusqlite::Result<()> {
+        self.conn.execute_batch(SCHEMA_SQL)
+    }
+
+    /// Versão do esquema gravada no banco (PRAGMA user_version).
+    pub fn schema_version(&self) -> rusqlite::Result<i64> {
+        self.conn.query_row("PRAGMA user_version", [], |row| row.get(0))
+    }
+
+    /// Verifica que o esquema do banco é suportado.
+    pub fn check_schema(&self) -> Result<(), DatabaseError> {
+        let version = self.schema_version()?;
+        if version != SCHEMA_VERSION {
+            return Err(DatabaseError::IncompatibleSchema {
+                found: version,
+                expected: SCHEMA_VERSION,
+            });
+        }
+        Ok(())
+    }
+
+    /// Lê um valor da tabela `meta`.
+    pub fn meta_value(&self, key: &str) -> rusqlite::Result<Option<String>> {
+        self.conn
+            .query_row(
+                "SELECT value FROM meta WHERE key = ?1",
+                params![key],
+                |row| row.get(0),
+            )
+            .optional()
+    }
+
+    /// Metadados do pacote de idioma.
+    pub fn package_meta(&self) -> rusqlite::Result<PackageMeta> {
+        let language_id = self.meta_value("language_id")?.unwrap_or_default();
+        let name = self.meta_value("name")?.unwrap_or_default();
+        let variant = self.meta_value("variant")?.unwrap_or_default();
+        let version = self.meta_value("version")?.unwrap_or_default();
+        let updated_at = self.meta_value("updated_at")?.unwrap_or_default();
+        let entry_count = self.meta_value("entry_count")?
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0);
+        Ok(PackageMeta {
+            language_id,
+            name,
+            variant,
+            version,
+            entry_count,
+            updated_at,
+        })
+    }
+
+    /// Quantidade de verbetes no banco.
+    pub fn count_entries(&self) -> rusqlite::Result<i64> {
+        self.conn.query_row("SELECT COUNT(*) FROM entries", [], |row| row.get(0))
+    }
+
+    /// Quantidade de expressões no banco.
+    pub fn count_expressions(&self) -> rusqlite::Result<i64> {
+        self.conn
+            .query_row("SELECT COUNT(*) FROM expressions", [], |row| row.get(0))
+    }
+
+    /// Verbetes cuja forma normalizada é exatamente a da consulta
+    /// (sem acentos e sem distinção entre maiúsculas e minúsculas).
+    /// Homônimos podem gerar mais de um verbete.
+    pub fn entries_by_word(&self, word: &str) -> rusqlite::Result<Vec<Entry>> {
+        let norm = normalize(word);
+        let mut stmt = self.conn.prepare(
+            "SELECT id, word, syllables, pronunciation, parts_of_speech,
+                    etymology, notes, tags, editorial_status
+             FROM entries
+             WHERE normalized = ?1
+             ORDER BY word",
+        )?;
+        let rows = stmt.query_map(params![norm], |row| self.row_to_entry(row))?;
+        let mut result = Vec::new();
+        for entry in rows {
+            let mut entry = entry?;
+            self.load_senses(&mut entry)?;
+            result.push(entry);
+        }
+        Ok(result)
+    }
+
+    /// Primeiro verbete exato para a palavra consultada.
+    pub fn first_by_word(&self, word: &str) -> rusqlite::Result<Option<Entry>> {
+        Ok(self.entries_by_word(word)?.into_iter().next())
+    }
+
+    /// Pesquisa por prefixo e por substring na forma normalizada.
+    /// Verbetes que começam com a consulta vêm primeiro.
+    pub fn search(&self, query: &str, limit: usize) -> rusqlite::Result<Vec<Entry>> {
+        let norm = normalize(query.trim());
+        if norm.is_empty() {
+            return Ok(Vec::new());
+        }
+        let prefix = format!("{}%", escape_like(&norm));
+        let contains = format!("%{}%", escape_like(&norm));
+        let mut stmt = self.conn.prepare(
+            "SELECT id, word, syllables, pronunciation, parts_of_speech,
+                    etymology, notes, tags, editorial_status
+             FROM entries
+             WHERE normalized LIKE ?1 ESCAPE '\\'
+                OR normalized LIKE ?2 ESCAPE '\\'
+             ORDER BY CASE WHEN normalized LIKE ?1 ESCAPE '\\' THEN 0 ELSE 1 END,
+                      normalized
+             LIMIT ?3",
+        )?;
+        let rows = stmt.query_map(params![prefix, contains, limit as i64], |row| {
+            self.row_to_entry(row)
+        })?;
+        let mut result = Vec::new();
+        for entry in rows {
+            result.push(entry?);
+        }
+        Ok(result)
+    }
+
+    /// Lista de verbetes por letra inicial (navegação alfabética).
+    /// Retorna verbetes sem acepções carregadas.
+    pub fn words_by_letter(&self, letter: char, limit: usize) -> rusqlite::Result<Vec<Entry>> {
+        let pattern = format!("{}%", escape_like(&normalize(&letter.to_string())));
+        let mut stmt = self.conn.prepare(
+            "SELECT id, word, syllables, pronunciation, parts_of_speech,
+                    etymology, notes, tags, editorial_status
+             FROM entries
+             WHERE normalized LIKE ?1 ESCAPE '\\'
+             ORDER BY normalized, word
+             LIMIT ?2",
+        )?;
+        let rows = stmt.query_map(params![pattern, limit as i64], |row| {
+            self.row_to_entry(row)
+        })?;
+        let mut result = Vec::new();
+        for entry in rows {
+            result.push(entry?);
+        }
+        Ok(result)
+    }
+
+    // ------------------------------------------------------------------
+    // Internos
+    // ------------------------------------------------------------------
+
+    fn row_to_entry(&self, row: &rusqlite::Row<'_>) -> rusqlite::Result<Entry> {
+        Ok(Entry {
+            id: row.get(0)?,
+            word: row.get(1)?,
+            syllables: json_list(row.get(2)?),
+            pronunciation: row.get(3)?,
+            parts_of_speech: json_list(row.get(4)?),
+            etymology: row.get(5)?,
+            notes: row.get(6)?,
+            tags: json_list(row.get(7)?),
+            editorial_status: row.get(8)?,
+            senses: Vec::new(),
+        })
+    }
+
+    fn load_senses(&self, entry: &mut Entry) -> rusqlite::Result<()> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, position, definition, register, region
+             FROM senses
+             WHERE entry_id = ?1
+             ORDER BY position",
+        )?;
+        let rows = stmt.query_map(params![entry.id.as_str()], |row| {
+            Ok(Sense {
+                id: row.get(0)?,
+                position: row.get(1)?,
+                definition: row.get(2)?,
+                register: row.get(3)?,
+                region: row.get(4)?,
+                examples: Vec::new(),
+                synonyms: Vec::new(),
+                antonyms: Vec::new(),
+            })
+        })?;
+        for sense in rows {
+            let mut sense = sense?;
+            sense.examples = self.sense_examples(&sense.id)?;
+            sense.synonyms = self.sense_relations(&sense.id, "synonym")?;
+            sense.antonyms = self.sense_relations(&sense.id, "antonym")?;
+            entry.senses.push(sense);
+        }
+        Ok(())
+    }
+
+    fn sense_examples(&self, sense_id: &str) -> rusqlite::Result<Vec<String>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT text FROM examples
+             WHERE sense_id = ?1
+             ORDER BY position, id",
+        )?;
+        let rows = stmt.query_map(params![sense_id], |row| row.get(0))?;
+        rows.collect()
+    }
+
+    fn sense_relations(&self, sense_id: &str, relation_type: &str) -> rusqlite::Result<Vec<String>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT word FROM relations
+             WHERE sense_id = ?1 AND type = ?2
+             ORDER BY id",
+        )?;
+        let rows = stmt.query_map(params![sense_id, relation_type], |row| row.get(0))?;
+        rows.collect()
+    }
+}
+
+/// Erros de banco de dados do aplicativo.
+#[derive(Debug)]
+pub enum DatabaseError {
+    IncompatibleSchema { found: i64, expected: i64 },
+    Sql(rusqlite::Error),
+}
+
+impl From<rusqlite::Error> for DatabaseError {
+    fn from(err: rusqlite::Error) -> Self {
+        DatabaseError::Sql(err)
+    }
+}
+
+impl std::fmt::Display for DatabaseError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            DatabaseError::IncompatibleSchema { found, expected } => write!(
+                f,
+                "Versão de esquema incompatível: banco tem {found}, o aplicativo espera {expected}"
+            ),
+            DatabaseError::Sql(err) => write!(f, "Erro de SQLite: {err}"),
+        }
+    }
+}
+
+impl std::error::Error for DatabaseError {}
+
+/// Escapa caracteres especiais de padrões LIKE (% _ \).
+fn escape_like(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for ch in text.chars() {
+        if ch == '%' || ch == '_' || ch == '\\' {
+            out.push('\\');
+        }
+        out.push(ch);
+    }
+    out
+}
+
+/// Desserializa uma coluna JSON de lista de strings.
+fn json_list(value: Option<String>) -> Vec<String> {
+    value
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample_db() -> LanguageDb {
+        let db = LanguageDb::open_in_memory().unwrap();
+        db.apply_schema().unwrap();
+        db.conn()
+            .execute_batch(
+                r#"
+                INSERT INTO meta (key, value) VALUES
+                    ('language_id', 'pt-BR'),
+                    ('name', 'Português'),
+                    ('variant', 'Português brasileiro'),
+                    ('version', '0.1.0'),
+                    ('entry_count', '1'),
+                    ('updated_at', '2026-11-16T00:00:00Z');
+
+                INSERT INTO entries (id, word, normalized, syllables, pronunciation,
+                                     parts_of_speech, etymology, notes, tags, editorial_status)
+                VALUES ('pt-BR-conhecimento', 'conhecimento', 'conhecimento',
+                        '["co","nhe","ci","men","to"]', '/koɲesiˈmẽtu/',
+                        '["substantivo"]', 'Do latim cognoscere.', NULL,
+                        '["amostra"]', 'draft');
+
+                INSERT INTO senses (id, entry_id, position, definition)
+                VALUES ('pt-BR-conhecimento-1', 'pt-BR-conhecimento', 1,
+                        'Ato ou efeito de conhecer.');
+
+                INSERT INTO examples (sense_id, position, text)
+                VALUES ('pt-BR-conhecimento-1', 0,
+                        'O conhecimento é importante para a sociedade.');
+
+                INSERT INTO relations (sense_id, type, word)
+                VALUES ('pt-BR-conhecimento-1', 'synonym', 'saber');
+                "#,
+            )
+            .unwrap();
+        db
+    }
+
+    #[test]
+    fn versao_de_esquema_e_valida() {
+        let db = sample_db();
+        assert_eq!(db.schema_version().unwrap(), SCHEMA_VERSION);
+        db.check_schema().unwrap();
+    }
+
+    #[test]
+    fn consulta_por_palavra_ignora_acentos() {
+        let db = sample_db();
+        for query in ["conhecimento", "Conhecimento", "CONHECIMENTO"] {
+            let entries = db.entries_by_word(query).unwrap();
+            assert_eq!(entries.len(), 1, "consulta: {query}");
+            assert_eq!(entries[0].word, "conhecimento");
+        }
+    }
+
+    #[test]
+    fn verbete_traz_acepoes_exemplos_e_sinitimos() {
+        let db = sample_db();
+        let entry = db.first_by_word("conhecimento").unwrap().unwrap();
+        assert_eq!(entry.senses.len(), 1);
+        let sense = &entry.senses[0];
+        assert_eq!(sense.definition, "Ato ou efeito de conhecer.");
+        assert_eq!(
+            sense.examples,
+            vec!["O conhecimento é importante para a sociedade."]
+        );
+        assert_eq!(sense.synonyms, vec!["saber"]);
+        assert!(sense.antonyms.is_empty());
+        assert_eq!(entry.syllables, vec!["co", "nhe", "ci", "men", "to"]);
+        assert_eq!(entry.parts_of_speech, vec!["substantivo"]);
+    }
+
+    #[test]
+    fn pesquisa_por_prefixo_e_substring() {
+        let db = sample_db();
+        let prefix = db.search("conhe", 10).unwrap();
+        assert_eq!(prefix.len(), 1);
+        assert_eq!(prefix[0].word, "conhecimento");
+
+        let contains = db.search("hecim", 10).unwrap();
+        assert_eq!(contains.len(), 1);
+
+        assert!(db.search("zzzz", 10).unwrap().is_empty());
+        assert!(db.search("", 10).unwrap().is_empty());
+    }
+
+    #[test]
+    fn pesquisa_faz_escape_de_curingas() {
+        let db = sample_db();
+        // "%" e "_" são curingas de LIKE; não devem trazer resultados indevidos.
+        assert!(db.search("%", 10).unwrap().is_empty());
+        assert!(db.search("_", 10).unwrap().is_empty());
+    }
+
+    #[test]
+    fn lista_por_letra() {
+        let db = sample_db();
+        let words = db.words_by_letter('c', 10).unwrap();
+        assert_eq!(words.len(), 1);
+        assert_eq!(words[0].word, "conhecimento");
+        assert!(db.words_by_letter('z', 10).unwrap().is_empty());
+    }
+
+    #[test]
+    fn metadados_do_pacote_sao_lidos() {
+        let db = sample_db();
+        let meta = db.package_meta().unwrap();
+        assert_eq!(meta.language_id, "pt-BR");
+        assert_eq!(meta.name, "Português");
+        assert_eq!(meta.entry_count, 1);
+        assert_eq!(db.count_entries().unwrap(), 1);
+        assert_eq!(db.count_expressions().unwrap(), 0);
+    }
+
+    #[test]
+    fn esquema_incompativel_e_detectado() {
+        let db = LanguageDb::open_in_memory().unwrap();
+        db.conn()
+            .pragma_update(None, "user_version", SCHEMA_VERSION + 1)
+            .unwrap();
+        let err = db.check_schema().unwrap_err();
+        assert!(matches!(err, DatabaseError::IncompatibleSchema { .. }));
+    }
+}
