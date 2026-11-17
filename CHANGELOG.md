@@ -6,6 +6,14 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Alterado — acervo pt-BR (Lote 002)
+- Incorporados dez verbetes já redigidos em `entries/LOTE-002.jsonl` aos arquivos alfabéticos definitivos: `A.jsonl`, `C.jsonl`, `D.jsonl` e `E.jsonl`.
+- Conferida a ausência de duplicatas nos arquivos de destino; os registros foram ordenados alfabeticamente e mantidos com `editorial_status: "draft"`.
+- Removido o arquivo temporário `entries/LOTE-002.jsonl` depois da distribuição, evitando importação duplicada.
+- Criada a auditoria `SOURCE_AUDIT_LOTE-002.md`, com referências lexicográficas e pendências de validação fonética e editorial.
+- O banco SQLite e o manifesto não foram regenerados nesta alteração de fonte; executar `python3 -m tools.build_database pt-BR` antes de distribuir o pacote atualizado.
+
+
 ### Adicionado — Fase 6 (continuação): relações cruzadas e painéis paralelos
 - **Relações semânticas entre acepções de idiomas diferentes**: tabela `sense_links` (já presente no esquema v2) agora é preenchida pelas ferramentas editoriais e consultada pelo aplicativo.
 - `metadata/relations.json` — registro editorial central de relações cruzadas com `source_language`, `source_sense_id`, `target_language`, `target_entry_id`, `target_sense_id`, `link_type` e nota justificativa. O construtor grava no banco apenas as relações que partem do idioma em construção e verifica se a acepção de origem existe.
