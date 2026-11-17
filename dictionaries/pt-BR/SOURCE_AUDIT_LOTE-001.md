@@ -79,3 +79,11 @@ As seguintes páginas do Michaelis foram efetivamente consultadas para verificar
 Foram conferidas 14 páginas de verbetes nesta rodada: 13 páginas do Michaelis e uma página do Dicio. Para languidez, as duas referências foram cotejadas. Isso não significa que as 100 entradas estejam revisadas. As demais fontes anteriormente registradas no arquivo ainda precisam ser abertas e avaliadas individualmente; links de referência não devem ser confundidos com conferência concluída.
 
 Nenhuma transcrição fonética IPA foi adicionada nesta rodada. A divisão silábica não substitui a transcrição fonética nem garante a pronúncia regional. Para pronúncia brasileira, será necessário registrar fonte específica e variedade de referência.
+
+## Registro complementar — karaokê
+
+| Entrada | Fonte consultada | Aspectos verificados |
+|---|---|---|
+| karaokê | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/karaok%C3%AA) · [Dicio](https://www.dicio.com.br/karaoke/) | Grafia de entrada, classe gramatical, divisão silábica indicada pelo Dicio e origem japonesa registrada pelo Michaelis. O Michaelis remete também à forma caraoquê. |
+
+A definição e os exemplos incorporados ao projeto foram redigidos independentemente. A pronúncia em IPA do português brasileiro permanece pendente; por isso, não foi preenchida.
