@@ -6,6 +6,14 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Alterado — acervo pt-BR (lote de 50 verbetes)
+- Acrescentados 50 verbetes originais aos arquivos alfabéticos: 15 em `A.jsonl`, 15 em `B.jsonl` e 20 em `C.jsonl`.
+- Os novos registros foram incorporados diretamente aos arquivos definitivos, preservando o conteúdo anterior e a ordenação alfabética; todos permanecem com `editorial_status: "draft"`.
+- Conferidos os arquivos de destino quanto à estrutura JSONL, aos identificadores e à ausência de duplicatas internas.
+- Atualizado o total editorial informado em `dictionaries/pt-BR/README.md` para 1.403 entradas.
+- O banco SQLite e o manifesto não foram regenerados; executar `python3 -m tools.build_database pt-BR` em checkout local antes de distribuir o pacote atualizado.
+
+
 ### Conferência linguística — pt-BR (lote A-01)
 - Iniciada a conferência sistemática de divisão silábica e pronúncia dos dez verbetes do primeiro lote da letra A.
 - Corrigida a divisão silábica de `acuidade` para `a-cu-i-da-de`; a sequência ortográfica `u-i` é separada.
