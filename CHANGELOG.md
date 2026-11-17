@@ -6,6 +6,13 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Revisão editorial — pt-BR (lote A-01)
+- Revisados os dez primeiros verbetes da letra A: `abecedário`, `acolher`, `acuidade`, `alento`, `alvíssaras`, `alvitre`, `anuência`, `apogeu`, `aprazível` e `ardil`.
+- Refinadas definições, distinções entre acepções, exemplos e relações semânticas; removidas relações que não constituíam oposição direta.
+- Reorganizadas acepções quando sentidos distintos estavam reunidos ou quando definições eram redundantes; ajustadas as divisões silábicas de `abecedário` e `acuidade`.
+- Todos os registros permanecem em `draft`; pronúncia fonética e demais pontos de conferência individual continuam pendentes.
+- Não houve regeneração do banco SQLite nem do manifesto.
+
 ### Alterado — acervo pt-BR (seleção de 50, posições 11–20)
 - Acrescentados nove verbetes novos: `benevolência`, `cautela`, `conjectura`, `consonância`, `contingência`, `convicção`, `cordialidade`, `credibilidade` e `deliberação`.
 - A entrada `coerência`, já existente, foi identificada e preservada sem duplicação.
