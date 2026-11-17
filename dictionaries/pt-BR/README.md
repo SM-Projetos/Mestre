@@ -22,3 +22,9 @@ pt-BR/
 - Verbete: `pt-BR-<palavra-normalizada>` (minúsculas, sem acentos), ex.: `pt-BR-abecedario`.
 - Acepção: `<id do verbete>-<número>`, ex.: `pt-BR-abecedario-1`.
 - Expressão: `pt-BR-<expressão-normalizada-com-hífens>`, ex.: `pt-BR-pe-de-meia`.
+
+## Lote inicial
+
+O arquivo `entries/LOTE-001.jsonl` contém 100 verbetes iniciais em português brasileiro, um objeto JSON por linha. Os arquivos podem ser organizados por letra ou por lote, desde que permaneçam no formato JSONL e sejam processados pelas ferramentas de validação e construção do banco.
+
+**Estado editorial:** os 100 registros estão marcados como `draft`. São conteúdo inicial gerado para semeadura do acervo e precisam de revisão linguística e conferência de fontes antes de serem considerados revisados ou distribuídos.
