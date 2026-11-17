@@ -4,7 +4,7 @@
 
 ## Status do projeto
 
-Fase atual: **Fase 6 — Multilíngue** ⏳ Em andamento
+Fase atual: **Fase 6 — Multilíngue** ✅ Concluída
 
 | Fase | Escopo | Status |
 |------|--------|--------|
@@ -13,7 +13,8 @@ Fase atual: **Fase 6 — Multilíngue** ⏳ Em andamento
 | 3 — Pesquisa e verbetes | Campo de pesquisa, resultados, visualização completa de verbetes | ✅ Concluída (sugestões ao digitar pendentes) |
 | 4 — Descobrir palavras | Palavra do dia, palavras pouco conhecidas, curiosas e expressão popular | ✅ Concluída |
 | 5 — Recursos pessoais | Favoritos, histórico e preferências | ✅ Concluída |
-| 6 — Multilíngue | Idioma principal selecionável, troca em runtime, registro central, bancos por idioma, manifestos, semeadura editorial do inglês | ✅ Parcialmente |
+| 6 — Multilíngue | Idioma principal selecionável, troca em runtime, registro central, bancos por idioma, manifestos, semeadura editorial do inglês/espanhol, relações cruzadas e painéis paralelos | ✅ Concluída |
+| 7 — Acabamento | Testes, otimização, acessibilidade e distribuição | ⏳ Pendente |
 | 7 — Acabamento | Testes, otimização, acessibilidade e distribuição | ⏳ Pendente |
 
 Telas ainda não implementadas exibem um estado vazio com a fase em que chegarão — não há conteúdo fictício.
@@ -37,6 +38,8 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 - **Módulo `languages`** no Rust (Fase 6): leitura do registro central (`metadata/languages.json`), detecção de idiomas instalados por banco presente e localização do banco de um idioma em locais conhecidos.
 - **Manifesto do pacote** gerado pelo construtor (Fase 6): `manifest.json` com identificador, nome, variante, versão do pacote, número de verbetes e expressões, versão do esquema, data de atualização e integridade (SHA-256 do banco).
 - **Semeadura editorial do inglês** (Fase 6): sete verbetes (*aphorism*, *etymology*, *idiom*, *knowledge*, *language*, *library*, *word*) e duas expressões (*break the ice*, *piece of cake*), todos marcados como `draft` com definições e etimologias originais, documentadas em `dictionaries/en/README.md` — o objetivo é validar o fluxo multilíngue de ponta a ponta, não publicar acervo pronto.
+- **Semeadura editorial do espanhol** (Fase 6): três verbetes (*conocimiento*, *biblioteca*, *palabra*) em `draft`, com relações cruzadas documentadas em `metadata/relations.json` para demonstrar os painéis paralelos.
+- **Relações cruzadas e painéis paralelos** (Fase 6): o verbete aberto exibe uma seção "Em outros idiomas" quando há correspondências registradas e o idioma de destino está instalado — com palavra, definição, nota de justificativa e botão para abrir o verbete nesse idioma.
 
 - Estrutura modular de componentes Slint, pronta para receber as fases seguintes.
 
@@ -104,7 +107,8 @@ Mestre/
 │   └── user_schema.sql             # Esquema do banco pessoal do usuário (Fase 5)
 ├── dictionaries/                   # Dados editoriais por idioma (JSONL + banco)
 │   ├── pt-BR/
-│   └── en/                         # Semeadura editorial (Fase 6)
+│   ├── en/
+│   └── es/                         # Semeadura editorial (Fase 6)
 ├── metadata/
 │   └── languages.json              # Registro central de idiomas
 ├── tools/

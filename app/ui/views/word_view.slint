@@ -260,6 +260,55 @@ export component WordView inherits Rectangle {
                     }
                 }
 
+                // Em outros idiomas (Fase 6 — painéis paralelos)
+                if WordData.cross-language.length > 0 : Card {
+                    VerticalLayout {
+                        padding: Spacing.spacing-lg;
+                        spacing: Spacing.spacing-md;
+
+                        Text {
+                            text: "Em outros idiomas";
+                            font-size: Typography.font-lg;
+                            font-weight: 600;
+                            color: Colors.text;
+                        }
+
+                        for link in WordData.cross-language : HorizontalLayout {
+                            spacing: Spacing.spacing-md;
+
+                            VerticalLayout {
+                                spacing: 0;
+                                horizontal-stretch: 1;
+
+                                Text {
+                                    text: link.word;
+                                    font-size: Typography.font-md;
+                                    font-weight: 600;
+                                    color: Colors.text;
+                                }
+
+                                Text {
+                                    text: link.definition;
+                                    font-size: Typography.font-sm;
+                                    color: Colors.text-secondary;
+                                    wrap: word-wrap;
+                                }
+
+                                Text {
+                                    text: "Corresponde em " + link.label;
+                                    font-size: Typography.font-xs;
+                                    color: Colors.text-tertiary;
+                                }
+                            }
+
+                            Button {
+                                text: "Abrir";
+                                clicked => { WordData.open-parallel(link.language, link.entry-id); }
+                            }
+                        }
+                    }
+                }
+
                 // Observações de uso
                 if WordData.notes != "" : Card {
                     VerticalLayout {

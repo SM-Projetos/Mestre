@@ -1,0 +1,62 @@
+[
+  {
+    "source_language": "pt-BR",
+    "source_entry_id": "pt-BR-conhecimento",
+    "source_sense_id": "pt-BR-conhecimento-2",
+    "target_language": "en",
+    "target_entry_id": "en-knowledge",
+    "target_sense_id": "en-knowledge-1",
+    "link_type": "translation",
+    "note": "Correspondência de sentido geral: informação e saber adquiridos (conhecimento / knowledge)."
+  },
+  {
+    "source_language": "pt-BR",
+    "source_entry_id": "pt-BR-biblioteca",
+    "source_sense_id": "pt-BR-biblioteca-1",
+    "target_language": "en",
+    "target_entry_id": "en-library",
+    "target_sense_id": "en-library-1",
+    "link_type": "translation",
+    "note": "Correspondência de sentido geral: coleção organizada de obras (biblioteca / library)."
+  },
+  {
+    "source_language": "pt-BR",
+    "source_entry_id": "pt-BR-palavra",
+    "source_sense_id": "pt-BR-palavra-1",
+    "target_language": "en",
+    "target_entry_id": "en-word",
+    "target_sense_id": "en-word-1",
+    "link_type": "translation",
+    "note": "Correspondência de sentido geral: unidade da língua com significado (palavra / word)."
+  },
+  {
+    "source_language": "es",
+    "source_entry_id": "es-conocimiento",
+    "source_sense_id": "es-conocimiento-1",
+    "target_language": "en",
+    "target_entry_id": "en-knowledge",
+    "target_sense_id": "en-knowledge-1",
+    "link_type": "translation",
+    "note": "Correspondência de sentido geral (conocimiento / knowledge)."
+  },
+  {
+    "source_language": "es",
+    "source_entry_id": "es-biblioteca",
+    "source_sense_id": "es-biblioteca-1",
+    "target_language": "en",
+    "target_entry_id": "en-library",
+    "target_sense_id": "en-library-1",
+    "link_type": "translation",
+    "note": "Correspondência de sentido geral (biblioteca / library)."
+  },
+  {
+    "source_language": "es",
+    "source_entry_id": "es-palabra",
+    "source_sense_id": "es-palabra-1",
+    "target_language": "en",
+    "target_entry_id": "en-word",
+    "target_sense_id": "en-word-1",
+    "link_type": "translation",
+    "note": "Correspondência de sentido geral (palabra / word)."
+  }
+]

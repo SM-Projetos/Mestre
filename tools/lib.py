@@ -31,7 +31,7 @@ ALLOWED_DISCOVERY_TAGS = {
 ALLOWED_STATUS = {"draft", "review", "reviewed"}
 
 # Tipos de relação semântica aceitos
-ALLOWED_RELATION_TYPES = {"synonym", "antonym", "related", "expression"}
+ALLOWED_RELATION_TYPES = {"synonym", "antonym", "related", "expression", "translation"}
 
 
 def normalize(text: str) -> str:
@@ -90,6 +90,26 @@ def read_entries(language_id: str) -> tuple[list[dict], list[str]]:
         entries.extend(objects)
         errors.extend(file_errors)
     return entries, errors
+
+
+def read_relations() -> tuple[list[dict], list[str]]:
+    """Lê as relações semânticas editoriais de `metadata/relations.json`."""
+    path = REPO_ROOT / "metadata" / "relations.json"
+    if not path.exists():
+        return [], [f"Arquivo de relações não encontrado: {path}"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [], [f"JSON inválido em relations.json: {exc}"]
+    if not isinstance(data, list):
+        return [], ["relations.json deveria conter uma lista de relações"]
+    errors: list[str] = []
+    for idx, item in enumerate(data, start=1):
+        for field in ["source_language", "source_entry_id", "source_sense_id",
+                      "target_language", "target_entry_id", "link_type"]:
+            if field not in item:
+                errors.append(f"relação {idx}: campo '{field}' ausente")
+    return list(data), errors
 
 
 def read_expressions(language_id: str) -> tuple[list[dict], list[str]]:

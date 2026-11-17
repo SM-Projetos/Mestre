@@ -19,6 +19,7 @@ from tools.lib import (
     normalize,
     read_entries,
     read_expressions,
+    read_relations,
     utc_now_iso,
     validate_entry,
     validate_expression,
@@ -140,6 +141,61 @@ def insert_expression(conn: sqlite3.Connection, expr: dict) -> None:
     )
 
 
+def insert_sense_links(
+    conn: sqlite3.Connection,
+    language_id: str,
+    entries: list[dict],
+    relations: list[dict],
+) -> None:
+    """Insere relações editoriais cruzadas de/para outros idiomas.
+
+    Somente as relações que **partem** do idioma em construção são
+    gravadas no seu banco. Cada relação é verificada contra o verbete
+    de origem: se a acepção declarada existir, o link é registrado;
+    caso contrário, é reportado como aviso e a relação é ignorada.
+    """
+    known_senses = {
+        sense["id"]
+        for entry in entries
+        for sense in entry.get("senses", [])
+        if isinstance(sense, dict)
+    }
+    for rel in relations:
+        if rel.get("source_language") != language_id:
+            continue
+        source_sense = rel.get("source_sense_id")
+        if not source_sense or source_sense not in known_senses:
+            print(
+                f"  aviso: relação ignorada — acepção de origem não "
+                f"encontrada no acervo: {source_sense!r}",
+                file=sys.stderr,
+            )
+            continue
+        target_entry = rel.get("target_entry_id")
+        target_sense = rel.get("target_sense_id")
+        link_type = rel.get("link_type", "translation")
+        if link_type not in ALLOWED_RELATION_TYPES:
+            print(
+                f"  aviso: relação ignorada — tipo desconhecido: {link_type!r}",
+                file=sys.stderr,
+            )
+            continue
+        conn.execute(
+            """
+            INSERT INTO sense_links (sense_id, target_language, target_entry_id,
+                                     target_sense_id, link_type)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                source_sense,
+                rel.get("target_language", ""),
+                target_entry,
+                target_sense,
+                link_type,
+            ),
+        )
+
+
 def build(language_id: str) -> int:
     lang_dir = language_dir(language_id)
     if not lang_dir.is_dir():
@@ -181,6 +237,16 @@ def build(language_id: str) -> int:
             insert_entry(conn, entry)
         for expr in expressions:
             insert_expression(conn, expr)
+
+        # Relações editoriais cruzadas (metadata/relations.json) — somente
+        # as que partem deste idioma são gravadas no seu banco.
+        relations, rel_errors = read_relations()
+        if rel_errors:
+            print("Problemas no arquivo de relações:", file=sys.stderr)
+            for err in rel_errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        insert_sense_links(conn, language_id, entries, relations)
 
         conn.execute(
             "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",

@@ -1,0 +1,14 @@
+{
+  "language_id": "es",
+  "name": "Espanhol",
+  "variant": "Espanhol (internacional)",
+  "package_version": "0.1.0",
+  "entry_count": 3,
+  "expression_count": 0,
+  "schema_version": 2,
+  "updated_at": "2026-11-17T02:37:17Z",
+  "integrity": {
+    "algorithm": "sha256",
+    "database": "67ecaf1d6dce5ec4aaf2b2c1cf6b9924d770104f9a1c6fb5e3d9fc9b91ab531e"
+  }
+}

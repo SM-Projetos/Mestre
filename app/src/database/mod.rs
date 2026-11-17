@@ -20,6 +20,17 @@ pub struct LanguageDb {
     conn: Connection,
 }
 
+/// Relação semântica entre uma acepção do idioma do banco e uma acepção
+/// de outro idioma (ex.: português → inglês).
+#[derive(Debug, Clone, PartialEq)]
+pub struct SenseLink {
+    pub sense_id: String,
+    pub target_language: String,
+    pub target_entry_id: Option<String>,
+    pub target_sense_id: Option<String>,
+    pub link_type: String,
+}
+
 /// Verbete completo, com acepções e relações semânticas.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Entry {
@@ -154,6 +165,32 @@ impl LanguageDb {
     pub fn count_expressions(&self) -> rusqlite::Result<i64> {
         self.conn
             .query_row("SELECT COUNT(*) FROM expressions", [], |row| row.get(0))
+    }
+
+    /// Relações semânticas entre acepções de idiomas diferentes,
+    /// para um verbo do idioma do banco: devolve os links com o
+    /// verbo-alvo correspondente (quando registrado).
+    pub fn sense_links_for_entry(&self, entry_id: &str) -> rusqlite::Result<Vec<SenseLink>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT l.sense_id, l.target_language, l.target_entry_id, l.target_sense_id, l.link_type
+             FROM sense_links l
+             JOIN senses s ON s.id = l.sense_id
+             WHERE s.entry_id = ?1
+             ORDER BY l.target_language, l.target_entry_id",
+        )?;
+        let rows = stmt.query_map(
+            params![entry_id],
+            |row| {
+                Ok(SenseLink {
+                    sense_id: row.get(0)?,
+                    target_language: row.get(1)?,
+                    target_entry_id: row.get(2)?,
+                    target_sense_id: row.get(3)?,
+                    link_type: row.get(4)?,
+                })
+            },
+        )?;
+        rows.collect()
     }
 
     /// Verbetes cuja forma normalizada é exatamente a da consulta
@@ -475,6 +512,25 @@ mod tests {
             )
             .unwrap();
         db
+    }
+
+    #[test]
+    fn relacoes_entre_acepcoes_de_idiomas_sao_listadas() {
+        let db = sample_db();
+        db.conn()
+            .execute(
+                "INSERT INTO sense_links (sense_id, target_language, target_entry_id, target_sense_id, link_type)
+                 VALUES ('pt-BR-conhecimento-1', 'en', 'en-knowledge', 'en-knowledge-1', 'related')",
+                [],
+            )
+            .unwrap();
+
+        let links = db.sense_links_for_entry("pt-BR-conhecimento").unwrap();
+        assert_eq!(links.len(), 1);
+        assert_eq!(links[0].target_language, "en");
+        assert_eq!(links[0].target_entry_id.as_deref(), Some("en-knowledge"));
+        assert_eq!(links[0].target_sense_id.as_deref(), Some("en-knowledge-1"));
+        assert_eq!(links[0].link_type, "related");
     }
 
     #[test]

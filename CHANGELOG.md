@@ -6,6 +6,15 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — Fase 6 (continuação): relações cruzadas e painéis paralelos
+- **Relações semânticas entre acepções de idiomas diferentes**: tabela `sense_links` (já presente no esquema v2) agora é preenchida pelas ferramentas editoriais e consultada pelo aplicativo.
+- `metadata/relations.json` — registro editorial central de relações cruzadas com `source_language`, `source_sense_id`, `target_language`, `target_entry_id`, `target_sense_id`, `link_type` e nota justificativa. O construtor grava no banco apenas as relações que partem do idioma em construção e verifica se a acepção de origem existe.
+- **Seleção de espanhol (`es`)** com semeadura editorial (3 verbetes: *conocimiento*, *biblioteca*, *palabra*), status `seed` no registro central e manifesto gerado.
+- **Painel "Em outros idiomas"** na visualização de verbetes: lista as relações cruzadas cujo idioma de destino esteja instalado, com palavra, definição e botão para abrir o verbete no idioma correspondente (troca automática de idioma principal e abertura do verbete).
+- Novo construto `SenseLink` e consulta `sense_links_for_entry` no módulo `database`; `fill_word_data` e `open_word` passam a receber as relações cruzadas calculadas a partir do banco do idioma atual.
+- 6 novas relações editoriais documentadas (pt-BR→en e es→en), todas do tipo `translation` com nota de correspondência de sentido.
+- 1 novo teste (listagem de relações entre acepções de idiomas); total de 42 testes.
+
 ### Adicionado — Fase 6: Multilíngue
 - **Seleção do idioma principal** na barra superior: a lista mostra apenas os idiomas instalados, e a troca recarrega o banco, a busca, a palavra do dia e as seções de descoberta do idioma escolhido. A preferência `main_language` é persistida e reaplicada na inicialização.
 - **Tela de Idiomas real**: cada idioma do registro central aparece com o estado verificado em disco — pacote instalado (contagem de verbetes e expressões lidas do banco) com botão "Definir como principal", ou "pacote ainda não publicado". Nenhum estado fictício: o que importa é o que existe de fato.
@@ -13,7 +22,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - **Manifesto do pacote** gerado pelo construtor (`manifest.json`): identificador, nome, variante, versão do pacote, número de verbetes e expressões, versão do esquema, data de atualização e integridade (SHA-256 do banco), conforme a seção 9 das instruções do projeto.
 - **Semeadura editorial do inglês (`en`)**: sete verbetes (*aphorism*, *etymology*, *idiom*, *knowledge*, *language*, *library*, *word*) e duas expressões (*break the ice*, *piece of cake*), todos `editorial_status: "draft"`, com definições e etimologias originais e pendências de conferência documentadas em `dictionaries/en/README.md`. O objetivo é validar o fluxo multilíngue de ponta a ponta, não publicar acervo pronto.
 - **Seleções da descoberta por idioma**: o arquivo de seleções passou a ser organizado por idioma, de modo que alternar o idioma principal não altera a palavra do dia de cada um. O formato antigo é migrado automaticamente.
-- 5 novos testes (registro de idiomas, detecção de instalados, localização de banco e estabilidade da palavra do dia por idioma); total de 41 testes.
+- 6 novos testes (registro de idiomas, detecção de instalados, localização de banco, estabilidade da palavra do dia por idioma e relações cruzadas); total de 42 testes.
 
 ### Corrigido
 - `database/user_schema.sql`: a criação de tabelas e índices do banco pessoal agora usa `IF NOT EXISTS`; reabrir o aplicativo em um banco já criado deixava de funcionar (`table favorites already exists`).

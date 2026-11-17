@@ -57,6 +57,16 @@ export global AppState {
     callback open-word(string);
 }
 
+// Verbete aberto no contexto de outro idioma (Fase 6 — painéis paralelos).
+export struct CrossLanguageView {
+    language: string,    // id do idioma de destino
+    label: string,       // nome de exibição do idioma
+    word: string,
+    definition: string,
+    entry-id: string,
+    link-type: string,
+}
+
 // Verbete atualmente aberto na tela de verbete completo.
 // O Rust preenche; seções vazias não são exibidas.
 export global WordData {
@@ -70,6 +80,10 @@ export global WordData {
     in-out property <string> notes: "";
     in-out property <string> status: ""; // editorial_status (draft | review | reviewed)
     in-out property <[SenseView]> senses: [];
+    in-out property <[CrossLanguageView]> cross-language: [];
+
+    // Abre o verbete relacionado em outro idioma (Fase 6).
+    callback open-parallel(string, string);
 }
 
 // Palavra do dia (tela inicial).

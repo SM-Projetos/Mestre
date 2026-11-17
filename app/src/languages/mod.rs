@@ -168,9 +168,10 @@ mod tests {
 
     #[test]
     fn banco_de_idioma_e_localizado() {
-        // Idiomas instalados do repositório real: pt-BR e en.
+        // Idiomas instalados do repositório real: pt-BR, en, es.
         assert!(locate_database("pt-BR").is_some());
         assert!(locate_database("en").is_some());
-        assert!(locate_database("es").is_none());
+        assert!(locate_database("es").is_some());
+        assert!(locate_database("fr").is_none());
     }
 }

@@ -199,52 +199,50 @@ fn main() {
     let user_for_word = user_db.clone();
     let language_for_word = Rc::clone(&current_language);
     app.global::<AppState>().on_open_word(move |word_id| {
-        // Itens do histórico sem verbete associado não são clicáveis.
-        if word_id.is_empty() {
+        let app = app_weak.upgrade().expect("janela descartada");
+        let db_guard = db_for_word.borrow();
+        let db = db_guard.as_ref();
+        let language = language_for_word.borrow().clone();
+        open_word(
+            &app,
+            db,
+            user_for_word.as_deref(),
+            &language,
+            &word_id,
+        );
+    });
+
+    // Abertura do verbete relacionado em outro idioma (Fase 6):
+    // troca a linguagem principal para a do verbete-alvo antes de abri-lo.
+    let app_weak = app.as_weak();
+    let db_for_parallel = Rc::clone(&db_cell);
+    let user_for_parallel = user_db.clone();
+    let store_for_parallel = store.clone();
+    let language_for_parallel = Rc::clone(&current_language);
+    app.global::<WordData>().on_open_parallel(move |target_lang, target_id| {
+        let app = app_weak.upgrade().expect("janela descartada");
+        let target = target_lang.to_string();
+        if target.is_empty() || target_id.is_empty() {
             return;
         }
-        let app = app_weak.upgrade().expect("janela descartada");
-        let state = app.global::<AppState>();
-        state.set_current_word_id(word_id.clone());
-
-        let language = language_for_word.borrow().clone();
-        let loaded = match db_for_word.borrow().as_ref() {
-            Some(db) => match db.entry_by_id(&word_id) {
-                Ok(Some(entry)) => {
-                    fill_word_data(&app, &entry);
-                    if let Some(user) = user_for_word.as_ref() {
-                        if let Err(err) =
-                            history::record(user, &entry.word, &language, Some(&entry.id))
-                        {
-                            eprintln!("Aviso: não foi possível registrar no histórico: {err}");
-                        }
-                        refresh_history(&app, user);
-                    }
-                    true
-                }
-                Ok(None) => false,
-                Err(err) => {
-                    eprintln!("Erro ao abrir verbete: {err}");
-                    false
-                }
-            },
-            None => false,
-        };
-
-        // Estado de favorito do verbete aberto.
-        let favorite = match (user_for_word.as_ref(), loaded) {
-            (Some(user), true) => {
-                favorites::is_favorite(user, &word_id, &language).unwrap_or(false)
-            }
-            _ => false,
-        };
-        app.global::<UserData>().set_current_favorite(favorite);
-
-        if !loaded {
-            let word = app.global::<WordData>();
-            word.set_loaded(false);
-        }
-        state.invoke_open_view(View::Word);
+        apply_main_language(
+            &app,
+            &db_for_parallel,
+            &language_for_parallel,
+            user_for_parallel.as_deref(),
+            &store_for_parallel,
+            &target,
+        );
+        let db_guard = db_for_parallel.borrow();
+        let db = db_guard.as_ref();
+        let language = language_for_parallel.borrow().clone();
+        open_word(
+            &app,
+            db,
+            user_for_parallel.as_deref(),
+            &language,
+            &target_id,
+        );
     });
 
     // Renovação independente: palavras pouco conhecidas.
@@ -477,6 +475,7 @@ fn apply_main_language(
     state.set_search_results(ModelRc::new(VecModel::from(Vec::<SearchResult>::new())));
     let word = app.global::<WordData>();
     word.set_loaded(false);
+    word.set_cross_language(ModelRc::new(VecModel::from(Vec::<CrossLanguageView>::new())));
     app.global::<UserData>().set_current_favorite(false);
 
     // Descoberta do novo idioma.
@@ -494,6 +493,99 @@ fn apply_main_language(
     let installed = languages::installed_language_ids(&languages::dictionaries_roots());
     refresh_packages(app, &registry, &installed, language);
     state.invoke_open_view(View::Home);
+}
+
+/// Abre um verbete em qualquer idioma (db fornecido) e preenche a tela.
+fn open_word(
+    app: &AppWindow,
+    db: Option<&LanguageDb>,
+    user: Option<&UserDb>,
+    language: &str,
+    word_id: &str,
+) {
+    if word_id.is_empty() {
+        return;
+    }
+    let state = app.global::<AppState>();
+    state.set_current_word_id(word_id.into());
+
+    let loaded = match db {
+        Some(db) => match db.entry_by_id(word_id) {
+            Ok(Some(entry)) => {
+                let cross = cross_language_links(db, word_id, &load_registry());
+                fill_word_data(app, &entry, cross);
+                if let Some(user) = user {
+                    if let Err(err) = history::record(user, &entry.word, language, Some(&entry.id))
+                    {
+                        eprintln!("Aviso: não foi possível registrar no histórico: {err}");
+                    }
+                    refresh_history(app, user);
+                }
+                true
+            }
+            Ok(None) => false,
+            Err(err) => {
+                eprintln!("Erro ao abrir verbete: {err}");
+                false
+            }
+        },
+        None => false,
+    };
+
+    // Estado de favorito do verbete aberto.
+    let favorite = match (user, loaded) {
+        (Some(user), true) => {
+            favorites::is_favorite(user, word_id, language).unwrap_or(false)
+        }
+        _ => false,
+    };
+    app.global::<UserData>().set_current_favorite(favorite);
+
+    if !loaded {
+        let word = app.global::<WordData>();
+        word.set_loaded(false);
+        word.set_cross_language(ModelRc::new(VecModel::from(Vec::<CrossLanguageView>::new())));
+    }
+    state.invoke_open_view(View::Word);
+}
+
+/// Monta a lista de relações cruzadas de um verbete, escolhendo apenas
+/// idiomas com banco instalado.
+fn cross_language_links(
+    db: &LanguageDb,
+    entry_id: &str,
+    registry: &[languages::LanguageInfo],
+) -> Vec<CrossLanguageView> {
+    let links = match db.sense_links_for_entry(entry_id) {
+        Ok(links) => links,
+        Err(err) => {
+            eprintln!("Aviso: falha ao ler relações cruzadas: {err}");
+            Vec::new()
+        }
+    };
+
+    links
+        .into_iter()
+        .filter_map(|link| {
+            let target_entry_id = link.target_entry_id?;
+            let path = languages::locate_database(&link.target_language)?;
+            let target = LanguageDb::open(&path).ok()?;
+            let entry = target.entry_by_id(&target_entry_id).ok().flatten()?;
+            let definition = entry
+                .senses
+                .first()
+                .map(|sense| sense.definition.clone())
+                .unwrap_or_default();
+            Some(CrossLanguageView {
+                language: link.target_language.as_str().into(),
+                label: display_name(registry, &link.target_language).into(),
+                word: entry.word.as_str().into(),
+                definition: definition.as_str().into(),
+                entry_id: entry.id.as_str().into(),
+                link_type: link.link_type.as_str().into(),
+            })
+        })
+        .collect()
 }
 
 /// Converte verbetes em itens de descoberta (palavra + classe curta).
@@ -666,7 +758,7 @@ fn format_local_time(iso: &str) -> String {
 }
 
 /// Transfere o verbete do banco para o estado global da interface.
-fn fill_word_data(app: &AppWindow, entry: &Entry) {
+fn fill_word_data(app: &AppWindow, entry: &Entry, cross_language: Vec<CrossLanguageView>) {
     let word = app.global::<WordData>();
     word.set_loaded(true);
     word.set_word(entry.word.as_str().into());
@@ -686,6 +778,7 @@ fn fill_word_data(app: &AppWindow, entry: &Entry) {
     word.set_etymology(entry.etymology.clone().unwrap_or_default().into());
     word.set_notes(entry.notes.clone().unwrap_or_default().into());
     word.set_status(entry.editorial_status.clone().into());
+    word.set_cross_language(ModelRc::new(VecModel::from(cross_language)));
     word.set_senses(ModelRc::new(VecModel::from(
         entry
             .senses

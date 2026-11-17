@@ -1,0 +1,49 @@
+{"id": "es-conocimiento", "language": "es", "word": "conocimiento", "part_of_speech": ["noun"], "syllables": ["con", "o", "ci", "mien", "to"], "pronunciation": "", "senses": [
+    {
+        "id": "es-conocimiento-1",
+        "definition": "El conjunto de fatos e informações conhecidos de uma pessoa ou de um campo específico.",
+        "examples": [
+            "O conhecimento de história é essencial para o estudo."
+        ],
+        "synonyms": ["saber", "informação"],
+        "antonyms": [],
+        "register": "",
+        "region": "es"
+    }
+]},
+{
+    "id": "es-biblioteca", "language": "es", "word": "biblioteca", "part_of_speech": ["noun"], "syllables": ["bi", "bra", "r", "y"], "pronunciation": "", "senses": [
+        {
+            "id": "es-biblioteca-1",
+            "definition": "Coleção organizada de livros, periódicos e outros materiais para consulta ou estudo.",
+            "examples": [
+                "A biblioteca da universidade possui milhares de volumes raros."
+            ],
+            "synonyms": ["acervo", "acervo bibliográfico"],
+            "antonyms": [],
+            "register": "formal",
+            "region": "es"
+        }
+    ]},
+{
+    "id": "es-palabra", "language": "es", "word": "palabra", "part_of_speech": ["noun"], "syllables": ["pa", "la", "bra"], "pronunciation": "", "senses": [
+        {
+            "id": "es-palabra-1",
+            "definition": "Unidade básica da linguagem escrita ou falada, que possui significado e pode ser combinada com outras para formar frases.",
+            "examples": [
+                "Cada palabra en español tiene su propia entonación."
+            ],
+            "synonyms": ["palabra", "término"],
+            "antonyms": [],
+            "register": "formal",
+            "region": "es"
+        }
+    ]},
+    "discovery": [],
+    "editorial_status": "draft",
+    "syllables": ["con", "o", "ci", "mien", "to"],
+    "syllables": ["bi", "bra", "r", "y"],
+    "syllables": ["pa", "la", "bra"],
+    "sources": [],
+    "notes": "Semeadura editorial para validação do fluxo multilíngue. Divisão silábica preliminar; conferência lexicográfica individual e pronúncia ainda pendentes."
+}

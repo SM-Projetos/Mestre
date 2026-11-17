@@ -21,8 +21,10 @@
     {
       "id": "es",
       "name": "Espanhol",
-      "variant": "es",
-      "status": "planned"
+      "variant": "Espanhol (internacional)",
+      "status": "seed",
+      "package_version": "0.1.0",
+      "note": "Dados de semeadura para validação do fluxo multilíngue; conteúdo editorial em rascunho."
     },
     {
       "id": "fr",
