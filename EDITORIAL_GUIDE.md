@@ -191,8 +191,16 @@ Corrigir os problemas identificados antes da entrega. Não repetir ciclos de rev
 
 ## 7. Produção em lotes
 
-- Trabalhar preferencialmente em lotes de **50 verbetes**, quando a complexidade permitir.
-- Respeitar a letra, o intervalo e a quantidade solicitados.
+- Trabalhar, na expansão geral do português, em lotes de **100 verbetes**, distribuídos dinamicamente por todo o alfabeto.
+- Não trabalhar obrigatoriamente uma letra por vez: cada lote pode conter verbetes de várias letras, em quantidades diferentes.
+- Distribuir os 100 verbetes conforme a necessidade e o potencial lexical de cada letra. Letras com maior vocabulário disponível podem receber mais entradas; letras com poucas possibilidades legítimas podem receber poucas ou nenhuma.
+- Antes de cada lote, examinar os verbetes já existentes no repositório, identificar lacunas e oportunidades reais de expansão e conferir duplicatas no conjunto do idioma, não apenas no arquivo da letra em produção.
+- Considerar a quantidade já cadastrada por letra, mas não usar quotas fixas nem buscar equilíbrio numérico artificial entre letras. A distribuição deve refletir o vocabulário que realmente merece lugar no dicionário.
+- Se uma letra já estiver suficientemente coberta, ou se as palavras restantes forem raras demais, redundantes, pouco úteis ou exigirem estrangeirismos e derivados forçados, não acrescentar entradas nela naquele lote.
+- Uma letra pode ser considerada encerrada para a expansão geral quando não houver novas palavras relevantes e confiáveis a acrescentar. Nesse caso, registrar essa decisão no planejamento de trabalho e direcionar a produção às letras que ainda tenham potencial.
+- Não inventar palavras, não aceitar termos duvidosos e não incluir estrangeirismos desnecessários apenas para atingir a meta de 100. Priorizar palavras efetivamente usadas em português, incluindo regionalismos e termos técnicos quando forem pertinentes e bem fundamentados.
+- A meta de 100 refere-se a verbetes novos e válidos por lote, não a uma obrigação de preencher letras específicas. Se não for possível reunir 100 entradas que atendam aos critérios editoriais, não reduzir a qualidade para completar o número: informar o limite encontrado e encerrar ou ajustar o lote de forma transparente.
+- Respeitar eventuais letras, intervalos ou quantidades explicitamente delimitados pelo usuário quando a tarefa não for uma expansão geral do idioma.
 - Preservar integralmente o conteúdo já existente.
 - Não substituir, apagar ou reescrever verbetes existentes sem necessidade e autorização compatível com a tarefa.
 - Verificar duplicatas antes de acrescentar entradas.
