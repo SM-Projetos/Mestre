@@ -26,7 +26,7 @@ Cada arquivo em `entries/` contém verbetes cuja forma de entrada começa pela l
 
 ## Estado editorial
 
-O acervo contém sete verbetes de semeadura originais, o lote inicial de 100 verbetes, dez verbetes adicionais incorporados anteriormente e mais nove verbetes das posições 11 a 20 da seleção de 50 (com uma palavra já existente), totalizando 126 entradas. Os registros permanecem em `draft`: a divisão silábica é preliminar e a revisão linguística completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
+O acervo contém 127 entradas nos arquivos JSONL. Os registros permanecem em `draft`: a divisão silábica é preliminar e a revisão linguística completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
 
 ## Política de autoria e originalidade
 
