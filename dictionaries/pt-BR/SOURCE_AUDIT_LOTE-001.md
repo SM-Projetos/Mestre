@@ -39,3 +39,43 @@ Esta auditoria registra o que foi efetivamente consultado nesta etapa. A presen�
 ## Critério de fontes
 
 Priorizar o Dicionário da Língua Portuguesa da Academia Brasileira de Letras, o Dicionário Brasileiro da Língua Portuguesa Michaelis e o Priberam, sempre distinguindo a norma brasileira da portuguesa. Para pronúncia, preferir fontes que indiquem explicitamente a variedade brasileira ou uma transcrição fonética compatível com ela.
+
+## Política de originalidade editorial
+
+As fontes lexicográficas são instrumentos de verificação, não modelos para reprodução textual.
+
+1. Não copiar definições, exemplos, abonações, notas de uso, etimologias redigidas ou listas de sinônimos/antônimos de dicionários protegidos.
+2. Consultar fontes para confirmar fatos linguísticos (classe, acepção, regência, flexão, divisão silábica, pronúncia e origem) e redigir a explicação de forma independente, a partir da compreensão do conceito.
+3. Não fazer paráfrase mecânica ou substituição de palavras mantendo a estrutura de uma definição alheia. A redação deve ter organização e exemplos próprios.
+4. Exemplos devem ser criados para o projeto, sem reutilizar frases de dicionários, livros ou páginas consultadas.
+5. Registrar fonte, URL e aspecto conferido. A referência bibliográfica não concede licença para copiar o texto da fonte.
+6. Não importar bases lexicais, dumps, listas de exemplos ou conteúdo em massa sem verificar licença e condições de redistribuição.
+7. A seleção e organização do nosso acervo também devem ser próprias e documentadas. A licença do código não deve ser confundida com licença automática para conteúdo de terceiros.
+
+Esta política reduz o risco de reprodução indevida, mas não constitui parecer jurídico. Antes de uma distribuição comercial ou de grande alcance, é prudente solicitar revisão jurídica da licença do conjunto de dados e dos materiais de terceiros.
+
+## Conferências individuais realizadas nesta etapa
+
+As seguintes páginas do Michaelis foram efetivamente consultadas para verificar dados lexicais. As definições e exemplos mantidos no projeto foram redigidos independentemente:
+
+| Entrada | Referência usada |
+|---|---|
+| efêmero | [Michaelis](https://michaelis.uol.com.br/palavra/o7e7/ef%C3%AAmero/) |
+| elucidar | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/elucidar/) |
+| esmero | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/esmero) |
+| exímio | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/ex%C3%ADmio) |
+| gregário | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/greg%C3%A1rio) |
+| hodierno | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/hodierno/) |
+| ignóbil | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/ign%C3%B3bil) |
+| inexorável | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/inexoravel) |
+| insólito | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/insolito) |
+| jocoso | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/jocoso/) |
+| jubiloso | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/jubiloso) |
+| meticuloso | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/meticuloso) |
+| languidez | [Michaelis](https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/languidez) · [Dicio](https://www.dicio.com.br/languidez/) |
+
+### Limite desta etapa
+
+Foram feitas 13 conferências de páginas de verbetes nesta rodada (12 páginas do Michaelis e uma página do Dicio, além da referência Michaelis para languidez). Isso não significa que as 100 entradas estejam revisadas. As demais fontes anteriormente registradas no arquivo ainda precisam ser abertas e avaliadas individualmente; links de referência não devem ser confundidos com conferência concluída.
+
+Nenhuma transcrição fonética IPA foi adicionada nesta rodada. A divisão silábica não substitui a transcrição fonética nem garante a pronúncia regional. Para pronúncia brasileira, será necessário registrar fonte específica e variedade de referência.
