@@ -30,6 +30,10 @@ O acervo contém os sete verbetes de semeadura originais e um lote de 100 verbet
 
 As fontes devem ser registradas por verbete em `sources`, com nome e referência consultável. Não se deve inferir pronúncia, etimologia, regência ou antônimos sem apoio lexicográfico. Quando a informação não estiver confirmada, o campo deve ser omitido e a pendência documentada em `notes`.
 
+## Auditoria editorial
+
+O estado das consultas de fontes e das pendências está registrado em [SOURCE_AUDIT_LOTE-001.md](SOURCE_AUDIT_LOTE-001.md). Nesta etapa, 21 das 100 entradas têm consulta lexicográfica registrada; as demais continuam pendentes.
+
 ## Formato
 
 Os arquivos usam JSONL: um objeto JSON completo por linha. A fonte editorial é o JSONL; o banco SQLite é artefato gerado por `tools/build_database.py`.
