@@ -47,3 +47,10 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Views: Início (estrutura das quatro seções de descoberta), Pesquisar, Dicionário, Explorar, Idiomas, Favoritos, Histórico e Configurações.
 - Estado vazio padrão para telas de fases futuras, sem conteúdo fictício.
 - Documentação: README, LICENSE (GPL-3.0), CONTRIBUTING, STYLE_GUIDE e CHANGELOG.
+
+## [não lançado]
+
+### Adicionado
+- Primeiro lote de 100 verbetes em português brasileiro em `dictionaries/pt-BR/entries/LOTE-001.jsonl`.
+- Classificações iniciais para palavras pouco conhecidas, curiosas e elegíveis para Palavra do dia.
+- Registros identificados como rascunhos editoriais, pendentes de revisão e conferência de fontes.
