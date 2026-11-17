@@ -26,7 +26,7 @@ Cada arquivo em `entries/` contém verbetes cuja forma de entrada começa pela l
 
 ## Estado editorial
 
-O acervo contém 127 entradas nos arquivos JSONL. Os registros permanecem em `draft`: a divisão silábica é preliminar e a revisão linguística completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
+O acervo contém 1.403 entradas nos arquivos JSONL. Os registros permanecem em `draft`: a divisão silábica é preliminar e a revisão linguística completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
 
 ## Política de autoria e originalidade
 
