@@ -32,7 +32,7 @@ As fontes devem ser registradas por verbete em `sources`, com nome e referência
 
 ## Auditoria editorial
 
-O estado das consultas de fontes e das pendências está registrado em [SOURCE_AUDIT_LOTE-001.md](SOURCE_AUDIT_LOTE-001.md). Nesta etapa, 21 das 100 entradas têm consulta lexicográfica registrada; as demais continuam pendentes.
+O estado das consultas de fontes e das pendências está registrado em [SOURCE_AUDIT_LOTE-001.md](SOURCE_AUDIT_LOTE-001.md) e [SOURCE_AUDIT_LOTE-002.md](SOURCE_AUDIT_LOTE-002.md). No lote inicial, 21 das 100 entradas têm consulta lexicográfica registrada; as demais continuam pendentes. As dez entradas do Lote 002 têm referências próprias documentadas, mas continuam em revisão editorial.
 
 ## Formato
 
