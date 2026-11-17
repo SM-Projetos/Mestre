@@ -26,7 +26,7 @@ Cada arquivo em `entries/` contém verbetes cuja forma de entrada começa pela l
 
 ## Estado editorial
 
-O acervo contém os sete verbetes de semeadura originais e um lote de 100 verbetes distribuídos por letra. Os registros do lote continuam em `draft`: a divisão silábica foi acrescentada como etapa preliminar, mas a pronúncia fonética em português brasileiro e a revisão lexicográfica completa ainda precisam de validação individual.
+O acervo contém sete verbetes de semeadura originais, o lote inicial de 100 verbetes e mais dez verbetes do Lote 002, totalizando 117 entradas. Os registros dos lotes permanecem em `draft`: a divisão silábica é preliminar e a revisão lexicográfica completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
 
 As fontes devem ser registradas por verbete em `sources`, com nome e referência consultável. Não se deve inferir pronúncia, etimologia, regência ou antônimos sem apoio lexicográfico. Quando a informação não estiver confirmada, o campo deve ser omitido e a pendência documentada em `notes`.
 
@@ -36,4 +36,4 @@ O estado das consultas de fontes e das pendências está registrado em [SOURCE_A
 
 ## Formato
 
-Os arquivos usam JSONL: um objeto JSON completo por linha. A fonte editorial é o JSONL; o banco SQLite é artefato gerado por `tools/build_database.py`.
+Os arquivos usam JSONL: um objeto JSON completo por linha. A fonte editorial é o JSONL; o banco SQLite e o manifesto são artefatos gerados por `tools/build_database.py`. Após alterações nos JSONL, regenere o pacote com `python3 -m tools.build_database pt-BR` antes de distribuir o banco; o manifesto versionado só deve ser atualizado junto dessa regeneração, para não conservar uma contagem ou hash de banco desatualizados.
