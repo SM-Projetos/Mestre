@@ -1,30 +1,35 @@
 # Dados editoriais — pt-BR
 
-Este diretório contém os dados editoriais do idioma português brasileiro.
-
-**Estado atual (Fase 2):** os verbetes presentes são **dados de semeadura**, usados para validar o fluxo de dados (JSONL → validação → banco SQLite → consultas do aplicativo). Todos os registros estão com `editorial_status: "draft"` e devem passar por revisão editorial antes de serem considerados prontos para distribuição.
+Este diretório contém os dados lexicais do português brasileiro.
 
 ## Estrutura
 
 ```
 pt-BR/
-├── manifest.json        # Manifesto do pacote (gerado por tools/build_database.py)
+├── manifest.json
 ├── entries/             # Um arquivo JSONL por letra inicial
 │   ├── A.jsonl
 │   ├── B.jsonl
+│   ├── C.jsonl
 │   └── …
-├── expressions.jsonl    # Expressões idiomáticas, populares e coloquiais
-└── pt-BR.db             # Banco construído (artefato, não versionado)
+├── expressions.jsonl
+└── pt-BR.db             # Banco gerado; não versionado
 ```
 
-## Regras de identificador
+Cada arquivo em `entries/` contém verbetes cuja forma de entrada começa pela letra indicada. A divisão é editorial e não exige alteração no aplicativo: `tools/lib.py` lê automaticamente todos os arquivos `entries/*.jsonl`, e o construtor gera um único banco SQLite para o idioma.
 
-- Verbete: `pt-BR-<palavra-normalizada>` (minúsculas, sem acentos), ex.: `pt-BR-abecedario`.
-- Acepção: `<id do verbete>-<número>`, ex.: `pt-BR-abecedario-1`.
-- Expressão: `pt-BR-<expressão-normalizada-com-hífens>`, ex.: `pt-BR-pe-de-meia`.
+## Identificadores
 
-## Lote inicial
+- Verbete: `pt-BR-<palavra-normalizada>` (minúsculas, sem acentos).
+- Acepção: `<id do verbete>-<número>`.
+- Expressão: `pt-BR-<expressão-normalizada-com-hífens>`.
 
-O arquivo `entries/LOTE-001.jsonl` contém 100 verbetes iniciais em português brasileiro, um objeto JSON por linha. Os arquivos podem ser organizados por letra ou por lote, desde que permaneçam no formato JSONL e sejam processados pelas ferramentas de validação e construção do banco.
+## Estado editorial
 
-**Estado editorial:** os 100 registros estão marcados como `draft`. São conteúdo inicial gerado para semeadura do acervo e precisam de revisão linguística e conferência de fontes antes de serem considerados revisados ou distribuídos.
+O acervo contém os sete verbetes de semeadura originais e um lote de 100 verbetes distribuídos por letra. Os registros do lote continuam em `draft`: a divisão silábica foi acrescentada como etapa preliminar, mas a pronúncia fonética em português brasileiro e a revisão lexicográfica completa ainda precisam de validação individual.
+
+As fontes devem ser registradas por verbete em `sources`, com nome e referência consultável. Não se deve inferir pronúncia, etimologia, regência ou antônimos sem apoio lexicográfico. Quando a informação não estiver confirmada, o campo deve ser omitido e a pendência documentada em `notes`.
+
+## Formato
+
+Os arquivos usam JSONL: um objeto JSON completo por linha. A fonte editorial é o JSONL; o banco SQLite é artefato gerado por `tools/build_database.py`.
