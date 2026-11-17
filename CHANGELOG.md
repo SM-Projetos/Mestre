@@ -6,6 +6,14 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Alterado — acervo pt-BR (seleção de 50, posições 11–20)
+- Acrescentados nove verbetes novos: `benevolência`, `cautela`, `conjectura`, `consonância`, `contingência`, `convicção`, `cordialidade`, `credibilidade` e `deliberação`.
+- A entrada `coerência`, já existente, foi identificada e preservada sem duplicação.
+- Atualizados os arquivos alfabéticos existentes `B.jsonl`, `C.jsonl` e `D.jsonl`; registros ordenados e mantidos em `draft`.
+- Acrescentadas as referências consultadas e as pendências desta etapa em `SOURCE_AUDIT_LOTE-002.md`.
+- O banco SQLite e o manifesto não foram regenerados; executar `python3 -m tools.build_database pt-BR` em checkout local antes de distribuir o pacote atualizado.
+
+
 ### Alterado — acervo pt-BR (Lote 002)
 - Incorporados dez verbetes já redigidos em `entries/LOTE-002.jsonl` aos arquivos alfabéticos definitivos: `A.jsonl`, `C.jsonl`, `D.jsonl` e `E.jsonl`.
 - Conferida a ausência de duplicatas nos arquivos de destino; os registros foram ordenados alfabeticamente e mantidos com `editorial_status: "draft"`.
