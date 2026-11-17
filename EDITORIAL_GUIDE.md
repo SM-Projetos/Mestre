@@ -191,23 +191,84 @@ Corrigir os problemas identificados antes da entrega. Não repetir ciclos de rev
 
 ## 7. Produção em lotes
 
-- Trabalhar, na expansão geral do português, em lotes de **100 verbetes**, distribuídos dinamicamente por todo o alfabeto.
+- Trabalhar, na expansão geral do português, em lotes com meta de **50 verbetes novos e válidos**, distribuídos dinamicamente por todo o alfabeto.
+- A meta de 50 é o padrão de produção e deve ser perseguida em cada lote. Não reduzir a meta por conveniência ou pressa; só encerrar com menos entradas quando, após a verificação do acervo e dos candidatos, não houver palavras suficientes que atendam aos critérios editoriais. Nesse caso, informar claramente o motivo e a quantidade efetivamente concluída.
 - Não trabalhar obrigatoriamente uma letra por vez: cada lote pode conter verbetes de várias letras, em quantidades diferentes.
-- Distribuir os 100 verbetes conforme a necessidade e o potencial lexical de cada letra. Letras com maior vocabulário disponível podem receber mais entradas; letras com poucas possibilidades legítimas podem receber poucas ou nenhuma.
-- Antes de cada lote, examinar os verbetes já existentes no repositório, identificar lacunas e oportunidades reais de expansão e conferir duplicatas no conjunto do idioma, não apenas no arquivo da letra em produção.
+- Distribuir os 50 verbetes conforme a necessidade e o potencial lexical de cada letra. Letras com maior vocabulário disponível podem receber mais entradas; letras com poucas possibilidades legítimas podem receber poucas ou nenhuma.
+- Antes de cada lote, examinar os verbetes já existentes em **todas as letras do idioma**, identificar lacunas e oportunidades reais de expansão e conferir duplicatas no conjunto completo, não apenas no arquivo da letra em produção.
 - Considerar a quantidade já cadastrada por letra, mas não usar quotas fixas nem buscar equilíbrio numérico artificial entre letras. A distribuição deve refletir o vocabulário que realmente merece lugar no dicionário.
 - Se uma letra já estiver suficientemente coberta, ou se as palavras restantes forem raras demais, redundantes, pouco úteis ou exigirem estrangeirismos e derivados forçados, não acrescentar entradas nela naquele lote.
 - Uma letra pode ser considerada encerrada para a expansão geral quando não houver novas palavras relevantes e confiáveis a acrescentar. Nesse caso, registrar essa decisão no planejamento de trabalho e direcionar a produção às letras que ainda tenham potencial.
-- Não inventar palavras, não aceitar termos duvidosos e não incluir estrangeirismos desnecessários apenas para atingir a meta de 100. Priorizar palavras efetivamente usadas em português, incluindo regionalismos e termos técnicos quando forem pertinentes e bem fundamentados.
-- A meta de 100 refere-se a verbetes novos e válidos por lote, não a uma obrigação de preencher letras específicas. Se não for possível reunir 100 entradas que atendam aos critérios editoriais, não reduzir a qualidade para completar o número: informar o limite encontrado e encerrar ou ajustar o lote de forma transparente.
+- Não inventar palavras, não aceitar termos duvidosos e não incluir estrangeirismos desnecessários apenas para atingir a meta. Priorizar palavras efetivamente usadas em português, incluindo regionalismos e termos técnicos quando forem pertinentes e bem fundamentados.
 - Respeitar eventuais letras, intervalos ou quantidades explicitamente delimitados pelo usuário quando a tarefa não for uma expansão geral do idioma.
-- Preservar integralmente o conteúdo já existente.
-- Não substituir, apagar ou reescrever verbetes existentes sem necessidade e autorização compatível com a tarefa.
-- Verificar duplicatas antes de acrescentar entradas.
+- Preservar integralmente o conteúdo já existente. Não substituir, apagar ou reescrever verbetes existentes sem necessidade e autorização compatível com a tarefa.
 - Não interromper o trabalho para pedir confirmação a cada pequeno grupo quando as instruções já forem suficientes.
 - Entregar somente conteúdo efetivamente elaborado e revisado; não afirmar que fontes foram conferidas ou etapas foram concluídas se isso não ocorreu.
 - Se o lote não puder ser concluído, informar com clareza o que foi produzido e o que ficou pendente.
 
+### 7.1. Critérios para selecionar palavras
+
+Incluir palavras que tenham uso real e identificável em português e cuja grafia possa ser fundamentada. A palavra deve oferecer utilidade linguística, cultural, regional ou técnica ao dicionário.
+
+Evitar:
+- flexões previsíveis de palavras já cadastradas, salvo quando houver razão lexicográfica para tratá-las como entrada independente;
+- nomes próprios, siglas e abreviações que não tenham uso lexical consolidado;
+- estrangeirismos desnecessários ou formas ocasionais sem integração suficiente ao português;
+- derivados transparentes ou variantes que não acrescentem significado ou uso relevante;
+- grafias duvidosas, formas inventadas ou candidatos cuja existência não possa ser confirmada.
+
+Regionalismos, arcaísmos, palavras literárias pouco frequentes e termos especializados podem ser incluídos quando forem documentáveis, compreensíveis e identificados adequadamente no verbete.
+
+### 7.2. Palavras semelhantes e relações lexicais
+
+Antes de criar uma entrada, verificar se ela já aparece no acervo sob outra grafia, com ou sem acento, com hífen ou sem hífen, ou como variante reconhecida. Não tratar automaticamente formas parecidas como duplicatas: avaliar se são variantes da mesma palavra ou entradas lexicalmente distintas.
+
+- Não criar verbetes separados para simples flexões.
+- Variantes gráficas ou regionais devem ser tratadas de modo consistente com o esquema e as convenções já adotadas no projeto.
+- Homônimos e palavras com múltiplas acepções devem ser organizados sem misturar significados.
+- Derivados podem ter verbete próprio quando possuírem significado, uso ou comportamento gramatical relevante.
+- Sinônimos próximos não são necessariamente equivalentes; considerar a acepção e o contexto.
+- Não fundir palavras diferentes apenas por semelhança de grafia ou significado.
+
+### 7.3. Marcação de uso e registro
+
+Quando for relevante para a compreensão, identificar nos campos disponíveis se a palavra é regional, arcaica, técnica ou científica, informal ou coloquial, literária ou pouco frequente, depreciativa ou ofensiva, entre outras marcas de uso pertinentes.
+
+Não atribuir marcas sem fundamento. Termos ofensivos ou depreciativos devem ser descritos com neutralidade e identificados de forma clara, sem endossar o uso.
+
+### 7.4. Protocolo de verificação de cada lote
+
+**Antes de escrever:**
+1. Consultar este guia, o esquema real e os validadores pertinentes.
+2. Examinar o inventário completo de verbetes do idioma, distribuído por todas as letras.
+3. Montar uma lista de candidatos e conferir cada palavra contra o acervo existente.
+4. Normalizar candidatos para detectar possíveis duplicatas, considerando acentos, hífens, espaços e variantes ortográficas; confirmar manualmente os casos em que a normalização possa juntar palavras diferentes.
+5. Remover candidatos duplicados, duvidosos, pouco úteis ou inadequados antes de redigir as entradas.
+6. Planejar a distribuição para alcançar a meta de 50 sem impor quotas artificiais por letra.
+
+**Depois de escrever e antes de publicar:**
+1. Conferir a quantidade efetiva de entradas novas e a ausência de duplicatas internas e no acervo.
+2. Conferir IDs, idioma, status editorial, acepções, campos e tipos conforme o esquema.
+3. Verificar a ordem alfabética dos arquivos afetados.
+4. Executar os validadores oficiais disponíveis e pertinentes, incluindo o validador de entradas e a verificação de duplicatas, respeitando suas instruções reais.
+5. Relê-los após a gravação/publicação e confirmar que os arquivos contêm as alterações esperadas e que o conteúdo anterior foi preservado.
+6. Registrar com precisão quais verificações foram executadas e quais não foram. Nunca declarar validação oficial se apenas uma conferência manual ou parcial foi feita.
+
+Se uma etapa falhar, corrigir o problema antes de considerar o lote concluído. Não presumir sucesso com base apenas na resposta de uma operação de gravação.
+
+### 7.5. Registro e continuidade da produção
+
+Manter um histórico conciso dos lotes concluídos, preferencialmente em registro próprio do projeto quando houver local apropriado. Registrar, no mínimo:
+- identificação ou sequência do lote;
+- idioma e branch/referência de trabalho;
+- quantidade de entradas adicionadas;
+- letras e quantidades por letra;
+- arquivos alterados;
+- eventuais candidatos descartados por duplicidade ou inadequação, quando isso ajudar a evitar repetição;
+- validações realmente executadas e problemas corrigidos;
+- limitações ou letras consideradas suficientemente cobertas.
+
+O histórico deve facilitar a continuidade entre sessões e evitar retrabalho. Não criar registros fictícios nem alterar retrospectivamente resultados sem evidência.
 ## 8. Formato de armazenamento e arquitetura de conteúdo
 
 O projeto mantém os arquivos **JSONL como fonte editorial oficial** e o **SQLite como produto gerado** a partir deles.
