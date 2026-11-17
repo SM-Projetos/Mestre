@@ -118,3 +118,44 @@ export global DiscoveryData {
     callback refresh-little-known();
     callback refresh-curious();
 }
+
+// Favorito listado na tela de favoritos.
+export struct FavoriteItem {
+    entry-id: string,
+    word: string,
+    detail: string,   // indicação curta de classe gramatical, quando disponível
+    language: string,
+}
+
+// Registro do histórico de consultas.
+// `entry-id` vazio = consulta sem verbete aberto correspondente.
+export struct HistoryItem {
+    entry-id: string,
+    word: string,
+    language: string,
+    when: string,     // data e horário formatados
+}
+
+// Dados pessoais do usuário (Fase 5): favoritos, histórico e
+// preferências. O Rust preenche na abertura e atualiza após cada
+// operação; tudo persistido no banco pessoal do usuário.
+export global UserData {
+    in-out property <[FavoriteItem]> favorites: [];
+
+    // O verbete aberto no momento está nos favoritos?
+    in-out property <bool> current-favorite: false;
+
+    in-out property <[HistoryItem]> history: [];
+
+    // Favorita ou remove o verbete aberto no momento.
+    callback toggle-favorite();
+
+    // Remove um item dos favoritos pelo identificador.
+    callback remove-favorite(string);
+
+    // Limpa todo o histórico.
+    callback clear-history();
+
+    // Persiste a preferência de tema quando alternada nas configurações.
+    callback theme-changed(bool);
+}

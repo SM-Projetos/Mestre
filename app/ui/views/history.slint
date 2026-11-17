@@ -1,15 +1,100 @@
-// Tela de histórico de pesquisas.
-// Fase 5: registro de consultas com palavra, idioma, data e horário,
-// com opção de limpar e de reabrir verbetes.
+// Tela de histórico (Fase 5).
+// Consultas realizadas com palavra, idioma, data e horário;
+// itens com verbete associado podem ser reabertos com um clique.
 
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState, UserData, HistoryItem } from "../state.slint";
+import { Card } from "../components/card.slint";
 import { EmptyState } from "../components/empty-state.slint";
+import { Button, ScrollView } from "std-widgets.slint";
+
+component HistoryRow inherits Card {
+    in property <HistoryItem> item;
+
+    height: 60px;
+    background: root.item.entry-id != "" && row-touch.has-hover
+        ? Colors.hover-overlay
+        : Colors.surface;
+    animate background { duration: 100ms; }
+
+    row-touch := TouchArea {
+        mouse-cursor: root.item.entry-id != "" ? MouseCursor.pointer : MouseCursor.default;
+        clicked => { AppState.open-word(root.item.entry-id); }
+    }
+
+    HorizontalLayout {
+        padding-left: Spacing.spacing-lg;
+        padding-right: Spacing.spacing-lg;
+        spacing: Spacing.spacing-md;
+
+        VerticalLayout {
+            alignment: center;
+            spacing: Spacing.spacing-xs;
+
+            Text {
+                text: root.item.word;
+                font-size: Typography.font-md;
+                font-weight: 600;
+                color: root.item.entry-id != "" ? Colors.text : Colors.text-secondary;
+                overflow: elide;
+            }
+
+            Text {
+                text: root.item.language;
+                font-size: Typography.font-xs;
+                color: Colors.text-tertiary;
+            }
+        }
+
+        Rectangle { horizontal-stretch: 1; }
+
+        Text {
+            text: root.item.when;
+            font-size: Typography.font-xs;
+            color: Colors.text-tertiary;
+            vertical-alignment: center;
+        }
+    }
+}
 
 export component HistoryView inherits Rectangle {
     background: transparent;
 
-    EmptyState {
-        title: "Histórico";
-        description: "Registre as consultas realizadas com palavra, idioma, data e horário — e reabra qualquer verbete com um clique.";
-        phase-note: "Fase 5";
+    ScrollView {
+        VerticalLayout {
+            padding: Spacing.spacing-xl;
+            padding-left: Spacing.spacing-2xl;
+            padding-right: Spacing.spacing-2xl;
+            spacing: Spacing.spacing-lg;
+            alignment: start;
+
+            HorizontalLayout {
+                spacing: Spacing.spacing-lg;
+
+                Text {
+                    text: "Histórico";
+                    font-size: Typography.font-display;
+                    font-weight: 700;
+                    color: Colors.text;
+                    horizontal-stretch: 1;
+                }
+
+                if UserData.history.length > 0 : Button {
+                    text: "Limpar histórico";
+                    clicked => { UserData.clear-history(); }
+                }
+            }
+
+            if UserData.history.length == 0 : EmptyState {
+                title: "Histórico vazio";
+                description: "As palavras pesquisadas e os verbetes abertos aparecem aqui, com idioma, data e horário. Nada é enviado para fora deste computador.";
+            }
+
+            for item in UserData.history : HistoryRow {
+                item: item;
+            }
+        }
     }
 }

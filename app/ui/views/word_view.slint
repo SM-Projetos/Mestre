@@ -6,9 +6,10 @@
 import { Colors } from "../theme/colors.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
-import { AppState, View, WordData } from "../state.slint";
+import { AppState, View, WordData, UserData } from "../state.slint";
 import { Card } from "../components/card.slint";
 import { EmptyState } from "../components/empty-state.slint";
+import { IconStar } from "../components/icons.slint";
 import { Button, ScrollView } from "std-widgets.slint";
 
 export component WordView inherits Rectangle {
@@ -28,6 +29,38 @@ export component WordView inherits Rectangle {
                     clicked => { AppState.open_view(View.search); }
                 }
                 Rectangle { horizontal-stretch: 1; }
+
+                // Favoritar / remover dos favoritos (Fase 5).
+                if WordData.loaded : Rectangle {
+                    height: 34px;
+                    border-radius: Spacing.radius-full;
+                    background: favorite-touch.has-hover ? Colors.hover-overlay : Colors.surface-alt;
+                    animate background { duration: 100ms; }
+
+                    favorite-touch := TouchArea {
+                        mouse-cursor: MouseCursor.pointer;
+                        clicked => { UserData.toggle-favorite(); }
+                    }
+
+                    HorizontalLayout {
+                        padding-left: Spacing.spacing-md;
+                        padding-right: Spacing.spacing-md;
+                        spacing: Spacing.spacing-xs;
+
+                        IconStar {
+                            width: 15px;
+                            height: 15px;
+                            stroke: UserData.current-favorite ? Colors.accent : Colors.text-tertiary;
+                        }
+
+                        Text {
+                            text: UserData.current-favorite ? "Nos favoritos" : "Favoritar";
+                            font-size: Typography.font-xs;
+                            color: UserData.current-favorite ? Colors.accent : Colors.text-secondary;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
             }
 
             if !WordData.loaded : EmptyState {

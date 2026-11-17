@@ -1,5 +1,7 @@
 //! Utilidades de base do aplicativo.
 
+pub mod paths;
+
 /// Normaliza um texto para pesquisa: converte para minúsculas e
 /// remove acentos e diacríticos das línguas suportadas
 /// (pt-BR, en, es, fr, de, it).

@@ -1,15 +1,115 @@
-// Tela de favoritos.
-// Fase 5: salvar e organizar verbetes e expressões.
-// Os dados pessoais ficarão separados dos bancos de idiomas.
+// Tela de favoritos (Fase 5).
+// Verbetes e expressões salvos pelo usuário, com remoção individual
+// e abertura direta do verbete. Os dados vivem no banco pessoal do
+// usuário, separado dos bancos de idiomas.
 
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState, UserData, FavoriteItem } from "../state.slint";
+import { Card } from "../components/card.slint";
 import { EmptyState } from "../components/empty-state.slint";
+import { IconClose } from "../components/icons.slint";
+import { ScrollView } from "std-widgets.slint";
+
+component FavoriteRow inherits Card {
+    in property <FavoriteItem> fav;
+
+    height: 64px;
+
+    // A linha abre o verbete; o botão à direita remove.
+    row-touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { AppState.open-word(root.fav.entry-id); }
+    }
+
+    HorizontalLayout {
+        padding-left: Spacing.spacing-lg;
+        padding-right: Spacing.spacing-md;
+        spacing: Spacing.spacing-md;
+
+        VerticalLayout {
+            alignment: center;
+            spacing: Spacing.spacing-xs;
+
+            Text {
+                text: root.fav.word;
+                font-size: Typography.font-md;
+                font-weight: 600;
+                color: Colors.text;
+                overflow: elide;
+            }
+
+            HorizontalLayout {
+                spacing: Spacing.spacing-md;
+                alignment: start;
+
+                if root.fav.detail != "" : Text {
+                    text: root.fav.detail;
+                    font-size: Typography.font-xs;
+                    color: Colors.text-tertiary;
+                    overflow: elide;
+                }
+
+                Text {
+                    text: root.fav.language;
+                    font-size: Typography.font-xs;
+                    color: Colors.text-tertiary;
+                }
+            }
+        }
+
+        Rectangle { horizontal-stretch: 1; }
+
+        Rectangle {
+            width: 30px;
+            height: 30px;
+            border-radius: Spacing.radius-full;
+            background: remove-touch.has-hover ? Colors.hover-overlay : Colors.surface-alt;
+            animate background { duration: 100ms; }
+
+            remove-touch := TouchArea {
+                mouse-cursor: MouseCursor.pointer;
+                clicked => { UserData.remove-favorite(root.fav.entry-id); }
+            }
+
+            IconClose {
+                width: 13px;
+                height: 13px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                stroke: Colors.text-tertiary;
+            }
+        }
+    }
+}
 
 export component FavoritesView inherits Rectangle {
     background: transparent;
 
-    EmptyState {
-        title: "Favoritos";
-        description: "Salve verbetes e expressões para consultar depois. Seus dados ficarão separados dos bancos de idiomas.";
-        phase-note: "Fase 5";
+    ScrollView {
+        VerticalLayout {
+            padding: Spacing.spacing-xl;
+            padding-left: Spacing.spacing-2xl;
+            padding-right: Spacing.spacing-2xl;
+            spacing: Spacing.spacing-lg;
+            alignment: start;
+
+            Text {
+                text: "Favoritos";
+                font-size: Typography.font-display;
+                font-weight: 700;
+                color: Colors.text;
+            }
+
+            if UserData.favorites.length == 0 : EmptyState {
+                title: "Nenhum favorito ainda";
+                description: "Abra um verbete e toque em “Favoritar” para guardá-lo aqui. Seus dados ficam neste computador, separados dos bancos de idiomas.";
+            }
+
+            for fav in UserData.favorites : FavoriteRow {
+                fav: fav;
+            }
+        }
     }
 }

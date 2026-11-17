@@ -13,6 +13,7 @@
 //! do usuário (`XDG_DATA_HOME/mestre` ou `~/.local/share/mestre`),
 //! separado dos bancos de idiomas distribuídos.
 
+use crate::core::paths::user_data_dir;
 use crate::database::{Entry, Expression, LanguageDb};
 use serde_json::{json, Value};
 use std::collections::hash_map::DefaultHasher;
@@ -52,7 +53,7 @@ pub struct DiscoveryStore {
 impl DiscoveryStore {
     /// Abre o repositório de seleções no diretório padrão do usuário.
     pub fn open() -> Self {
-        let dir = data_dir();
+        let dir = user_data_dir();
         let _ = std::fs::create_dir_all(&dir);
         Self {
             path: dir.join("discovery.json"),
@@ -82,20 +83,6 @@ impl DiscoveryStore {
             let _ = std::fs::write(&self.path, text);
         }
     }
-}
-
-/// Diretório de dados do usuário (XDG_DATA_HOME ou ~/.local/share).
-fn data_dir() -> PathBuf {
-    std::env::var_os("XDG_DATA_HOME")
-        .map(PathBuf::from)
-        .filter(|path| path.is_absolute())
-        .unwrap_or_else(|| {
-            let home = std::env::var_os("HOME")
-                .map(PathBuf::from)
-                .unwrap_or_else(|| PathBuf::from("."));
-            home.join(".local").join("share")
-        })
-        .join("mestre")
 }
 
 /// Ordena identificadores por um hash estável de (semente, id).

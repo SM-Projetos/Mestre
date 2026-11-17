@@ -6,6 +6,14 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — Fase 5: Recursos pessoais
+- **Banco pessoal do usuário** (`user.db`, SQLite) no diretório de dados do usuário (`XDG_DATA_HOME/mestre` ou `~/.local/share/mestre`), separado dos bancos de idiomas — atualizações do acervo nunca afetam dados pessoais. Esquema próprio versionado (v1): `favorites`, `history` e `preferences`.
+- **Favoritos**: botão "Favoritar" no cabeçalho do verbete, com estado em tempo real ("Nos favoritos"); tela com a lista salva (palavra, classe gramatical, idioma), remoção individual e abertura direta do verbete.
+- **Histórico de pesquisas**: toda consulta é registrada com palavra, idioma, data e horário (exibidos no fuso local); verbetes abertos também são registrados e podem ser reabertos com um clique. Consultas repetidas do mesmo termo atualizam o registro existente em vez de duplicá-lo; botão "Limpar histórico".
+- **Preferências**: o tema claro/escuro alternado em Configurações agora persiste e é reaplicado na inicialização.
+- Novo módulo `user` (favoritos, histórico, preferências) e `core::paths` (caminhos de dados do usuário, agora compartilhados com o módulo de descoberta).
+- 10 novos testes (favoritos, histórico, preferências, versão do esquema pessoal); total de 36 testes.
+
 ### Adicionado — Fase 4: Descobrir palavras
 - Tela inicial com as quatro seções planejadas, alimentadas pelo acervo real:
   - **Palavra do dia**: card em destaque com palavra, separação silábica, pronúncia, classe gramatical, definição e exemplo, com botão para abrir o verbete completo. A escolha é determinística por (data local, idioma) entre os verbetes marcados com `palavra_do_dia_elegivel`; a seleção persistida prevalece no mesmo dia — reabrir o aplicativo não a altera — e não é afetada pelos botões de renovação das outras seções.

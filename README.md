@@ -12,7 +12,7 @@ Fase atual: **Fase 1 — Fundação** ✅
 | 2 — Banco de dados | Esquema SQLite, carregamento de idiomas, ferramentas de validação | ✅ Concluída |
 | 3 — Pesquisa e verbetes | Campo de pesquisa, resultados, visualização completa de verbetes | ✅ Concluída (sugestões ao digitar pendentes) |
 | 4 — Descobrir palavras | Palavra do dia, palavras pouco conhecidas, curiosas e expressão popular | ✅ Concluída |
-| 5 — Recursos pessoais | Favoritos, histórico e preferências | ⏳ Pendente |
+| 5 — Recursos pessoais | Favoritos, histórico e preferências | ✅ Concluída |
 | 6 — Multilíngue | Gerenciamento de pacotes, painéis paralelos, relações semânticas | ⏳ Pendente |
 | 7 — Acabamento | Testes, otimização, acessibilidade e distribuição | ⏳ Pendente |
 
@@ -28,6 +28,8 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 - **Pesquisa funcional** (Fase 3): consulta por palavra, prefixo ou substring, ignorando acentos e maiúsculas, direto no banco local — com lista de resultados clicável.
 - **Verbete completo** (Fase 3): acepções numeradas com exemplos, sinônimos e antônimos, sílabas, pronúncia, classes gramaticais, etimologia e observações — seções ausentes são omitidas.
 - **Descobrir palavras** (Fase 4): tela inicial com palavra do dia (estável durante o dia, independente das renovações), palavras pouco conhecidas e curiosas renováveis por seção, e expressão popular — tudo a partir das classificações editoriais do acervo, com seleções persistidas no diretório do usuário.
+- **Favoritos e histórico** (Fase 5): verbetes favoritáveis com um clique, tela própria com remoção individual; histórico de pesquisas e verbetes abertos com data e horário, reabertura direta e limpeza total — tudo em um banco pessoal do usuário, separado dos bancos de idiomas.
+- **Preferências persistentes** (Fase 5): o tema escolhido é reaplicado na inicialização.
 - **Ferramentas de manutenção** (Fase 2): validação estrutural dos JSONL, detecção de duplicatas e construção do banco SQLite por idioma.
 - Estrutura modular de componentes Slint, pronta para receber as fases seguintes.
 
@@ -98,6 +100,7 @@ Mestre/
 │           └── settings.slint
 ├── database/
 │   └── schema.sql                  # Esquema SQLite versionado (Fase 2)
+│   └── user_schema.sql             # Esquema do banco pessoal do usuário (Fase 5)
 ├── dictionaries/                   # Dados editoriais por idioma (JSONL + banco)
 │   └── pt-BR/
 ├── metadata/

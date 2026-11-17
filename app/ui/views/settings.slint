@@ -1,12 +1,13 @@
 // Tela de configurações.
-// Fase 1: alternância funcional entre tema claro e escuro.
-// Fases seguintes: idiomas, painéis, pesquisa, histórico,
-// descoberta e preferências de inicialização.
+// Fase 5: tema persistido no banco pessoal do usuário.
+// Fases seguintes: idiomas, painéis, pesquisa, descoberta
+// e preferências de inicialização.
 
 import { Colors } from "../theme/colors.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { Card } from "../components/card.slint";
+import { UserData } from "../state.slint";
 import { ScrollView, Switch } from "std-widgets.slint";
 
 export component SettingsView inherits Rectangle {
@@ -62,6 +63,7 @@ export component SettingsView inherits Rectangle {
 
                         Switch {
                             checked <=> Colors.dark-mode;
+                            toggled => { UserData.theme-changed(Colors.dark-mode); }
                         }
                     }
                 }
@@ -80,7 +82,7 @@ export component SettingsView inherits Rectangle {
                     }
 
                     Text {
-                        text: "Idiomas e pacotes, painéis paralelos, preferências de pesquisa, histórico, descoberta de palavras e inicialização serão configuráveis nas fases seguintes do desenvolvimento.";
+                        text: "Idiomas e pacotes, painéis paralelos, preferências de pesquisa, descoberta de palavras e inicialização serão configuráveis nas fases seguintes do desenvolvimento.";
                         font-size: Typography.font-sm;
                         color: Colors.text-secondary;
                         wrap: word-wrap;
