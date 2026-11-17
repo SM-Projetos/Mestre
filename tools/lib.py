@@ -42,8 +42,13 @@ def normalize(text: str) -> str:
 
 
 def entry_id(language: str, word: str) -> str:
-    """Identificador estável de verbete: <idioma>-<palavra normalizada>."""
-    return f"{language}-{normalize(word)}"
+    """Identificador estável de verbete: <idioma>-<palavra normalizada>.
+
+    Espaços de locuções são convertidos em hífens, no mesmo padrão
+    usado pelas expressões, para manter os identificadores compactos
+    e consistentes.
+    """
+    return f"{language}-{normalize(word).replace(' ', '-')}"
 
 
 def sense_id(entry_identifier: str, position: int) -> str:

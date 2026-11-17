@@ -6,6 +6,13 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Sincronizado com o acervo pt-BR revisado (1.403 verbetes)
+- Mesclados os lotes editoriais do acervo pt-BR publicados no repositório remoto: os verbetes de semeadura antigos (`pt-BR-conhecimento`, `pt-BR-biblioteca`, `pt-BR-palavra`, entre outros) não existem mais; o acervo atual soma **1.403 verbetes em `draft`**.
+- Validação do acervo sem problemas; zero duplicatas; banco SQLite e manifesto **regenerados** (1.403 verbetes, 2 expressões). O README remoto já registrava a contagem atualizada.
+- Correção no validador `entry_id` (`tools/lib.py`): identificadores de locuções agora convertem espaços em hífens, no mesmo padrão já usado para expressões (`pt-BR-nicho-ecologico`). Nenhum id existente foi alterado — ids de palavras únicas permanecem idênticos.
+- Relações cruzadas: removidas as três relações pt-BR→en cujas origens desapareceram do acervo (conhecimento, biblioteca, palavra); acrescentada `pt-BR-aforismo-1 → en-aphorism-1`, com nota de correspondência documentada. Relações es→en mantidas.
+- Testes de integração atualizados para verbetes do acervo revisado (`acrimônia`, `abnegação`) e para listagem por letra verificada por prefixo; total de **42 testes verdes**.
+
 ### Alterado — acervo pt-BR (lote de 50 verbetes)
 - Acrescentados 50 verbetes originais aos arquivos alfabéticos: 15 em `A.jsonl`, 15 em `B.jsonl` e 20 em `C.jsonl`.
 - Os novos registros foram incorporados diretamente aos arquivos definitivos, preservando o conteúdo anterior e a ordenação alfabética; todos permanecem com `editorial_status: "draft"`.

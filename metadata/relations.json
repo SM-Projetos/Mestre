@@ -1,33 +1,13 @@
 [
   {
     "source_language": "pt-BR",
-    "source_entry_id": "pt-BR-conhecimento",
-    "source_sense_id": "pt-BR-conhecimento-2",
+    "source_entry_id": "pt-BR-aforismo",
+    "source_sense_id": "pt-BR-aforismo-1",
     "target_language": "en",
-    "target_entry_id": "en-knowledge",
-    "target_sense_id": "en-knowledge-1",
+    "target_entry_id": "en-aphorism",
+    "target_sense_id": "en-aphorism-1",
     "link_type": "translation",
-    "note": "Correspondência de sentido geral: informação e saber adquiridos (conhecimento / knowledge)."
-  },
-  {
-    "source_language": "pt-BR",
-    "source_entry_id": "pt-BR-biblioteca",
-    "source_sense_id": "pt-BR-biblioteca-1",
-    "target_language": "en",
-    "target_entry_id": "en-library",
-    "target_sense_id": "en-library-1",
-    "link_type": "translation",
-    "note": "Correspondência de sentido geral: coleção organizada de obras (biblioteca / library)."
-  },
-  {
-    "source_language": "pt-BR",
-    "source_entry_id": "pt-BR-palavra",
-    "source_sense_id": "pt-BR-palavra-1",
-    "target_language": "en",
-    "target_entry_id": "en-word",
-    "target_sense_id": "en-word-1",
-    "link_type": "translation",
-    "note": "Correspondência de sentido geral: unidade da língua com significado (palavra / word)."
+    "note": "Correspondência de sentido geral: enunciado conciso e expressivo de uma verdade ou princípio (aforismo / aphorism)."
   },
   {
     "source_language": "es",

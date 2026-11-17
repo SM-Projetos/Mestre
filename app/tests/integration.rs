@@ -42,12 +42,13 @@ fn metadados_do_pacote_batem_com_o_conteudo() {
 #[test]
 fn pesquisa_encontra_verbete_ignorando_acentos_e_maiusculas() {
     let Some(db) = seed_db() else { return };
-    // "biblioteca" tem acepções com posição 1..N e sinônimos por acepção.
+    // Verbete presente no acervo revisado, escolhido por ter acepção
+    // única e sinônimos documentados.
     let entry = db
-        .first_by_word("Biblioteca")
+        .first_by_word("ACRIMÔNIA")
         .unwrap()
-        .expect("verbete 'biblioteca' deveria existir no banco de semeadura");
-    assert_eq!(entry.word, "biblioteca");
+        .expect("verbete 'acrimônia' deveria existir no banco de semeadura");
+    assert_eq!(entry.word, "acrimônia");
     assert!(!entry.senses.is_empty());
 
     // Acepções ordenadas corretamente por posição (regressão do bug do builder).
@@ -59,31 +60,34 @@ fn pesquisa_encontra_verbete_ignorando_acentos_e_maiusculas() {
         );
         assert!(!sense.definition.is_empty());
     }
-    assert_eq!(entry.senses[0].synonyms, vec!["acervo", "coleção"]);
+    assert_eq!(entry.senses[0].synonyms, vec!["rispidez", "azedume"]);
 }
 
 #[test]
 fn pesquisa_por_prefixo_e_substring_no_banco_de_semeadura() {
     let Some(db) = seed_db() else { return };
-    let results = db.search("conhe", 50).unwrap();
+    let results = db.search("abne", 50).unwrap();
     assert!(
-        results.iter().any(|e| e.word == "conhecimento"),
-        "pesquisa por prefixo 'conhe' deveria encontrar 'conhecimento'"
+        results.iter().any(|e| e.word == "abnegação"),
+        "pesquisa por prefixo 'abne' deveria encontrar 'abnegação'"
     );
 
-    let contains = db.search("eci", 50).unwrap();
+    let contains = db.search("bneg", 50).unwrap();
     assert!(
-        contains.iter().any(|e| e.word == "conhecimento"),
-        "pesquisa por substring 'eci' deveria encontrar 'conhecimento'"
+        contains.iter().any(|e| e.word == "abnegação"),
+        "pesquisa por substring 'bneg' deveria encontrar 'abnegação'"
     );
 }
 
 #[test]
 fn listagem_por_letra_no_banco_de_semeadura() {
     let Some(db) = seed_db() else { return };
-    let words = db.words_by_letter('b', 100).unwrap();
+    let words = db.words_by_letter('b', 200).unwrap();
+    assert!(!words.is_empty(), "letra 'b' não deveria estar vazia");
     assert!(
-        words.iter().any(|e| e.word == "biblioteca"),
-        "letra 'b' deveria listar 'biblioteca'"
+        words
+            .iter()
+            .all(|e| e.word.to_lowercase().starts_with('b')),
+        "listagem por 'b' deve conter somente palavras iniciadas em 'b'"
     );
 }
