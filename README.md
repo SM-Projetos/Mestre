@@ -15,7 +15,6 @@ Fase atual: **Fase 6 — Multilíngue** ✅ Concluída
 | 5 — Recursos pessoais | Favoritos, histórico e preferências | ✅ Concluída |
 | 6 — Multilíngue | Idioma principal selecionável, troca em runtime, registro central, bancos por idioma, manifestos, semeadura editorial do inglês/espanhol, relações cruzadas e painéis paralelos | ✅ Concluída |
 | 7 — Acabamento | Testes, otimização, acessibilidade e distribuição | ⏳ Pendente |
-| 7 — Acabamento | Testes, otimização, acessibilidade e distribuição | ⏳ Pendente |
 
 Telas ainda não implementadas exibem um estado vazio com a fase em que chegarão — não há conteúdo fictício.
 
@@ -37,6 +36,7 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 - **Seleções da descoberta por idioma** (Fase 6): o arquivo de seleções agora é organizado por idioma, de modo que alternar o idioma principal não afeta a palavra do dia de cada um. O formato antigo é migrado automaticamente.
 - **Módulo `languages`** no Rust (Fase 6): leitura do registro central (`metadata/languages.json`), detecção de idiomas instalados por banco presente e localização do banco de um idioma em locais conhecidos.
 - **Manifesto do pacote** gerado pelo construtor (Fase 6): `manifest.json` com identificador, nome, variante, versão do pacote, número de verbetes e expressões, versão do esquema, data de atualização e integridade (SHA-256 do banco).
+- **Acervo editorial do português brasileiro**: desenvolvimento contínuo dos verbetes em `dictionaries/pt-BR/entries/`, com um arquivo JSONL por letra. O acervo possui atualmente **1.403 entradas**, ainda em estado `draft`; a divisão silábica é preliminar e a revisão linguística completa, incluindo pronúncia fonética, depende de validação individual. Os JSONL são a fonte editorial; após alterações, o banco SQLite e o manifesto devem ser regenerados por `python3 -m tools.build_database pt-BR` antes de distribuir o pacote.
 - **Semeadura editorial do inglês** (Fase 6): sete verbetes (*aphorism*, *etymology*, *idiom*, *knowledge*, *language*, *library*, *word*) e duas expressões (*break the ice*, *piece of cake*), todos marcados como `draft` com definições e etimologias originais, documentadas em `dictionaries/en/README.md` — o objetivo é validar o fluxo multilíngue de ponta a ponta, não publicar acervo pronto.
 - **Semeadura editorial do espanhol** (Fase 6): três verbetes (*conocimiento*, *biblioteca*, *palabra*) em `draft`, com relações cruzadas documentadas em `metadata/relations.json` para demonstrar os painéis paralelos.
 - **Relações cruzadas e painéis paralelos** (Fase 6): o verbete aberto exibe uma seção "Em outros idiomas" quando há correspondências registradas e o idioma de destino está instalado — com palavra, definição, nota de justificativa e botão para abrir o verbete nesse idioma.
