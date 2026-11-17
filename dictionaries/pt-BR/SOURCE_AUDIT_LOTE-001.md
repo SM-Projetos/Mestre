@@ -76,6 +76,6 @@ As seguintes páginas do Michaelis foram efetivamente consultadas para verificar
 
 ### Limite desta etapa
 
-Foram feitas 13 conferências de páginas de verbetes nesta rodada (12 páginas do Michaelis e uma página do Dicio, além da referência Michaelis para languidez). Isso não significa que as 100 entradas estejam revisadas. As demais fontes anteriormente registradas no arquivo ainda precisam ser abertas e avaliadas individualmente; links de referência não devem ser confundidos com conferência concluída.
+Foram conferidas 14 páginas de verbetes nesta rodada: 13 páginas do Michaelis e uma página do Dicio. Para languidez, as duas referências foram cotejadas. Isso não significa que as 100 entradas estejam revisadas. As demais fontes anteriormente registradas no arquivo ainda precisam ser abertas e avaliadas individualmente; links de referência não devem ser confundidos com conferência concluída.
 
 Nenhuma transcrição fonética IPA foi adicionada nesta rodada. A divisão silábica não substitui a transcrição fonética nem garante a pronúncia regional. Para pronúncia brasileira, será necessário registrar fonte específica e variedade de referência.
