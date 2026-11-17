@@ -223,7 +223,7 @@ O português brasileiro é a referência para os verbetes em português. Para ou
 - não traduzir mecanicamente definições ou exemplos;
 - produzir definições naturais e originais no idioma correspondente;
 - manter a estrutura editorial equivalente, adaptando apenas o que for necessário às características linguísticas;
-- não presumir que divisão silábica, IPA, classes gramaticais ou categorias funcionem da mesma maneira em todos os idiomas.
+- não presumir que divisão silábica, classes gramaticais ou categorias funcionem da mesma maneira em todos os idiomas.
 
 ## 10. Instrução permanente para agentes
 
