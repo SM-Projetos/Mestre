@@ -6,6 +6,14 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Conferência linguística — pt-BR (lote A-01)
+- Iniciada a conferência sistemática de divisão silábica e pronúncia dos dez verbetes do primeiro lote da letra A.
+- Corrigida a divisão silábica de `acuidade` para `a-cu-i-da-de`; a sequência ortográfica `u-i` é separada.
+- Conferidos como pontos de controle a tonicidade, os encontros vocálicos, a realização de consoantes em coda e as diferenças regionais relevantes.
+- As transcrições IPA não foram preenchidas nesta etapa: as referências consultadas apresentam variações regionais e, em alguns casos, dados indicativos ou gerados automaticamente. A inclusão exige seleção explícita de uma transcrição ampla de referência e validação suficiente; não se deve transformar uma variante local em padrão nacional.
+- O esquema atual armazena uma única string de pronúncia por verbete. O registro estruturado de múltiplas variantes regionais exigirá evolução do modelo de dados e da interface; por enquanto, nenhuma variante foi inventada ou comprimida em uma transcrição única.
+- Os dez verbetes permanecem em `draft`.
+
 ### Revisão editorial — pt-BR (lote A-01)
 - Revisados os dez primeiros verbetes da letra A: `abecedário`, `acolher`, `acuidade`, `alento`, `alvíssaras`, `alvitre`, `anuência`, `apogeu`, `aprazível` e `ardil`.
 - Refinadas definições, distinções entre acepções, exemplos e relações semânticas; removidas relações que não constituíam oposição direta.
