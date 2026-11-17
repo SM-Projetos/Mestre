@@ -6,7 +6,7 @@
 import { Colors } from "../theme/colors.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
-import { AppState, View, WordData, UserData } from "../state.slint";
+import { AppState, WordData, UserData } from "../state.slint";
 import { Card } from "../components/card.slint";
 import { EmptyState } from "../components/empty-state.slint";
 import { IconStar } from "../components/icons.slint";
@@ -25,8 +25,8 @@ export component WordView inherits Rectangle {
 
             HorizontalLayout {
                 Button {
-                    text: "← Voltar aos resultados";
-                    clicked => { AppState.open_view(View.search); }
+                    text: "← Voltar";
+                    clicked => { AppState.open_view(AppState.return-view); }
                 }
                 Rectangle { horizontal-stretch: 1; }
 

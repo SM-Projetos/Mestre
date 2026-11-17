@@ -25,6 +25,21 @@ fn today_iso() -> String {
     chrono::Local::now().format("%Y-%m-%d").to_string()
 }
 
+/// Trunca um texto para exibição em cartões: corta em até `max` caracteres
+/// respeitando um limite de palavra e acrescenta reticências.
+fn short_preview(text: &str, max: usize) -> String {
+    let trimmed = text.trim();
+    if trimmed.chars().count() <= max {
+        return trimmed.to_string();
+    }
+    let cut: String = trimmed.chars().take(max).collect();
+    let cut = match cut.rfind(' ') {
+        Some(idx) if idx > max / 2 => cut[..idx].trim_end().to_string(),
+        _ => cut,
+    };
+    format!("{cut}…")
+}
+
 /// Registro central de idiomas, em locais conhecidos.
 fn load_registry() -> Vec<languages::LanguageInfo> {
     for candidate in ["metadata/languages.json", "../metadata/languages.json"] {
@@ -130,6 +145,12 @@ fn main() {
         }
     }
 
+    // Dicionário: carrega a letra selecionada (A por padrão).
+    {
+        let letter = app.global::<DictionaryData>().get_selected_letter().to_string();
+        refresh_dictionary(&app, db_cell.borrow().as_ref(), &letter);
+    }
+
     // Dados pessoais na interface.
     if let Some(user) = user_db.as_ref() {
         refresh_favorites(&app, user);
@@ -203,6 +224,12 @@ fn main() {
         let db_guard = db_for_word.borrow();
         let db = db_guard.as_ref();
         let language = language_for_word.borrow().clone();
+        // Guarda a tela de origem para o botão "Voltar" do verbete.
+        let state = app.global::<AppState>();
+        let previous = state.get_current_view();
+        if previous != View::Word {
+            state.set_return_view(previous);
+        }
         open_word(
             &app,
             db,
@@ -243,6 +270,17 @@ fn main() {
             &language,
             &target_id,
         );
+    });
+
+    // Dicionário: cada letra solicitada lista os verbetes do acervo.
+    let app_weak = app.as_weak();
+    let db_for_dictionary = Rc::clone(&db_cell);
+    app.global::<DictionaryData>().on_letter_selected(move |letter| {
+        let app = app_weak.upgrade().expect("janela descartada");
+        let letter = letter.to_string();
+        app.global::<DictionaryData>().set_selected_letter(letter.as_str().into());
+        let guard = db_for_dictionary.borrow();
+        refresh_dictionary(&app, guard.as_ref(), &letter);
     });
 
     // Renovação independente: palavras pouco conhecidas.
@@ -488,6 +526,10 @@ fn apply_main_language(
         app.global::<DiscoveryData>().set_ready(false);
     }
 
+    // Dicionário: recarrega a letra selecionada no novo idioma.
+    let letter = app.global::<DictionaryData>().get_selected_letter().to_string();
+    refresh_dictionary(app, db_cell.borrow().as_ref(), &letter);
+
     // Atualiza a tela de idiomas e volta ao início.
     let registry = load_registry();
     let installed = languages::installed_language_ids(&languages::dictionaries_roots());
@@ -724,6 +766,53 @@ fn refresh_history(app: &AppWindow, db: &UserDb) {
         }
     };
     app.global::<UserData>().set_history(ModelRc::new(VecModel::from(items)));
+}
+
+/// Preenche a tela do dicionário com os verbetes da letra informada
+/// (lista leve: sem acepções, apenas palavra, sílabas, pronúncia,
+/// classe gramatical e a primeira definição como prévia).
+fn refresh_dictionary(app: &AppWindow, db: Option<&LanguageDb>, letter: &str) {
+    let data = app.global::<DictionaryData>();
+    let Some(initial) = letter.chars().next() else {
+        return;
+    };
+    let entries: Vec<DictionaryEntry> = match db {
+        Some(db) => match db.words_by_letter(initial.to_ascii_lowercase(), 500) {
+            Ok(found) => found
+                .iter()
+                .map(|entry| DictionaryEntry {
+                    id: entry.id.as_str().into(),
+                    word: entry.word.as_str().into(),
+                    syllables: entry.syllables.join("·").into(),
+                    pronunciation: entry
+                        .pronunciation
+                        .clone()
+                        .unwrap_or_default()
+                        .into(),
+                    part_of_speech: entry
+                        .parts_of_speech
+                        .first()
+                        .cloned()
+                        .unwrap_or_default()
+                        .into(),
+                    preview: db
+                        .first_definition(&entry.id)
+                        .ok()
+                        .flatten()
+                        .map(|definition| short_preview(&definition, 170))
+                        .unwrap_or_default()
+                        .into(),
+                })
+                .collect(),
+            Err(err) => {
+                eprintln!("Erro ao listar verbetes da letra {letter}: {err}");
+                Vec::new()
+            }
+        },
+        None => Vec::new(),
+    };
+    data.set_entries(ModelRc::new(VecModel::from(entries)));
+    data.set_ready(db.is_some());
 }
 
 /// Carrega os favoritos do banco pessoal para a interface.

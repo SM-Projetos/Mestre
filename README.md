@@ -27,6 +27,7 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 - **Banco de dados SQLite por idioma** (Fase 2): esquema relacional versionado com verbetes, acepções, exemplos, relações semânticas, expressões e classificações editoriais.
 - **Pesquisa funcional** (Fase 3): consulta por palavra, prefixo ou substring, ignorando acentos e maiúsculas, direto no banco local — com lista de resultados clicável.
 - **Verbete completo** (Fase 3): acepções numeradas com exemplos, sinônimos e antônimos, sílabas, pronúncia, classes gramaticais, etimologia e observações — seções ausentes são omitidas.
+- **Dicionário alfabético** (Fase 3): a tela Dicionário abre com botões redondos de A a Z no topo; a letra selecionada lista os verbetes do acervo (na forma normalizada) em cartões de tamanho flexível — palavra em destaque tipográfico, sílabas, pronúncia, classe gramatical como etiqueta e a primeira definição como prévia — com rolagem e um clique para abrir o verbete completo. A seleção da letra se mantém ao trocar o idioma principal.
 - **Descobrir palavras** (Fase 4): tela inicial com palavra do dia (estável durante o dia, independente das renovações), palavras pouco conhecidas e curiosas renováveis por seção, e expressão popular — tudo a partir das classificações editoriais do acervo, com seleções persistidas no diretório do usuário.
 - **Favoritos e histórico** (Fase 5): verbetes favoritáveis com um clique, tela própria com remoção individual; histórico de pesquisas e verbetes abertos com data e horário, reabertura direta e limpeza total — tudo em um banco pessoal do usuário, separado dos bancos de idiomas.
 - **Preferências persistentes** (Fase 5): o tema escolhido é reaplicado na inicialização.
@@ -96,7 +97,7 @@ Mestre/
 │           ├── home.slint
 │           ├── search.slint          # Resultados da pesquisa (Fase 3)
 │           ├── word_view.slint       # Verbete completo (Fase 3)
-│           ├── dictionary.slint
+│           ├── dictionary.slint      # Navegação alfabética A–Z (Fase 3)
 │           ├── explore.slint
 │           ├── languages.slint
 │           ├── favorites.slint

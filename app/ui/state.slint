@@ -8,6 +8,17 @@ export struct SearchResult {
     preview: string,
 }
 
+// Verbete listado na navegação alfabética do dicionário (lista leve,
+// sem acepções carregadas).
+export struct DictionaryEntry {
+    id: string,
+    word: string,
+    syllables: string,     // sílabas separadas por "·"
+    pronunciation: string,
+    part_of_speech: string,
+    preview: string,       // primeira definição, truncada
+}
+
 // Acepção pronta para exibição (listas achatadas em texto).
 export struct SenseView {
     definition: string,
@@ -35,6 +46,9 @@ export enum View {
 export global AppState {
     // Tela atualmente exibida na área principal.
     in-out property <View> current-view: View.home;
+
+    // Tela de origem ao abrir um verbete (para o botão "Voltar").
+    in-out property <View> return-view: View.search;
 
     // Última consulta digitada na barra de pesquisa.
     in-out property <string> search-query: "";
@@ -84,6 +98,23 @@ export global WordData {
 
     // Abre o verbete relacionado em outro idioma (Fase 6).
     callback open-parallel(string, string);
+}
+
+// Navegação alfabética do dicionário (tela Dicionário).
+// O Rust preenche na abertura, ao trocar de letra e ao trocar o
+// idioma principal; a seleção da letra persiste enquanto o app roda.
+export global DictionaryData {
+    // Há banco de idioma utilizável para o idioma principal?
+    in-out property <bool> ready: false;
+
+    // Letra atualmente selecionada (A–Z).
+    in-out property <string> selected-letter: "A";
+
+    // Verbetes da letra selecionada, em ordem alfabética.
+    in-out property <[DictionaryEntry]> entries: [];
+
+    // Solicita ao backend a listagem da letra informada ("A"–"Z").
+    callback letter-selected(string);
 }
 
 // Palavra do dia (tela inicial).

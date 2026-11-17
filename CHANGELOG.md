@@ -6,6 +6,14 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — Fase 3 (continuação): navegação alfabética do Dicionário
+- A tela **Dicionário** deixou de ser um placeholder: no topo, botões redondos de **A a Z** (com quebra de linha em janelas estreitas). A letra selecionada — destacada com a cor de apoio do tema — lista os verbetes do acervo (consulta pela forma normalizada, com acentos ignorados) em **cartões clicáveis**.
+- Cada cartão exibe o verbete em destaque tipográfico (fonte maior e em negrito), a separação silábica, a pronúncia (quando disponível), a classe gramatical como etiqueta e a primeira definição como prévia (truncada pelo backend em ~170 caracteres, cortando em limite de palavra).
+- Os cartões têm **tamanho flexível**: crescem para preencher a largura da linha (`FlexboxLayout` com `alignment: stretch`, `min-width` 240px e `max-width` 440px), mantêm largura uniforme por linha e acompanham o redimensionamento da janela e a edição do conteúdo.
+- Contagem de verbetes da letra no canto superior direito; mensagens próprias para banco ausente e para letra sem verbetes. O conteúdo usa rolagem (`ScrollView`).
+- Um clique no cartão abre o verbete completo; o botão "Voltar" do verbete agora retorna à **tela de origem** (Dicionário, Pesquisa etc.), em vez de sempre voltar à Pesquisa.
+- A letra selecionada é mantida no estado da interface e recarregada ao trocar o idioma principal.
+
 ### Sincronizado com o acervo pt-BR revisado (1.403 verbetes)
 - Mesclados os lotes editoriais do acervo pt-BR publicados no repositório remoto: os verbetes de semeadura antigos (`pt-BR-conhecimento`, `pt-BR-biblioteca`, `pt-BR-palavra`, entre outros) não existem mais; o acervo atual soma **1.403 verbetes em `draft`**.
 - Validação do acervo sem problemas; zero duplicatas; banco SQLite e manifesto **regenerados** (1.403 verbetes, 2 expressões). O README remoto já registrava a contagem atualizada.

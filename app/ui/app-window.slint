@@ -4,7 +4,7 @@
 import { Colors } from "theme/colors.slint";
 import { Typography } from "theme/typography.slint";
 import { Spacing } from "theme/spacing.slint";
-import { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, CrossLanguageView } from "state.slint";
+import { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, CrossLanguageView, DictionaryData, DictionaryEntry } from "state.slint";
 import { AppState, View, LanguagesData } from "state.slint";
 import { Sidebar } from "components/sidebar.slint";
 import { SearchBar } from "components/search-bar.slint";
@@ -21,7 +21,7 @@ import { SettingsView } from "views/settings.slint";
 import { WordView } from "views/word_view.slint";
 
 // Exporta o estado global e os modelos para a API Rust.
-export { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, CrossLanguageView, Colors }
+export { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, CrossLanguageView, DictionaryData, DictionaryEntry, Colors }
 
 export component AppWindow inherits Window {
     title: "Mestre — Dicionário Multilíngue";

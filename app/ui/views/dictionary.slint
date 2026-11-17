@@ -1,15 +1,257 @@
-// Tela do dicionário.
-// Fase 3: navegação pelo acervo por letra e verbetes detalhados
-// por acepção, com exemplos, sinônimos, antônimos e etimologia.
+// Tela do dicionário — navegação alfabética (Fase 3).
+// Letras A–Z no topo; cada letra lista os verbetes do acervo em
+// cartões clicáveis, com tamanho flexível que acompanha o
+// redimensionamento da janela e a edição do conteúdo.
+// Um clique abre o verbete completo.
 
-import { EmptyState } from "../components/empty-state.slint";
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState, DictionaryData, DictionaryEntry } from "../state.slint";
+import { Card } from "../components/card.slint";
+import { ScrollView } from "std-widgets.slint";
+
+// Botão redondo de letra (A–Z). A letra selecionada recebe destaque
+// com a cor de apoio do tema.
+component LetterButton inherits Rectangle {
+    in property <string> letter;
+
+    property <bool> selected: DictionaryData.selected-letter == root.letter;
+
+    width: 30px;
+    height: 30px;
+    border-radius: Spacing.radius-full;
+    background: root.selected
+        ? Colors.accent
+        : (touch.has-hover ? Colors.hover-overlay : Colors.surface-alt);
+    animate background { duration: 120ms; }
+
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { DictionaryData.letter-selected(root.letter); }
+    }
+
+    Text {
+        text: root.letter;
+        font-size: Typography.font-sm;
+        font-weight: root.selected ? 700 : 500;
+        color: root.selected ? #ffffff : Colors.text-secondary;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+// Cartão de verbete na listagem alfabética. Largura flexível:
+// cresce para preencher a linha (alinhamento stretch), respeitando
+// os limites mínimo e máximo.
+component EntryCard inherits Card {
+    in property <DictionaryEntry> entry;
+
+    min-width: 240px;
+    preferred-width: 300px;
+    max-width: 440px;
+    horizontal-stretch: 1;
+    min-height: 168px;
+
+    border-color: touch.has-hover ? Colors.accent : Colors.border;
+    animate border-color { duration: 140ms; }
+
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { AppState.open-word(root.entry.id); }
+    }
+
+    VerticalLayout {
+        padding: Spacing.spacing-lg;
+        spacing: Spacing.spacing-sm;
+
+        // Verbete com destaque tipográfico (nome da palavra).
+        Text {
+            text: root.entry.word;
+            font-size: Typography.font-xl;
+            font-weight: 700;
+            color: Colors.text;
+            overflow: elide;
+        }
+
+        // Separação silábica e pronúncia.
+        if root.entry.syllables != "" || root.entry.pronunciation != "" : HorizontalLayout {
+            spacing: Spacing.spacing-md;
+
+            if root.entry.syllables != "" : Text {
+                text: root.entry.syllables;
+                font-size: Typography.font-sm;
+                color: Colors.text-secondary;
+                vertical-alignment: center;
+            }
+
+            if root.entry.pronunciation != "" : Text {
+                text: root.entry.pronunciation;
+                font-size: Typography.font-sm;
+                color: Colors.lilac;
+                vertical-alignment: center;
+            }
+
+            Rectangle { horizontal-stretch: 1; }
+        }
+
+        // Classe gramatical.
+        if root.entry.part-of-speech != "" : HorizontalLayout {
+            Rectangle {
+                height: 24px;
+                horizontal-stretch: 0;
+                border-radius: Spacing.radius-full;
+                background: Colors.accent-soft;
+
+                HorizontalLayout {
+                    padding-left: Spacing.spacing-md;
+                    padding-right: Spacing.spacing-md;
+
+                    Text {
+                        text: root.entry.part-of-speech;
+                        font-size: Typography.font-xs;
+                        font-weight: 600;
+                        color: Colors.accent;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                }
+            }
+
+            Rectangle { horizontal-stretch: 1; }
+        }
+
+        // Primeira definição (prévia), para orientação na lista.
+        if root.entry.preview != "" : Text {
+            text: root.entry.preview;
+            font-size: Typography.font-sm;
+            color: Colors.text-secondary;
+            wrap: word-wrap;
+            vertical-stretch: 1;
+        }
+    }
+}
 
 export component DictionaryView inherits Rectangle {
     background: transparent;
 
-    EmptyState {
-        title: "Dicionário";
-        description: "Navegue pelo acervo completo do idioma, letra por letra, com verbetes detalhados por acepção.";
-        phase-note: "Fase 3";
+    VerticalLayout {
+        padding: Spacing.spacing-xl;
+        padding-left: Spacing.spacing-2xl;
+        padding-right: Spacing.spacing-2xl;
+        spacing: Spacing.spacing-lg;
+
+        // Cabeçalho
+        HorizontalLayout {
+            VerticalLayout {
+                spacing: Spacing.spacing-xs;
+
+                Text {
+                    text: "Dicionário";
+                    font-size: Typography.font-display;
+                    font-weight: 700;
+                    color: Colors.text;
+                }
+
+                Text {
+                    text: "Navegue pelo acervo do idioma, letra por letra.";
+                    font-size: Typography.font-sm;
+                    color: Colors.text-secondary;
+                }
+            }
+
+            Rectangle { horizontal-stretch: 1; }
+
+            if DictionaryData.entries.length > 0 : Rectangle {
+                height: 28px;
+                border-radius: Spacing.radius-full;
+                background: Colors.surface-alt;
+
+                HorizontalLayout {
+                    padding-left: Spacing.spacing-md;
+                    padding-right: Spacing.spacing-md;
+
+                    Text {
+                        text: "\{DictionaryData.entries.length} verbete(s) com “\{DictionaryData.selected-letter}”";
+                        font-size: Typography.font-xs;
+                        font-weight: 600;
+                        color: Colors.text-secondary;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+
+        // Letras A–Z (botões redondos, com quebra de linha se necessário).
+        FlexboxLayout {
+            spacing: Spacing.spacing-xs;
+
+            for letter in ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"] : LetterButton {
+                letter: letter;
+            }
+        }
+
+        // Sem banco de idioma para o idioma principal.
+        if !DictionaryData.ready : Card {
+            VerticalLayout {
+                padding: Spacing.spacing-lg;
+                spacing: Spacing.spacing-sm;
+
+                Text {
+                    text: "Banco de dados do idioma não encontrado.";
+                    font-size: Typography.font-md;
+                    font-weight: 600;
+                    color: Colors.text;
+                }
+
+                Text {
+                    text: "Construa o banco com `python3 -m tools.build_database pt-BR` na raiz do repositório.";
+                    font-size: Typography.font-sm;
+                    color: Colors.text-secondary;
+                    wrap: word-wrap;
+                }
+            }
+        }
+
+        // Letra sem verbetes no acervo.
+        if DictionaryData.ready && DictionaryData.entries.length == 0 : Card {
+            VerticalLayout {
+                padding: Spacing.spacing-lg;
+                spacing: Spacing.spacing-sm;
+
+                Text {
+                    text: "Nenhum verbete começando com “\{DictionaryData.selected-letter}”.";
+                    font-size: Typography.font-md;
+                    color: Colors.text-secondary;
+                    wrap: word-wrap;
+                }
+
+                Text {
+                    text: "O acervo ainda está em construção — novos lotes editoriais chegarão em etapas futuras.";
+                    font-size: Typography.font-sm;
+                    color: Colors.text-tertiary;
+                    wrap: word-wrap;
+                }
+            }
+        }
+
+        // Listagem da letra selecionada: cartões de tamanho flexível
+        // (alinhamento stretch), organizados em grade com quebra.
+        if DictionaryData.ready && DictionaryData.entries.length > 0 : ScrollView {
+            vertical-stretch: 1;
+            horizontal-stretch: 1;
+
+            FlexboxLayout {
+                width: 100%;
+                alignment: stretch;
+                spacing: Spacing.spacing-md;
+                padding-top: Spacing.spacing-xs;
+                padding-bottom: Spacing.spacing-lg;
+
+                for entry in DictionaryData.entries : EntryCard {
+                    entry: entry;
+                }
+            }
+        }
     }
 }
