@@ -6,6 +6,17 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — Fase 4: Descobrir palavras
+- Tela inicial com as quatro seções planejadas, alimentadas pelo acervo real:
+  - **Palavra do dia**: card em destaque com palavra, separação silábica, pronúncia, classe gramatical, definição e exemplo, com botão para abrir o verbete completo. A escolha é determinística por (data local, idioma) entre os verbetes marcados com `palavra_do_dia_elegivel`; a seleção persistida prevalece no mesmo dia — reabrir o aplicativo não a altera — e não é afetada pelos botões de renovação das outras seções.
+  - **Palavras pouco conhecidas** (três por vez, entre os 35 verbetes marcados) e **palavras curiosas** (três por vez, entre os 8 verbetes marcados): cada seção tem botão de renovação próprio, evita repetir imediatamente as palavras recém-exibidas e renova automaticamente quando o dia muda.
+  - **Expressão popular**: expressão do dia com significado visível no card, exemplo, região e contexto de uso.
+- Novo módulo `discovery` no Rust: seleção determinística por semente (hash estável de data, idioma e epoch), exclusão de repetições recentes e persistência em JSON no diretório de dados do usuário (`XDG_DATA_HOME/mestre` ou `~/.local/share/mestre`), separado dos bancos de idiomas.
+- Esquema do banco elevado à versão 2: a tabela `expressions` agora registra `editorial_status`; expressões em revisão exibem selo de rascunho no card.
+- Consultas novas no `database`: verbetes por tag de descoberta (`discovery_tags`), leitura de expressões e listagem completa de ids (fallback da palavra do dia).
+- Componentes de interface: `DiscoveryCard`, `ExpressionCard`, ícone de renovação e estados vazios explicativos em todas as seções.
+- 8 novos testes do módulo `discovery` (determinismo, exclusão de repetições, estabilidade da palavra do dia, independência da renovação manual e acervo vazio); total de 26 testes.
+
 ### Alterado — acervo pt-BR
 - Distribuídos os 100 verbetes do lote inicial em arquivos JSONL por letra, de A a Z, mesclados aos sete verbetes de semeadura já existentes.
 - Removido o arquivo agregado `LOTE-001.jsonl` após a distribuição, evitando que o construtor importe os mesmos registros duas vezes.

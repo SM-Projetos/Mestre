@@ -1,0 +1,67 @@
+// Cartão da expressão popular da tela inicial (Fase 4).
+// O significado fica visível diretamente no card, com exemplo e
+// região/contexto quando disponíveis. Transparência editorial:
+// expressões em revisão exibem o selo de rascunho.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { Card } from "card.slint";
+
+export component ExpressionCard inherits Card {
+    in property <string> expression-text;
+    in property <string> expression-meaning;
+    in property <string> expression-example;
+    in property <string> expression-region;
+    in property <string> expression-context;
+    in property <string> status;
+
+    VerticalLayout {
+        padding: Spacing.spacing-lg;
+        spacing: Spacing.spacing-sm;
+
+        Text {
+            text: root.expression-text;
+            font-size: Typography.font-xl;
+            font-weight: 600;
+            color: Colors.accent;
+        }
+
+        Text {
+            text: root.expression-meaning;
+            font-size: Typography.font-md;
+            color: Colors.text;
+            wrap: word-wrap;
+        }
+
+        if root.expression-example != "" : Text {
+            text: "“\{root.expression-example}”";
+            font-size: Typography.font-sm;
+            color: Colors.text-secondary;
+            wrap: word-wrap;
+        }
+
+        HorizontalLayout {
+            spacing: Spacing.spacing-md;
+            alignment: start;
+
+            if root.expression-region != "" : Text {
+                text: "Região: \{root.expression-region}";
+                font-size: Typography.font-xs;
+                color: Colors.text-tertiary;
+            }
+
+            if root.expression-context != "" : Text {
+                text: "Contexto: \{root.expression-context}";
+                font-size: Typography.font-xs;
+                color: Colors.text-tertiary;
+            }
+        }
+
+        if root.status == "draft" : Text {
+            text: "Rascunho editorial — conteúdo aguardando revisão";
+            font-size: Typography.font-xs;
+            color: Colors.warning;
+        }
+    }
+}

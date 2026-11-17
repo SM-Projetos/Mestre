@@ -1,14 +1,25 @@
 //! Mestre — Dicionário multilíngue offline.
 //!
-//! Fase 3 — Pesquisa e verbetes: a barra de pesquisa consulta o banco
-//! SQLite local e a tela de verbete exibe o conteúdo completo do acervo.
+//! Fase 4 — Descobrir palavras: além da pesquisa e dos verbetes
+//! (Fase 3), a tela inicial exibe a palavra do dia, palavras pouco
+//! conhecidas e curiosas e a expressão popular, com seleções
+//! determinísticas por dia e persistidas no diretório do usuário.
 
 slint::include_modules!();
 
 use app::database::{Entry, LanguageDb};
+use app::discovery::{self, DiscoveryStore};
 use slint::{ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
 use std::rc::Rc;
+
+/// Idioma principal da instalação (múltiplos idiomas chegam na Fase 6).
+const LANGUAGE: &str = "pt-BR";
+
+/// Data local de hoje, no formato ISO — semente das seleções diárias.
+fn today_iso() -> String {
+    chrono::Local::now().format("%Y-%m-%d").to_string()
+}
 
 /// Procura o banco do idioma principal em locais conhecidos.
 /// Funciona com `cargo run` executado na raiz do repositório ou em `app/`.
@@ -43,6 +54,15 @@ fn main() {
         eprintln!(
             "Aviso: banco pt-BR.db não encontrado. Construa com `python3 -m tools.build_database pt-BR` na raiz do repositório."
         );
+    }
+
+    // Tela inicial: carrega (ou renova) as seleções do dia e persiste.
+    let store = DiscoveryStore::open();
+    if let Some(db) = db.as_ref() {
+        match discovery::load_or_select(db, LANGUAGE, &today_iso(), &store) {
+            Ok(selections) => fill_discovery(&app, &selections),
+            Err(err) => eprintln!("Erro ao montar a tela inicial: {err}"),
+        }
     }
 
     // Pesquisa: consulta o banco, preenche os resultados e abre a tela.
@@ -116,10 +136,127 @@ fn main() {
         state.invoke_open_view(View::Word);
     });
 
+    // Renovação independente: palavras pouco conhecidas.
+    let app_weak = app.as_weak();
+    let db_for_little = db.clone();
+    let store_for_little = store.clone();
+    app.global::<DiscoveryData>().on_refresh_little_known(move || {
+        let app = app_weak.upgrade().expect("janela descartada");
+        if let Some(db) = db_for_little.as_ref() {
+            match discovery::refresh_section(
+                db,
+                LANGUAGE,
+                &today_iso(),
+                &store_for_little,
+                discovery::Section::LittleKnown,
+            ) {
+                Ok(entries) => app
+                    .global::<DiscoveryData>()
+                    .set_little_known(ModelRc::new(VecModel::from(items_model(&entries)))),
+                Err(err) => eprintln!("Erro ao renovar palavras pouco conhecidas: {err}"),
+            }
+        }
+    });
+
+    // Renovação independente: palavras curiosas.
+    let app_weak = app.as_weak();
+    let db_for_curious = db.clone();
+    let store_for_curious = store.clone();
+    app.global::<DiscoveryData>().on_refresh_curious(move || {
+        let app = app_weak.upgrade().expect("janela descartada");
+        if let Some(db) = db_for_curious.as_ref() {
+            match discovery::refresh_section(
+                db,
+                LANGUAGE,
+                &today_iso(),
+                &store_for_curious,
+                discovery::Section::Curious,
+            ) {
+                Ok(entries) => app
+                    .global::<DiscoveryData>()
+                    .set_curious(ModelRc::new(VecModel::from(items_model(&entries)))),
+                Err(err) => eprintln!("Erro ao renovar palavras curiosas: {err}"),
+            }
+        }
+    });
+
     app.run().expect("Falha ao executar o loop de eventos do Slint");
 }
 
 /// Transfere o verbete do banco para o estado global da interface.
+/// Converte verbetes em itens de descoberta (palavra + classe curta).
+fn items_model(entries: &[Entry]) -> Vec<DiscoveryItem> {
+    entries
+        .iter()
+        .map(|entry| DiscoveryItem {
+            entry_id: entry.id.as_str().into(),
+            word: entry.word.as_str().into(),
+            detail: entry
+                .parts_of_speech
+                .first()
+                .cloned()
+                .unwrap_or_default()
+                .into(),
+        })
+        .collect()
+}
+
+/// Transfere as seleções da tela inicial para o estado global da interface.
+fn fill_discovery(app: &AppWindow, selections: &discovery::HomeSelections) {
+    let data = app.global::<DiscoveryData>();
+    data.set_ready(true);
+
+    let mut wotd = WotdView::default();
+    if let Some(entry) = &selections.word_of_day {
+        wotd.loaded = true;
+        wotd.entry_id = entry.id.as_str().into();
+        wotd.word = entry.word.as_str().into();
+        wotd.syllables = if entry.syllables.is_empty() {
+            SharedString::default()
+        } else {
+            entry.syllables.join("·").into()
+        };
+        wotd.pronunciation = entry.pronunciation.clone().unwrap_or_default().into();
+        wotd.part_of_speech = entry
+            .parts_of_speech
+            .first()
+            .cloned()
+            .unwrap_or_default()
+            .into();
+        wotd.definition = entry
+            .senses
+            .first()
+            .map(|sense| sense.definition.as_str())
+            .unwrap_or_default()
+            .into();
+        wotd.example = entry
+            .senses
+            .first()
+            .and_then(|sense| sense.examples.first().cloned())
+            .unwrap_or_default()
+            .into();
+        wotd.status = entry.editorial_status.as_str().into();
+    }
+    data.set_wotd(wotd);
+
+    data.set_little_known(ModelRc::new(VecModel::from(items_model(
+        &selections.little_known,
+    ))));
+    data.set_curious(ModelRc::new(VecModel::from(items_model(&selections.curious))));
+
+    let mut expression = ExpressionView::default();
+    if let Some(expr) = &selections.expression {
+        expression.loaded = true;
+        expression.expression = expr.expression.as_str().into();
+        expression.meaning = expr.meaning.as_str().into();
+        expression.example = expr.examples.first().cloned().unwrap_or_default().into();
+        expression.region = expr.region.clone().unwrap_or_default().into();
+        expression.context = expr.context.clone().unwrap_or_default().into();
+        expression.status = expr.editorial_status.as_str().into();
+    }
+    data.set_expression(expression);
+}
+
 fn fill_word_data(app: &AppWindow, entry: &Entry) {
     let word = app.global::<WordData>();
     word.set_loaded(true);

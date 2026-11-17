@@ -71,3 +71,50 @@ export global WordData {
     in-out property <string> status: ""; // editorial_status (draft | review | reviewed)
     in-out property <[SenseView]> senses: [];
 }
+
+// Palavra do dia (tela inicial).
+export struct WotdView {
+    entry-id: string,
+    word: string,
+    syllables: string,
+    pronunciation: string,
+    part-of-speech: string,
+    definition: string,
+    example: string,
+    status: string,
+    loaded: bool,
+}
+
+// Palavra das seções de descoberta (pouco conhecidas / curiosas).
+export struct DiscoveryItem {
+    entry-id: string,
+    word: string,
+    detail: string, // indicação curta de classe gramatical, quando disponível
+}
+
+// Expressão popular em destaque na tela inicial.
+export struct ExpressionView {
+    expression: string,
+    meaning: string,
+    example: string,
+    region: string,
+    context: string,
+    status: string,
+    loaded: bool,
+}
+
+// Seleções da tela inicial "Descobrir palavras" (Fase 4).
+// O Rust preenche na abertura e nas renovações por seção.
+export global DiscoveryData {
+    // Acervo do idioma principal disponível?
+    in-out property <bool> ready: false;
+
+    in-out property <WotdView> wotd;
+    in-out property <[DiscoveryItem]> little-known: [];
+    in-out property <[DiscoveryItem]> curious: [];
+    in-out property <ExpressionView> expression;
+
+    // Renovação independente: cada seção tem seu próprio controle.
+    callback refresh-little-known();
+    callback refresh-curious();
+}

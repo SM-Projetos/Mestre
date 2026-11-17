@@ -1,0 +1,48 @@
+// Cartão de palavra das seções de descoberta (Fase 4).
+// Exibe a palavra e, quando disponível, uma indicação curta de classe
+// gramatical; a definição completa fica para o verbete aberto no clique.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState } from "../state.slint";
+
+export component DiscoveryCard inherits Rectangle {
+    in property <string> entry-id;
+    in property <string> item-word;
+    in property <string> item-detail;
+
+    height: 46px;
+    border-radius: Spacing.radius-md;
+    background: touch.has-hover ? Colors.hover-overlay : Colors.surface-alt;
+    animate background { duration: 100ms; }
+
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { AppState.open-word(root.entry-id); }
+    }
+
+    HorizontalLayout {
+        padding-left: Spacing.spacing-md;
+        padding-right: Spacing.spacing-md;
+        spacing: Spacing.spacing-sm;
+        alignment: start;
+
+        Text {
+            text: root.item-word;
+            font-size: Typography.font-md;
+            font-weight: 600;
+            color: Colors.text;
+            overflow: elide;
+            vertical-alignment: center;
+        }
+
+        if root.item-detail != "" : Text {
+            text: root.item-detail;
+            font-size: Typography.font-xs;
+            color: Colors.text-tertiary;
+            overflow: elide;
+            vertical-alignment: center;
+        }
+    }
+}

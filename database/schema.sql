@@ -10,7 +10,7 @@
 -- migrações futuras devem ser adicionadas em database/migrations/.
 
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 
 -- ------------------------------------------------------------
 -- Metadados do pacote (espelha o manifesto do idioma)
@@ -105,7 +105,8 @@ CREATE TABLE expressions (
     context    TEXT,
     examples   TEXT,                               -- JSON: ["…", …]
     tags       TEXT,                               -- JSON
-    updated_at TEXT
+    updated_at TEXT,
+    editorial_status TEXT DEFAULT 'draft'           -- draft | review | reviewed
 );
 
 CREATE INDEX idx_expressions_normalized ON expressions(normalized);

@@ -13,7 +13,7 @@ use std::path::Path;
 pub const SCHEMA_SQL: &str = include_str!("../../../database/schema.sql");
 
 /// Versão do esquema suportada por este código.
-pub const SCHEMA_VERSION: i64 = 1;
+pub const SCHEMA_VERSION: i64 = 2;
 
 /// Banco de dados de um idioma.
 pub struct LanguageDb {
@@ -57,6 +57,18 @@ pub struct PackageMeta {
     pub version: String,
     pub entry_count: i64,
     pub updated_at: String,
+}
+
+/// Expressão idiomática, popular ou coloquial (tabela `expressions`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Expression {
+    pub id: String,
+    pub expression: String,
+    pub meaning: String,
+    pub region: Option<String>,
+    pub context: Option<String>,
+    pub examples: Vec<String>,
+    pub editorial_status: String,
 }
 
 impl LanguageDb {
@@ -202,6 +214,60 @@ impl LanguageDb {
                 |row| row.get(0),
             )
             .optional()
+    }
+
+    /// Verbetes marcados com uma tag de descoberta (tabela `discovery_tags`).
+    ///
+    /// As acepções não são carregadas — a consulta é leve, para listagens;
+    /// use [`entry_by_id`] quando o verbete for exibido por completo.
+    pub fn entries_by_tag(&self, tag: &str, limit: usize) -> rusqlite::Result<Vec<Entry>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT e.id, e.word, e.syllables, e.pronunciation, e.parts_of_speech,
+                    e.etymology, e.notes, e.tags, e.editorial_status
+             FROM entries e
+             JOIN discovery_tags d ON d.entry_id = e.id
+             WHERE d.tag = ?1
+             ORDER BY e.word
+             LIMIT ?2",
+        )?;
+        let rows = stmt.query_map(params![tag, limit as i64], |row| {
+            self.row_to_entry(row)
+        })?;
+        rows.collect()
+    }
+
+    /// Todas as expressões do banco, em ordem alfabética.
+    pub fn expressions(&self) -> rusqlite::Result<Vec<Expression>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, text, meaning, region, context, examples, editorial_status
+             FROM expressions
+             ORDER BY text",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok(Expression {
+                id: row.get(0)?,
+                expression: row.get(1)?,
+                meaning: row.get(2)?,
+                region: row.get(3)?,
+                context: row.get(4)?,
+                examples: row
+                    .get::<_, Option<String>>(5)?
+                    .and_then(|json| serde_json::from_str(&json).ok())
+                    .unwrap_or_default(),
+                editorial_status: row.get(6)?,
+            })
+        })?;
+        rows.collect()
+    }
+
+    /// Todos os verbetes do banco (fallback da palavra do dia quando
+    /// nenhum verbete está marcado com `palavra_do_dia_elegivel`).
+    pub fn all_entry_ids(&self, limit: usize) -> rusqlite::Result<Vec<String>> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT id FROM entries ORDER BY word LIMIT ?1")?;
+        let rows = stmt.query_map(params![limit as i64], |row| row.get(0))?;
+        rows.collect()
     }
 
     /// Pesquisa por prefixo e por substring na forma normalizada.
@@ -496,6 +562,69 @@ mod tests {
         assert_eq!(entry.senses[0].synonyms, vec!["saber"]);
 
         assert!(db.entry_by_id("pt-BR-inexistente").unwrap().is_none());
+    }
+
+    #[test]
+    fn verbetes_por_tag_de_descoberta_sao_listados() {
+        let db = sample_db();
+        db.conn()
+            .execute_batch(
+                r#"
+                INSERT INTO entries (id, word, normalized, syllables, parts_of_speech,
+                                     editorial_status)
+                VALUES ('pt-BR-beneplacito', 'beneplácito', 'beneplacito', '[]',
+                        '["substantivo masculino"]', 'draft'),
+                       ('pt-BR-nescio', 'néscio', 'nescio', '[]', '["adjetivo"]', 'draft'),
+                       ('pt-BR-apogeu', 'apogeu', 'apogeu', '[]',
+                        '["substantivo masculino"]', 'draft');
+
+                INSERT INTO discovery_tags (entry_id, tag) VALUES
+                    ('pt-BR-beneplacito', 'pouco_conhecida'),
+                    ('pt-BR-nescio', 'pouco_conhecida'),
+                    ('pt-BR-apogeu', 'palavra_do_dia_elegivel');
+                "#,
+            )
+            .unwrap();
+
+        let little_known = db.entries_by_tag("pouco_conhecida", 10).unwrap();
+        assert_eq!(little_known.len(), 2, "só os verbetes marcados");
+        assert_eq!(little_known[0].word, "beneplácito", "ordem alfabética");
+
+        let limited = db.entries_by_tag("pouco_conhecida", 1).unwrap();
+        assert_eq!(limited.len(), 1);
+
+        let eligible = db.entries_by_tag("palavra_do_dia_elegivel", 10).unwrap();
+        assert_eq!(eligible.len(), 1);
+        assert_eq!(eligible[0].word, "apogeu");
+
+        assert!(db.entries_by_tag("tag_inexistente", 10).unwrap().is_empty());
+
+        // Fallback da palavra do dia: todos os verbetes do banco.
+        let all = db.all_entry_ids(10).unwrap();
+        assert_eq!(all.len(), 4, "conhecimento + 3 verbetes do teste");
+    }
+
+    #[test]
+    fn expressoes_sao_lidas_com_status_editorial() {
+        let db = sample_db();
+        db.conn()
+            .execute_batch(
+                r#"
+                INSERT INTO expressions (id, text, normalized, meaning, region, context,
+                                         examples, editorial_status)
+                VALUES ('pt-BR-pe-de-meia', 'pé de meia', 'pe de meia',
+                        'Reserva de dinheiro poupada.', 'Brasil', 'coloquial',
+                        '["Ele guardou um pé de meia."]', 'draft');
+                "#,
+            )
+            .unwrap();
+
+        let expressions = db.expressions().unwrap();
+        assert_eq!(expressions.len(), 1);
+        let expr = &expressions[0];
+        assert_eq!(expr.expression, "pé de meia");
+        assert_eq!(expr.editorial_status, "draft");
+        assert_eq!(expr.examples, vec!["Ele guardou um pé de meia."]);
     }
 
     #[test]

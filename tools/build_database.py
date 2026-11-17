@@ -122,8 +122,8 @@ def insert_expression(conn: sqlite3.Connection, expr: dict) -> None:
     conn.execute(
         """
         INSERT INTO expressions (id, text, normalized, meaning, region, context,
-                                 examples, tags, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                 examples, tags, updated_at, editorial_status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             expr["id"],
@@ -135,6 +135,7 @@ def insert_expression(conn: sqlite3.Connection, expr: dict) -> None:
             json_dumps(examples),
             json_dumps(tags),
             utc_now_iso(),
+            expr.get("editorial_status", "draft"),
         ),
     )
 
