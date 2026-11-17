@@ -136,6 +136,35 @@ export struct HistoryItem {
     when: string,     // data e horário formatados
 }
 
+// Pacote de idioma listado na tela de idiomas.
+export struct PackageInfo {
+    id: string,
+    name: string,
+    variant: string,
+    installed: bool,
+    entry-count: int,
+    expression-count: int,
+    current: bool,
+}
+
+// Gerenciamento de idiomas (Fase 6): pacotes, seletor do idioma
+// principal e troca de idioma em tempo de execução.
+export global LanguagesData {
+    in-out property <[PackageInfo]> packages: [];
+
+    // Idiomas com banco instalado (ordem do seletor na barra superior).
+    in-out property <[string]> installed-ids: [];
+    in-out property <[string]> installed-labels: [];
+    in-out property <int> current-index: 0;
+
+    // Define o idioma principal pelo identificador (tela de idiomas).
+    callback select-main(string);
+
+    // Define o idioma principal pelo rótulo escolhido no seletor
+    // da barra superior (o ComboBox informa o valor selecionado).
+    callback select-main-label(string);
+}
+
 // Dados pessoais do usuário (Fase 5): favoritos, histórico e
 // preferências. O Rust preenche na abertura e atualiza após cada
 // operação; tudo persistido no banco pessoal do usuário.

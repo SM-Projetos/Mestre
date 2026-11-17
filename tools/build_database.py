@@ -225,7 +225,41 @@ def build(language_id: str) -> int:
     print(f"Banco construído: {db_path}")
     print(f"  Verbetes:    {len(entries)}")
     print(f"  Expressões:  {len(expressions)}")
+    write_manifest(db_path=db_path, language_id=language_id,
+                   entry_count=len(entries), expression_count=len(expressions))
     return 0
+
+
+def write_manifest(db_path, language_id: str,
+                   entry_count: int, expression_count: int) -> None:
+    """Gera o manifesto do pacote (AGENTS.md, seção 9)."""
+    import hashlib
+
+    schema_version = None
+    conn = sqlite3.connect(str(db_path))
+    try:
+        schema_version = conn.execute("PRAGMA user_version").fetchone()[0]
+    finally:
+        conn.close()
+
+    digest = hashlib.sha256(db_path.read_bytes()).hexdigest()
+    manifest = {
+        "language_id": language_id,
+        "name": _meta_value(language_id, "name"),
+        "variant": _meta_value(language_id, "variant"),
+        "package_version": _meta_value(language_id, "package_version"),
+        "entry_count": entry_count,
+        "expression_count": expression_count,
+        "schema_version": schema_version,
+        "updated_at": utc_now_iso(),
+        "integrity": {"algorithm": "sha256", "database": digest},
+    }
+    manifest_path = db_path.parent / "manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"  Manifesto:   {manifest_path}")
 
 
 def _meta_value(language_id: str, key: str) -> str:

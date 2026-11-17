@@ -9,9 +9,11 @@
 //!   repetir imediatamente as palavras recém-exibidas.
 //! - **Expressão popular**: escolha diária entre as expressões do acervo.
 //!
-//! As seleções são persistidas em um arquivo JSON no diretório de dados
-//! do usuário (`XDG_DATA_HOME/mestre` ou `~/.local/share/mestre`),
-//! separado dos bancos de idiomas distribuídos.
+//! As seleções são persistidas **por idioma** em um arquivo JSON no
+//! diretório de dados do usuário (`XDG_DATA_HOME/mestre` ou
+//! `~/.local/share/mestre`), separado dos bancos de idiomas
+//! distribuídos: alternar o idioma principal não altera a palavra do
+//! dia de cada idioma durante o dia.
 
 use crate::core::paths::user_data_dir;
 use crate::database::{Entry, Expression, LanguageDb};
@@ -83,6 +85,43 @@ impl DiscoveryStore {
             let _ = std::fs::write(&self.path, text);
         }
     }
+}
+
+/// Lê o estado persistido de um idioma; estado ausente ou corrompido
+/// vira objeto vazio. Migra o formato antigo (seleção única com campo
+/// `language`) para o armazenamento por idioma.
+fn load_language_state(store: &DiscoveryStore, language: &str) -> Value {
+    let state = store.load();
+    if !state.is_object() {
+        return json!({});
+    }
+    if let Some(scoped) = state
+        .get("languages")
+        .and_then(|langs| langs.get(language))
+    {
+        return scoped.clone();
+    }
+    // Formato antigo: só preserva o que pertence a este idioma.
+    let mut scoped = json!({});
+    for key in ["word_of_day", "expression"] {
+        if let Some(item) = state.get(key) {
+            if item.get("language").and_then(Value::as_str) == Some(language) {
+                scoped[key] = item.clone();
+            }
+        }
+    }
+    scoped
+}
+
+/// Grava o estado persistido de um idioma, preservando os demais.
+fn save_language_state(store: &DiscoveryStore, language: &str, scoped: &Value) {
+    let mut state = store.load();
+    if !state.is_object() {
+        state = json!({});
+    }
+    let mut languages = state.get("languages").cloned().unwrap_or_else(|| json!({}));
+    languages[language] = scoped.clone();
+    store.save(&json!({ "languages": languages }));
 }
 
 /// Ordena identificadores por um hash estável de (semente, id).
@@ -262,15 +301,14 @@ pub fn load_or_select(
     date: &str,
     store: &DiscoveryStore,
 ) -> rusqlite::Result<HomeSelections> {
-    let mut state = store.load();
+    let mut state = load_language_state(store, language);
     if !state.is_object() {
         state = json!({});
     }
 
-    // Palavra do dia: persistida no mesmo dia prevalece.
+    // Palavra do dia: persistida no mesmo dia prevalece (por idioma).
     let wotd_state = state.get("word_of_day").cloned().unwrap_or_else(|| json!({}));
-    let same_day = wotd_state.get("date").and_then(Value::as_str) == Some(date)
-        && wotd_state.get("language").and_then(Value::as_str) == Some(language);
+    let same_day = wotd_state.get("date").and_then(Value::as_str) == Some(date);
     let persisted_id = wotd_state
         .get("entry_id")
         .and_then(Value::as_str)
@@ -281,7 +319,7 @@ pub fn load_or_select(
         pick_word_of_day(db, language, date, None)?
     };
     if let Some(id) = &word_of_day_id {
-        state["word_of_day"] = json!({"date": date, "language": language, "entry_id": id});
+        state["word_of_day"] = json!({"date": date, "entry_id": id});
     }
 
     // Seções renováveis.
@@ -291,8 +329,7 @@ pub fn load_or_select(
 
     // Expressão popular.
     let expr_state = state.get("expression").cloned().unwrap_or_else(|| json!({}));
-    let expr_same_day = expr_state.get("date").and_then(Value::as_str) == Some(date)
-        && expr_state.get("language").and_then(Value::as_str) == Some(language);
+    let expr_same_day = expr_state.get("date").and_then(Value::as_str) == Some(date);
     let expr_persisted = expr_state
         .get("expression_id")
         .and_then(Value::as_str)
@@ -303,10 +340,10 @@ pub fn load_or_select(
         pick_expression(db, language, date, None)?
     };
     if let Some(id) = &expression_id {
-        state["expression"] = json!({"date": date, "language": language, "expression_id": id});
+        state["expression"] = json!({"date": date, "expression_id": id});
     }
 
-    store.save(&state);
+    save_language_state(store, language, &state);
 
     Ok(HomeSelections {
         word_of_day: load_single_entry(db, word_of_day_id.as_deref())?,
@@ -325,7 +362,7 @@ pub fn refresh_section(
     store: &DiscoveryStore,
     section: Section,
 ) -> rusqlite::Result<Vec<Entry>> {
-    let mut state = store.load();
+    let mut state = load_language_state(store, language);
     if !state.is_object() {
         state = json!({});
     }
@@ -335,7 +372,7 @@ pub fn refresh_section(
         Section::Curious => ("curious", TAG_CURIOUS),
     };
     let ids = renew_section(&mut state, db, key, tag, language, date, true)?;
-    store.save(&state);
+    save_language_state(store, language, &state);
     load_entries(db, &ids)
 }
 
@@ -513,6 +550,34 @@ mod tests {
         assert_eq!(
             after.word_of_day.as_ref().unwrap().id, wotd_id,
             "a palavra do dia é independente das renovações"
+        );
+    }
+
+    #[test]
+    fn troca_de_idioma_preserva_a_palavra_do_dia_de_cada_um() {
+        let db = tagged_db();
+        let store = DiscoveryStore::at(
+            std::env::temp_dir().join(format!("mestre-test-{}-langs2.json", std::process::id())),
+        );
+
+        let day = "2026-11-17";
+        let pt = load_or_select(&db, "pt-BR", day, &store).unwrap();
+        let en = load_or_select(&db, "en", day, &store).unwrap();
+
+        // Depois de alternar entre idiomas, cada um mantém a própria
+        // palavra do dia no mesmo dia.
+        let pt_again = load_or_select(&db, "pt-BR", day, &store).unwrap();
+        let en_again = load_or_select(&db, "en", day, &store).unwrap();
+
+        assert_eq!(
+            pt.word_of_day.as_ref().unwrap().id,
+            pt_again.word_of_day.as_ref().unwrap().id,
+            "alternar idiomas não muda a palavra do dia de pt-BR"
+        );
+        assert_eq!(
+            en.word_of_day.as_ref().unwrap().id,
+            en_again.word_of_day.as_ref().unwrap().id,
+            "alternar idiomas não muda a palavra do dia de en"
         );
     }
 

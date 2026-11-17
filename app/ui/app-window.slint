@@ -4,10 +4,12 @@
 import { Colors } from "theme/colors.slint";
 import { Typography } from "theme/typography.slint";
 import { Spacing } from "theme/spacing.slint";
-import { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem } from "state.slint";
+import { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo } from "state.slint";
+import { AppState, View, LanguagesData } from "state.slint";
 import { Sidebar } from "components/sidebar.slint";
 import { SearchBar } from "components/search-bar.slint";
 import { IconSliders } from "components/icons.slint";
+import { ComboBox } from "std-widgets.slint";
 import { HomeView } from "views/home.slint";
 import { SearchView } from "views/search.slint";
 import { DictionaryView } from "views/dictionary.slint";
@@ -19,7 +21,7 @@ import { SettingsView } from "views/settings.slint";
 import { WordView } from "views/word_view.slint";
 
 // Exporta o estado global e os modelos para a API Rust.
-export { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, Colors }
+export { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, Colors }
 
 export component AppWindow inherits Window {
     title: "Mestre — Dicionário Multilíngue";
@@ -51,6 +53,14 @@ export component AppWindow inherits Window {
                     SearchBar {
                         horizontal-stretch: 1;
                         max-width: 620px;
+                    }
+
+                    // Seleção do idioma principal (Fase 6).
+                    ComboBox {
+                        model: LanguagesData.installed-labels;
+                        current-index <=> LanguagesData.current-index;
+                        min-width: 130px;
+                        selected(v) => { LanguagesData.select-main-label(v); }
                     }
 
                     settings-btn := Rectangle {

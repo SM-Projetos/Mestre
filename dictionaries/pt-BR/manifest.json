@@ -1,0 +1,14 @@
+{
+  "language_id": "pt-BR",
+  "name": "Português",
+  "variant": "Português brasileiro",
+  "package_version": "0.1.0",
+  "entry_count": 107,
+  "expression_count": 2,
+  "schema_version": 2,
+  "updated_at": "2026-11-17T01:41:24Z",
+  "integrity": {
+    "algorithm": "sha256",
+    "database": "fb417155110e60c5b709f65f2325dd6d47e0d0189de9c35f1379ac6a69fd93c5"
+  }
+}

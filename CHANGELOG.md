@@ -6,6 +6,18 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — Fase 6: Multilíngue
+- **Seleção do idioma principal** na barra superior: a lista mostra apenas os idiomas instalados, e a troca recarrega o banco, a busca, a palavra do dia e as seções de descoberta do idioma escolhido. A preferência `main_language` é persistida e reaplicada na inicialização.
+- **Tela de Idiomas real**: cada idioma do registro central aparece com o estado verificado em disco — pacote instalado (contagem de verbetes e expressões lidas do banco) com botão "Definir como principal", ou "pacote ainda não publicado". Nenhum estado fictício: o que importa é o que existe de fato.
+- **Módulo `languages`** no Rust: leitura do registro central (`metadata/languages.json`), detecção de idiomas instalados por banco presente e localização do banco de um idioma em locais conhecidos (4 testes, incluindo um que valida o registro real em tempo de compilação).
+- **Manifesto do pacote** gerado pelo construtor (`manifest.json`): identificador, nome, variante, versão do pacote, número de verbetes e expressões, versão do esquema, data de atualização e integridade (SHA-256 do banco), conforme a seção 9 das instruções do projeto.
+- **Semeadura editorial do inglês (`en`)**: sete verbetes (*aphorism*, *etymology*, *idiom*, *knowledge*, *language*, *library*, *word*) e duas expressões (*break the ice*, *piece of cake*), todos `editorial_status: "draft"`, com definições e etimologias originais e pendências de conferência documentadas em `dictionaries/en/README.md`. O objetivo é validar o fluxo multilíngue de ponta a ponta, não publicar acervo pronto.
+- **Seleções da descoberta por idioma**: o arquivo de seleções passou a ser organizado por idioma, de modo que alternar o idioma principal não altera a palavra do dia de cada um. O formato antigo é migrado automaticamente.
+- 5 novos testes (registro de idiomas, detecção de instalados, localização de banco e estabilidade da palavra do dia por idioma); total de 41 testes.
+
+### Corrigido
+- `database/user_schema.sql`: a criação de tabelas e índices do banco pessoal agora usa `IF NOT EXISTS`; reabrir o aplicativo em um banco já criado deixava de funcionar (`table favorites already exists`).
+
 ### Adicionado — Fase 5: Recursos pessoais
 - **Banco pessoal do usuário** (`user.db`, SQLite) no diretório de dados do usuário (`XDG_DATA_HOME/mestre` ou `~/.local/share/mestre`), separado dos bancos de idiomas — atualizações do acervo nunca afetam dados pessoais. Esquema próprio versionado (v1): `favorites`, `history` e `preferences`.
 - **Favoritos**: botão "Favoritar" no cabeçalho do verbete, com estado em tempo real ("Nos favoritos"); tela com a lista salva (palavra, classe gramatical, idioma), remoção individual e abertura direta do verbete.

@@ -1,71 +1,63 @@
 //! Mestre — Dicionário multilíngue offline.
 //!
-//! Fase 4 — Descobrir palavras: além da pesquisa e dos verbetes
-//! (Fase 3), a tela inicial exibe a palavra do dia, palavras pouco
-//! conhecidas e curiosas e a expressão popular, com seleções
-//! determinísticas por dia e persistidas no diretório do usuário.
+//! Fase 6 — Multilíngue: o idioma principal é selecionável na barra
+//! superior (ou na tela de idiomas), persistido nas preferências e
+//! trocado em tempo de execução. Cada idioma é um banco SQLite
+//! independente, com manifesto gerado na construção.
+//!
+//! Fases anteriores: pesquisa e verbetes (Fase 3), descoberta de
+//! palavras (Fase 4) e dados pessoais (Fase 5).
 
 slint::include_modules!();
 
+use app::core::paths;
 use app::database::{Entry, LanguageDb};
 use app::discovery::{self, DiscoveryStore};
+use app::languages;
 use app::user::{favorites, history, preferences, UserDb};
-use app::core::paths;
 use slint::{ModelRc, SharedString, VecModel};
-use std::path::PathBuf;
+use std::cell::RefCell;
+use std::path::Path;
 use std::rc::Rc;
-
-/// Idioma principal da instalação (múltiplos idiomas chegam na Fase 6).
-const LANGUAGE: &str = "pt-BR";
 
 /// Data local de hoje, no formato ISO — semente das seleções diárias.
 fn today_iso() -> String {
     chrono::Local::now().format("%Y-%m-%d").to_string()
 }
 
-/// Procura o banco do idioma principal em locais conhecidos.
-/// Funciona com `cargo run` executado na raiz do repositório ou em `app/`.
-fn locate_database() -> Option<PathBuf> {
-    [
-        PathBuf::from("dictionaries/pt-BR/pt-BR.db"),
-        PathBuf::from("../dictionaries/pt-BR/pt-BR.db"),
-    ]
-    .into_iter()
-    .find(|path| path.exists())
+/// Registro central de idiomas, em locais conhecidos.
+fn load_registry() -> Vec<languages::LanguageInfo> {
+    for candidate in ["metadata/languages.json", "../metadata/languages.json"] {
+        if let Ok(infos) = languages::load_registry(Path::new(candidate)) {
+            return infos;
+        }
+    }
+    eprintln!("Aviso: registro central de idiomas não encontrado (metadata/languages.json).");
+    Vec::new()
+}
+
+/// Nome de exibição de um idioma a partir do registro central.
+fn display_name(registry: &[languages::LanguageInfo], id: &str) -> String {
+    registry
+        .iter()
+        .find(|info| info.id == id)
+        .map(|info| info.name.clone())
+        .unwrap_or_else(|| id.to_string())
+}
+
+/// Carrega as contagens de um pacote instalado (verbetes, expressões).
+fn package_counts(language_id: &str) -> (i64, i64) {
+    languages::locate_database(language_id)
+        .and_then(|path| LanguageDb::open(&path).ok())
+        .and_then(|db| {
+            let meta = db.package_meta().ok()?;
+            Some((meta.entry_count, db.count_expressions().unwrap_or(0)))
+        })
+        .unwrap_or((0, 0))
 }
 
 fn main() {
     let app = AppWindow::new().expect("Falha ao criar a janela principal");
-
-    let db: Option<Rc<LanguageDb>> = locate_database().and_then(|path| {
-        match LanguageDb::open(&path) {
-            Ok(db) => {
-                if let Err(err) = db.check_schema() {
-                    eprintln!("Aviso: {err}");
-                }
-                Some(Rc::new(db))
-            }
-            Err(err) => {
-                eprintln!("Aviso: falha ao abrir o banco {:?}: {err}", path);
-                None
-            }
-        }
-    });
-
-    if db.is_none() {
-        eprintln!(
-            "Aviso: banco pt-BR.db não encontrado. Construa com `python3 -m tools.build_database pt-BR` na raiz do repositório."
-        );
-    }
-
-    // Tela inicial: carrega (ou renova) as seleções do dia e persiste.
-    let store = DiscoveryStore::open();
-    if let Some(db) = db.as_ref() {
-        match discovery::load_or_select(db, LANGUAGE, &today_iso(), &store) {
-            Ok(selections) => fill_discovery(&app, &selections),
-            Err(err) => eprintln!("Erro ao montar a tela inicial: {err}"),
-        }
-    }
 
     // Banco pessoal do usuário: favoritos, histórico e preferências.
     let user_db: Option<Rc<UserDb>> = match UserDb::open(&paths::user_db_path()) {
@@ -83,31 +75,91 @@ fn main() {
             Ok(None) => {}
             Err(err) => eprintln!("Aviso: não foi possível ler preferências: {err}"),
         }
+    }
+
+    // Idiomas: registro central + bancos instalados + idioma principal.
+    let registry = load_registry();
+    let installed = languages::installed_language_ids(&languages::dictionaries_roots());
+
+    let saved_language = user_db
+        .as_ref()
+        .and_then(|user| preferences::get(user, "main_language").ok())
+        .flatten();
+    let main_language = saved_language
+        .filter(|id| installed.iter().any(|known| known == id))
+        .or_else(|| {
+            installed
+                .iter()
+                .find(|known| known.as_str() == "pt-BR")
+                .cloned()
+        })
+        .or_else(|| installed.first().cloned())
+        .unwrap_or_else(|| "pt-BR".to_string());
+
+    let current_language = Rc::new(RefCell::new(main_language.clone()));
+    let db_cell: Rc<RefCell<Option<LanguageDb>>> = Rc::new(RefCell::new(
+        languages::locate_database(&main_language).and_then(|path| match LanguageDb::open(&path) {
+            Ok(db) => {
+                if let Err(err) = db.check_schema() {
+                    eprintln!("Aviso: {err}");
+                }
+                Some(db)
+            }
+            Err(err) => {
+                eprintln!("Aviso: falha ao abrir o banco {:?}: {err}", path);
+                None
+            }
+        }),
+    ));
+
+    if db_cell.borrow().is_none() {
+        eprintln!(
+            "Aviso: nenhum banco de idioma encontrado. Construa com `python3 -m tools.build_database pt-BR` na raiz do repositório."
+        );
+    }
+
+    // Estado compartilhado das telas de idiomas e do seletor da barra superior.
+    refresh_packages(&app, &registry, &installed, &main_language);
+
+    // Tela inicial: carrega (ou renova) as seleções do dia e persiste.
+    let store = DiscoveryStore::open();
+    if let Some(db) = db_cell.borrow().as_ref() {
+        match discovery::load_or_select(db, &main_language, &today_iso(), &store) {
+            Ok(selections) => fill_discovery(&app, &selections),
+            Err(err) => eprintln!("Erro ao montar a tela inicial: {err}"),
+        }
+    }
+
+    // Dados pessoais na interface.
+    if let Some(user) = user_db.as_ref() {
         refresh_favorites(&app, user);
         refresh_history(&app, user);
     }
 
     // Pesquisa: consulta o banco, preenche os resultados e abre a tela.
     let app_weak = app.as_weak();
-    let db_for_search = db.clone();
+    let db_for_search = Rc::clone(&db_cell);
     let user_for_search = user_db.clone();
+    let language_for_search = Rc::clone(&current_language);
     app.global::<AppState>().on_search_requested(move |query| {
         let app = app_weak.upgrade().expect("janela descartada");
         let state = app.global::<AppState>();
         state.set_search_query(query.clone());
 
         // Registro no histórico de pesquisas.
-        let trimmed = query.trim();
+        let language = language_for_search.borrow().clone();
+        let trimmed = query.trim().to_string();
         if !trimmed.is_empty() {
             if let Some(user) = user_for_search.as_ref() {
-                if let Err(err) = history::record(user, trimmed, LANGUAGE, None) {
+                if let Err(err) = history::record(user, &trimmed, &language, None) {
                     eprintln!("Aviso: não foi possível registrar a consulta: {err}");
                 }
                 refresh_history(&app, user);
             }
         }
 
-        let results: Vec<SearchResult> = match db_for_search.as_deref() {
+        let guard = db_for_search.borrow();
+        let results: Vec<SearchResult> = match guard.as_ref() {
             Some(db) => match db.search(&query, 50) {
                 Ok(entries) => entries
                     .iter()
@@ -143,8 +195,9 @@ fn main() {
     // Abertura de verbete: carrega o conteúdo completo, registra no
     // histórico e atualiza o estado de favorito.
     let app_weak = app.as_weak();
-    let db_for_word = db.clone();
+    let db_for_word = Rc::clone(&db_cell);
     let user_for_word = user_db.clone();
+    let language_for_word = Rc::clone(&current_language);
     app.global::<AppState>().on_open_word(move |word_id| {
         // Itens do histórico sem verbete associado não são clicáveis.
         if word_id.is_empty() {
@@ -154,12 +207,15 @@ fn main() {
         let state = app.global::<AppState>();
         state.set_current_word_id(word_id.clone());
 
-        let loaded = match db_for_word.as_deref() {
+        let language = language_for_word.borrow().clone();
+        let loaded = match db_for_word.borrow().as_ref() {
             Some(db) => match db.entry_by_id(&word_id) {
                 Ok(Some(entry)) => {
                     fill_word_data(&app, &entry);
                     if let Some(user) = user_for_word.as_ref() {
-                        if let Err(err) = history::record(user, &entry.word, LANGUAGE, Some(&entry.id)) {
+                        if let Err(err) =
+                            history::record(user, &entry.word, &language, Some(&entry.id))
+                        {
                             eprintln!("Aviso: não foi possível registrar no histórico: {err}");
                         }
                         refresh_history(&app, user);
@@ -177,7 +233,9 @@ fn main() {
 
         // Estado de favorito do verbete aberto.
         let favorite = match (user_for_word.as_ref(), loaded) {
-            (Some(user), true) => favorites::is_favorite(user, &word_id, LANGUAGE).unwrap_or(false),
+            (Some(user), true) => {
+                favorites::is_favorite(user, &word_id, &language).unwrap_or(false)
+            }
             _ => false,
         };
         app.global::<UserData>().set_current_favorite(favorite);
@@ -191,14 +249,16 @@ fn main() {
 
     // Renovação independente: palavras pouco conhecidas.
     let app_weak = app.as_weak();
-    let db_for_little = db.clone();
+    let db_for_little = Rc::clone(&db_cell);
     let store_for_little = store.clone();
+    let language_for_little = Rc::clone(&current_language);
     app.global::<DiscoveryData>().on_refresh_little_known(move || {
         let app = app_weak.upgrade().expect("janela descartada");
-        if let Some(db) = db_for_little.as_ref() {
+        let language = language_for_little.borrow().clone();
+        if let Some(db) = db_for_little.borrow().as_ref() {
             match discovery::refresh_section(
                 db,
-                LANGUAGE,
+                &language,
                 &today_iso(),
                 &store_for_little,
                 discovery::Section::LittleKnown,
@@ -213,14 +273,16 @@ fn main() {
 
     // Renovação independente: palavras curiosas.
     let app_weak = app.as_weak();
-    let db_for_curious = db.clone();
+    let db_for_curious = Rc::clone(&db_cell);
     let store_for_curious = store.clone();
+    let language_for_curious = Rc::clone(&current_language);
     app.global::<DiscoveryData>().on_refresh_curious(move || {
         let app = app_weak.upgrade().expect("janela descartada");
-        if let Some(db) = db_for_curious.as_ref() {
+        let language = language_for_curious.borrow().clone();
+        if let Some(db) = db_for_curious.borrow().as_ref() {
             match discovery::refresh_section(
                 db,
-                LANGUAGE,
+                &language,
                 &today_iso(),
                 &store_for_curious,
                 discovery::Section::Curious,
@@ -235,11 +297,16 @@ fn main() {
 
     // Favoritar ou remover o verbete aberto no momento.
     let app_weak = app.as_weak();
-    let db_for_fav = db.clone();
+    let db_for_fav = Rc::clone(&db_cell);
     let user_for_fav = user_db.clone();
+    let language_for_fav = Rc::clone(&current_language);
     app.global::<UserData>().on_toggle_favorite(move || {
         let app = app_weak.upgrade().expect("janela descartada");
-        let (Some(user), Some(db)) = (user_for_fav.as_ref(), db_for_fav.as_deref()) else {
+        let Some(user) = user_for_fav.as_ref() else {
+            return;
+        };
+        let db_guard = db_for_fav.borrow();
+        let Some(db) = db_guard.as_ref() else {
             return;
         };
         let state = app.global::<AppState>();
@@ -247,10 +314,11 @@ fn main() {
         if word_id.is_empty() {
             return;
         }
+        let language = language_for_fav.borrow().clone();
 
-        let already = favorites::is_favorite(user, &word_id, LANGUAGE).unwrap_or(false);
+        let already = favorites::is_favorite(user, &word_id, &language).unwrap_or(false);
         let result = if already {
-            favorites::remove(user, &word_id, LANGUAGE).map(|_| ())
+            favorites::remove(user, &word_id, &language).map(|_| ())
         } else {
             // Palavra e classe vêm do acervo; sem banco, usa o que a
             // interface já exibe.
@@ -264,7 +332,7 @@ fn main() {
                     (data.get_word().to_string(), None)
                 }
             };
-            favorites::add(user, &word_id, LANGUAGE, &word, pos.as_deref())
+            favorites::add(user, &word_id, &language, &word, pos.as_deref())
         };
 
         match result {
@@ -279,10 +347,12 @@ fn main() {
     // Remoção de um favorito pela tela de favoritos.
     let app_weak = app.as_weak();
     let user_for_remove = user_db.clone();
+    let language_for_remove = Rc::clone(&current_language);
     app.global::<UserData>().on_remove_favorite(move |entry_id| {
         let app = app_weak.upgrade().expect("janela descartada");
         if let Some(user) = user_for_remove.as_ref() {
-            match favorites::remove(user, &entry_id, LANGUAGE) {
+            let language = language_for_remove.borrow().clone();
+            match favorites::remove(user, &entry_id, &language) {
                 Ok(_) => {
                     refresh_favorites(&app, user);
                     if entry_id == app.global::<AppState>().get_current_word_id() {
@@ -318,10 +388,114 @@ fn main() {
         }
     });
 
+    // Troca do idioma principal (barra superior ou tela de idiomas).
+    let app_weak = app.as_weak();
+    let db_for_lang = Rc::clone(&db_cell);
+    let user_for_lang = user_db.clone();
+    let store_for_lang = store.clone();
+    let language_for_lang = Rc::clone(&current_language);
+    app.global::<LanguagesData>().on_select_main(move |lang_id| {
+        let app = app_weak.upgrade().expect("janela descartada");
+        apply_main_language(
+            &app,
+            &db_for_lang,
+            &language_for_lang,
+            user_for_lang.as_deref(),
+            &store_for_lang,
+            &lang_id.to_string(),
+        );
+    });
+
+    // Troca pela escolha no seletor da barra superior (rótulo do idioma).
+    let app_weak = app.as_weak();
+    let db_for_label = Rc::clone(&db_cell);
+    let user_for_label = user_db.clone();
+    let store_for_label = store.clone();
+    let language_for_label = Rc::clone(&current_language);
+    app.global::<LanguagesData>().on_select_main_label(move |label| {
+        let app = app_weak.upgrade().expect("janela descartada");
+        // O rótulo pode ser o nome de exibição ou o próprio id.
+        let registry = load_registry();
+        let language = registry
+            .iter()
+            .find(|info| info.name == label.as_str() || info.id == label.as_str())
+            .map(|info| info.id.clone())
+            .unwrap_or_else(|| label.to_string());
+        apply_main_language(
+            &app,
+            &db_for_label,
+            &language_for_label,
+            user_for_label.as_deref(),
+            &store_for_label,
+            &language,
+        );
+    });
+
     app.run().expect("Falha ao executar o loop de eventos do Slint");
 }
 
-/// Transfere o verbete do banco para o estado global da interface.
+/// Aplica uma troca de idioma principal: persiste a preferência,
+/// troca o banco, renova a descoberta e a tela de idiomas e volta ao início.
+fn apply_main_language(
+    app: &AppWindow,
+    db_cell: &Rc<RefCell<Option<LanguageDb>>>,
+    current_language: &Rc<RefCell<String>>,
+    user: Option<&UserDb>,
+    store: &DiscoveryStore,
+    language: &str,
+) {
+    if language == *current_language.borrow() {
+        return;
+    }
+
+    // Persiste a preferência antes de trocar o conteúdo.
+    if let Some(user) = user {
+        if let Err(err) = preferences::set(user, "main_language", language) {
+            eprintln!("Aviso: não foi possível salvar o idioma principal: {err}");
+        }
+    }
+
+    // Abre o banco do novo idioma (ou nenhum, se indisponível).
+    *db_cell.borrow_mut() =
+        languages::locate_database(language).and_then(|path| match LanguageDb::open(&path) {
+            Ok(db) => {
+                if let Err(err) = db.check_schema() {
+                    eprintln!("Aviso: {err}");
+                }
+                Some(db)
+            }
+            Err(err) => {
+                eprintln!("Aviso: falha ao abrir o banco do idioma {language}: {err}");
+                None
+            }
+        });
+    *current_language.borrow_mut() = language.to_string();
+
+    // Limpa estados dependentes do idioma anterior.
+    let state = app.global::<AppState>();
+    state.set_search_query(SharedString::default());
+    state.set_search_results(ModelRc::new(VecModel::from(Vec::<SearchResult>::new())));
+    let word = app.global::<WordData>();
+    word.set_loaded(false);
+    app.global::<UserData>().set_current_favorite(false);
+
+    // Descoberta do novo idioma.
+    if let Some(db) = db_cell.borrow().as_ref() {
+        match discovery::load_or_select(db, language, &today_iso(), store) {
+            Ok(selections) => fill_discovery(app, &selections),
+            Err(err) => eprintln!("Erro ao montar a tela inicial: {err}"),
+        }
+    } else {
+        app.global::<DiscoveryData>().set_ready(false);
+    }
+
+    // Atualiza a tela de idiomas e volta ao início.
+    let registry = load_registry();
+    let installed = languages::installed_language_ids(&languages::dictionaries_roots());
+    refresh_packages(app, &registry, &installed, language);
+    state.invoke_open_view(View::Home);
+}
+
 /// Converte verbetes em itens de descoberta (palavra + classe curta).
 fn items_model(entries: &[Entry]) -> Vec<DiscoveryItem> {
     entries
@@ -395,6 +569,50 @@ fn fill_discovery(app: &AppWindow, selections: &discovery::HomeSelections) {
     data.set_expression(expression);
 }
 
+/// Preenche a tela de idiomas e o seletor da barra superior.
+fn refresh_packages(
+    app: &AppWindow,
+    registry: &[languages::LanguageInfo],
+    installed: &[String],
+    current: &str,
+) {
+    let data = app.global::<LanguagesData>();
+
+    let mut packages = Vec::new();
+    for info in registry {
+        let is_installed = installed.iter().any(|id| id == &info.id);
+        let (entries, expressions) = if is_installed {
+            package_counts(&info.id)
+        } else {
+            (0, 0)
+        };
+        packages.push(PackageInfo {
+            id: info.id.as_str().into(),
+            name: info.name.as_str().into(),
+            variant: info.variant.as_str().into(),
+            installed: is_installed,
+            entry_count: entries as i32,
+            expression_count: expressions as i32,
+            current: info.id == current,
+        });
+    }
+    data.set_packages(ModelRc::new(VecModel::from(packages)));
+
+    // Seletor da barra superior: rótulos na ordem dos ids instalados.
+    let ids: Vec<SharedString> = installed.iter().map(|id| id.as_str().into()).collect();
+    let labels: Vec<SharedString> = installed
+        .iter()
+        .map(|id| display_name(registry, id).as_str().into())
+        .collect();
+    data.set_installed_ids(ModelRc::new(VecModel::from(ids)));
+    data.set_installed_labels(ModelRc::new(VecModel::from(labels)));
+    let index = installed
+        .iter()
+        .position(|id| id == current)
+        .unwrap_or(0) as i32;
+    data.set_current_index(index);
+}
+
 /// Converte as consultas pessoais em itens do histórico exibíveis,
 /// com data e horário no fuso local.
 fn refresh_history(app: &AppWindow, db: &UserDb) {
@@ -447,6 +665,7 @@ fn format_local_time(iso: &str) -> String {
         .unwrap_or_else(|_| iso.to_string())
 }
 
+/// Transfere o verbete do banco para o estado global da interface.
 fn fill_word_data(app: &AppWindow, entry: &Entry) {
     let word = app.global::<WordData>();
     word.set_loaded(true);

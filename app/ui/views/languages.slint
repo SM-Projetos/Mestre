@@ -1,15 +1,113 @@
-// Tela de gerenciamento de idiomas.
-// Fase 6: instalação individual de pacotes (pt-BR, en, es, fr, de, it),
-// verificação de versões e painéis de idiomas secundários.
+// Tela de gerenciamento de idiomas (Fase 6).
+// Lista os idiomas do registro central com o estado real de cada
+// pacote: instalado (com contagens do banco e botão para definir como
+// principal) ou ainda não publicado. Dados do acervo, sem fictícios.
 
-import { EmptyState } from "../components/empty-state.slint";
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { LanguagesData } from "../state.slint";
+import { Card } from "../components/card.slint";
+import { ScrollView, Button } from "std-widgets.slint";
 
 export component LanguagesView inherits Rectangle {
     background: transparent;
 
-    EmptyState {
-        title: "Idiomas";
-        description: "Instale pacotes de idiomas individualmente (pt-BR, en, es, fr, de, it) e gerencie painéis de idiomas secundários.";
-        phase-note: "Fase 6";
+    ScrollView {
+        VerticalLayout {
+            padding: Spacing.spacing-xl;
+            padding-left: Spacing.spacing-2xl;
+            padding-right: Spacing.spacing-2xl;
+            spacing: Spacing.spacing-lg;
+            alignment: start;
+
+            Text {
+                text: "Idiomas";
+                font-size: Typography.font-display;
+                font-weight: 700;
+                color: Colors.text;
+            }
+
+            Text {
+                text: "Cada idioma é um pacote independente. Instale apenas o que quiser usar; as consultas funcionam totalmente offline.";
+                font-size: Typography.font-md;
+                color: Colors.text-secondary;
+                wrap: word-wrap;
+            }
+
+            for pkg in LanguagesData.packages : Card {
+                VerticalLayout {
+                    padding: Spacing.spacing-lg;
+                    spacing: Spacing.spacing-sm;
+
+                    HorizontalLayout {
+                        spacing: Spacing.spacing-md;
+
+                        Text {
+                            text: pkg.name;
+                            font-size: Typography.font-xl;
+                            font-weight: 600;
+                            color: Colors.text;
+                            vertical-alignment: center;
+                        }
+
+                        Text {
+                            text: pkg.id;
+                            font-size: Typography.font-sm;
+                            color: Colors.text-tertiary;
+                            vertical-alignment: center;
+                        }
+
+                        Rectangle { horizontal-stretch: 1; }
+
+                        if pkg.installed && !pkg.current : Button {
+                            text: "Definir como principal";
+                            clicked => { LanguagesData.select-main(pkg.id); }
+                        }
+
+                        if pkg.current : Rectangle {
+                            height: 26px;
+                            border-radius: Spacing.radius-full;
+                            background: Colors.accent-soft;
+                            horizontal-stretch: 0;
+
+                            HorizontalLayout {
+                                padding-left: Spacing.spacing-md;
+                                padding-right: Spacing.spacing-md;
+
+                                Text {
+                                    text: "Principal";
+                                    font-size: Typography.font-xs;
+                                    font-weight: 600;
+                                    color: Colors.accent;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+
+                    if pkg.variant != "" : Text {
+                        text: pkg.variant;
+                        font-size: Typography.font-sm;
+                        color: Colors.text-secondary;
+                    }
+
+                    if pkg.installed : Text {
+                        text: pkg.expression-count > 0 ?
+                            "Instalado — \{pkg.entry-count} verbetes · \{pkg.expression-count} expressões" :
+                            "Instalado — \{pkg.entry-count} verbetes";
+                        font-size: Typography.font-sm;
+                        color: Colors.success;
+                    }
+
+                    if !pkg.installed : Text {
+                        text: "Pacote ainda não publicado — o conteúdo editorial deste idioma está em preparação.";
+                        font-size: Typography.font-sm;
+                        color: Colors.text-tertiary;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
     }
 }

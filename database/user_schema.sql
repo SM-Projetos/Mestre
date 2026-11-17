@@ -11,7 +11,9 @@ PRAGMA user_version = 1;
 -- Favoritos: verbetes e expressões salvos pelo usuário.
 -- `word` é guardado para exibição direta, sem consultar o acervo.
 -- ------------------------------------------------------------
-CREATE TABLE favorites (
+-- As tabelas usam IF NOT EXISTS: reabrir um banco já criado não
+-- reproduz o esquema nem apaga dados do usuário.
+CREATE TABLE IF NOT EXISTS favorites (
     entry_id        TEXT NOT NULL,
     language        TEXT NOT NULL,
     word            TEXT NOT NULL,
@@ -20,14 +22,14 @@ CREATE TABLE favorites (
     PRIMARY KEY (entry_id, language)
 );
 
-CREATE INDEX idx_favorites_created ON favorites(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_favorites_created ON favorites(created_at DESC);
 
 -- ------------------------------------------------------------
 -- Histórico: pesquisas realizadas e verbetes abertos.
 -- Consultas repetidas do mesmo termo no mesmo idioma atualizam
 -- o registro existente (deduplicação), movendo-o para o topo.
 -- ------------------------------------------------------------
-CREATE TABLE history (
+CREATE TABLE IF NOT EXISTS history (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     word        TEXT NOT NULL,
     language    TEXT NOT NULL,
@@ -35,13 +37,13 @@ CREATE TABLE history (
     occurred_at TEXT NOT NULL               -- ISO 8601 UTC
 );
 
-CREATE UNIQUE INDEX idx_history_word ON history(word, language);
-CREATE INDEX idx_history_occurred ON history(occurred_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_history_word ON history(word, language);
+CREATE INDEX IF NOT EXISTS idx_history_occurred ON history(occurred_at DESC);
 
 -- ------------------------------------------------------------
 -- Preferências: chave-valor simples (tema, idioma principal etc.).
 -- ------------------------------------------------------------
-CREATE TABLE preferences (
+CREATE TABLE IF NOT EXISTS preferences (
     key        TEXT PRIMARY KEY,
     value      TEXT NOT NULL,
     updated_at TEXT NOT NULL

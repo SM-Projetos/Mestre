@@ -13,8 +13,10 @@
     {
       "id": "en",
       "name": "Inglês",
-      "variant": "en",
-      "status": "planned"
+      "variant": "Inglês (internacional)",
+      "status": "seed",
+      "package_version": "0.1.0",
+      "note": "Dados de semeadura para validação do fluxo multilíngue; conteúdo editorial em rascunho."
     },
     {
       "id": "es",
