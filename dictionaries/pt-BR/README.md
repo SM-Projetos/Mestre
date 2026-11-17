@@ -1,6 +1,6 @@
 # Dados editoriais — pt-BR
 
-Este diretório contém os dados lexicais do português brasileiro.
+Este diretório contém os dados lexicais originais do português brasileiro.
 
 ## Estrutura
 
@@ -26,14 +26,14 @@ Cada arquivo em `entries/` contém verbetes cuja forma de entrada começa pela l
 
 ## Estado editorial
 
-O acervo contém sete verbetes de semeadura originais, o lote inicial de 100 verbetes, dez verbetes adicionais incorporados anteriormente e mais nove verbetes das posições 11 a 20 da seleção de 50 (com uma palavra já existente), totalizando 126 entradas. Os registros dos lotes permanecem em `draft`: a divisão silábica é preliminar e a revisão lexicográfica completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
+O acervo contém sete verbetes de semeadura originais, o lote inicial de 100 verbetes, dez verbetes adicionais incorporados anteriormente e mais nove verbetes das posições 11 a 20 da seleção de 50 (com uma palavra já existente), totalizando 126 entradas. Os registros permanecem em `draft`: a divisão silábica é preliminar e a revisão linguística completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
 
-As fontes devem ser registradas por verbete em `sources`, com nome e referência consultável. Não se deve inferir pronúncia, etimologia, regência ou antônimos sem apoio lexicográfico. Quando a informação não estiver confirmada, o campo deve ser omitido e a pendência documentada em `notes`.
+## Política de autoria e originalidade
 
-## Auditoria editorial
+Todo o conteúdo textual dos verbetes e expressões deve ser redigido originalmente para este projeto: definições, exemplos, notas, explicações etimológicas e relações semânticas. É proibido copiar ou adaptar de perto redações de outras obras. Não armazenar URLs, nomes de dicionários, créditos bibliográficos ou referências externas nos registros JSONL.
 
-O estado das consultas de fontes e das pendências está registrado em [SOURCE_AUDIT_LOTE-001.md](SOURCE_AUDIT_LOTE-001.md) e [SOURCE_AUDIT_LOTE-002.md](SOURCE_AUDIT_LOTE-002.md). No lote inicial, 21 das 100 entradas têm consulta lexicográfica registrada; as demais continuam pendentes. As dez entradas incorporadas anteriormente e os nove novos registros desta etapa têm referências próprias documentadas, mas continuam em revisão editorial.
+A consulta eventual a materiais externos pode servir apenas como apoio factual durante a revisão, sem transcrição de conteúdo. A informação que não puder ser estabelecida com segurança deve permanecer pendente ou ser omitida; não se deve inventar pronúncias, etimologias ou dados gramaticais.
 
-## Formato
+## Formato e geração
 
-Os arquivos usam JSONL: um objeto JSON completo por linha. A fonte editorial é o JSONL; o banco SQLite e o manifesto são artefatos gerados por `tools/build_database.py`. Após alterações nos JSONL, regenere o pacote com `python3 -m tools.build_database pt-BR` antes de distribuir o banco; o manifesto versionado só deve ser atualizado junto dessa regeneração, para não conservar uma contagem ou hash de banco desatualizados.
+Os arquivos usam JSONL: um objeto JSON completo por linha. Os arquivos JSONL são a fonte editorial do conteúdo; o banco SQLite e o manifesto são artefatos gerados por `tools/build_database.py`. Após alterações nos JSONL, regenere o pacote com `python3 -m tools.build_database pt-BR` antes de distribuir o banco. O manifesto versionado só deve ser atualizado junto dessa regeneração, para não conservar uma contagem ou hash desatualizados.
