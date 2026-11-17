@@ -13,6 +13,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Corrigida a grafia da entrada `alvissaras` para `alvíssaras`.
 - Documentada a organização alfabética e o estado editorial pendente.
 
+### Revisão lexical e originalidade
+- Registrada política para usar dicionários apenas como fontes de conferência factual, sem copiar definições, exemplos ou listas protegidas.
+- Redigidas novamente, de forma independente, definições e exemplos de 12 verbetes após cotejo com o Michaelis; languidez também cotejada com Michaelis e Dicio.
+- Atualizadas referências individuais em 13 entradas; a auditoria distingue páginas efetivamente consultadas de links ainda pendentes de conferência.
+
 ### Pendências editoriais
 - Os 100 registros permanecem como `draft`.
 - A conferência lexicográfica individual de todas as acepções, relações semânticas e fontes ainda não está concluída.
