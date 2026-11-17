@@ -43,7 +43,7 @@ export component SearchBar inherits Rectangle {
 
                 accepted => {
                     AppState.search-query = input.text;
-                    AppState.open-view(View.search);
+                    AppState.search-requested(input.text);
                 }
             }
 

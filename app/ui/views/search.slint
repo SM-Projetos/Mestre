@@ -1,64 +1,113 @@
-// Tela de pesquisa.
-// Fase 1: registra e exibe a consulta digitada na barra superior.
-// Fase 3: resultados com suporte a acentuação, sugestões e histórico.
+// Tela de pesquisa — Fase 3.
+// Resultados consultados no banco SQLite local, sem internet.
+// Um clique abre o verbete completo.
 
 import { Colors } from "../theme/colors.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { AppState } from "../state.slint";
 import { Card } from "../components/card.slint";
+import { ListView } from "std-widgets.slint";
+
+component ResultItem inherits Rectangle {
+    in property <string> result-id;
+    in property <string> result-word;
+    in property <string> result-pos;
+    in property <string> result-preview;
+
+    height: 72px;
+    border-radius: Spacing.radius-md;
+    background: touch.has-hover ? Colors.hover-overlay : transparent;
+
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { AppState.open-word(root.result-id); }
+    }
+
+    VerticalLayout {
+        padding-left: Spacing.spacing-md;
+        padding-right: Spacing.spacing-md;
+        padding-top: Spacing.spacing-sm;
+        padding-bottom: Spacing.spacing-sm;
+        spacing: Spacing.spacing-xs;
+
+        Text {
+            text: root.result-word;
+            font-size: Typography.font-lg;
+            font-weight: 600;
+            color: Colors.text;
+            overflow: elide;
+        }
+
+        Text {
+            text: root.result-pos == "" ? root.result-preview : "\{root.result-pos} · \{root.result-preview}";
+            font-size: Typography.font-sm;
+            color: Colors.text-secondary;
+            overflow: elide;
+        }
+    }
+}
 
 export component SearchView inherits Rectangle {
     background: transparent;
 
     VerticalLayout {
-        alignment: center;
-        padding: Spacing.spacing-2xl;
-        spacing: Spacing.spacing-md;
+        padding: Spacing.spacing-xl;
+        padding-left: Spacing.spacing-2xl;
+        padding-right: Spacing.spacing-2xl;
+        spacing: Spacing.spacing-lg;
+        alignment: start;
 
         Text {
             text: "Pesquisar";
             font-size: Typography.font-display;
             font-weight: 700;
             color: Colors.text;
-            horizontal-alignment: center;
         }
 
         if AppState.search-query == "" : Text {
             text: "Digite uma palavra ou expressão na barra superior.\nA pesquisa é executada localmente, sem internet.";
             font-size: Typography.font-md;
             color: Colors.text-secondary;
-            horizontal-alignment: center;
             wrap: word-wrap;
         }
 
-        if AppState.search-query != "" : Card {
-            horizontal-stretch: 0;
-            vertical-stretch: 0;
-
+        if AppState.search-query != "" && AppState.search-results.length == 0 : Card {
             VerticalLayout {
                 padding: Spacing.spacing-lg;
                 spacing: Spacing.spacing-sm;
 
                 Text {
-                    text: "Consulta registrada:";
-                    font-size: Typography.font-sm;
+                    text: "Nenhum resultado para “\{AppState.search-query}”.";
+                    font-size: Typography.font-md;
                     color: Colors.text-secondary;
+                    wrap: word-wrap;
                 }
 
                 Text {
-                    text: AppState.search-query;
-                    font-size: Typography.font-xl;
-                    font-weight: 600;
-                    color: Colors.accent;
-                }
-
-                Text {
-                    text: "A indexação, as sugestões e a listagem de resultados chegam na Fase 3.";
+                    text: "O acervo de semeadura ainda é pequeno — outras palavras chegarão com as próximas fases de dados editoriais.";
                     font-size: Typography.font-sm;
                     color: Colors.text-tertiary;
                     wrap: word-wrap;
                 }
+            }
+        }
+
+        if AppState.search-results.length > 0 : Text {
+            text: "\{AppState.search-results.length} resultado(s) para “\{AppState.search-query}”";
+            font-size: Typography.font-sm;
+            color: Colors.text-secondary;
+        }
+
+        if AppState.search-results.length > 0 : ListView {
+            vertical-stretch: 1;
+            horizontal-stretch: 1;
+
+            for result in AppState.search-results : ResultItem {
+                result-id: result.id;
+                result-word: result.word;
+                result-pos: result.part_of_speech;
+                result-preview: result.preview;
             }
         }
     }

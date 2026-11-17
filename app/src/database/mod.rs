@@ -171,6 +171,39 @@ impl LanguageDb {
         Ok(self.entries_by_word(word)?.into_iter().next())
     }
 
+    /// Verbete pelo identificador estável, com acepções carregadas.
+    pub fn entry_by_id(&self, id: &str) -> rusqlite::Result<Option<Entry>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, word, syllables, pronunciation, parts_of_speech,
+                    etymology, notes, tags, editorial_status
+             FROM entries
+             WHERE id = ?1",
+        )?;
+        let mut rows = stmt.query_map(params![id], |row| self.row_to_entry(row))?;
+        match rows.next() {
+            Some(row) => {
+                let mut entry = row?;
+                self.load_senses(&mut entry)?;
+                Ok(Some(entry))
+            }
+            None => Ok(None),
+        }
+    }
+
+    /// Primeira definição de um verbete (prévia para resultados de pesquisa).
+    pub fn first_definition(&self, entry_id: &str) -> rusqlite::Result<Option<String>> {
+        self.conn
+            .query_row(
+                "SELECT definition FROM senses
+                 WHERE entry_id = ?1
+                 ORDER BY position
+                 LIMIT 1",
+                params![entry_id],
+                |row| row.get(0),
+            )
+            .optional()
+    }
+
     /// Pesquisa por prefixo e por substring na forma normalizada.
     /// Verbetes que começam com a consulta vêm primeiro.
     pub fn search(&self, query: &str, limit: usize) -> rusqlite::Result<Vec<Entry>> {
@@ -452,6 +485,29 @@ mod tests {
         assert_eq!(meta.entry_count, 1);
         assert_eq!(db.count_entries().unwrap(), 1);
         assert_eq!(db.count_expressions().unwrap(), 0);
+    }
+
+    #[test]
+    fn verbete_por_identificador_e_encontrado() {
+        let db = sample_db();
+        let entry = db.entry_by_id("pt-BR-conhecimento").unwrap().unwrap();
+        assert_eq!(entry.word, "conhecimento");
+        assert_eq!(entry.senses.len(), 1);
+        assert_eq!(entry.senses[0].synonyms, vec!["saber"]);
+
+        assert!(db.entry_by_id("pt-BR-inexistente").unwrap().is_none());
+    }
+
+    #[test]
+    fn primeira_definicao_e_retornada_como_previa() {
+        let db = sample_db();
+        let preview = db
+            .first_definition("pt-BR-conhecimento")
+            .unwrap()
+            .unwrap();
+        assert_eq!(preview, "Ato ou efeito de conhecer.");
+
+        assert!(db.first_definition("pt-BR-inexistente").unwrap().is_none());
     }
 
     #[test]

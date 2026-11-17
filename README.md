@@ -10,7 +10,7 @@ Fase atual: **Fase 1 — Fundação** ✅
 |------|--------|--------|
 | 1 — Fundação | Estrutura Rust + Slint, janela principal, tema claro/escuro, sidebar e navegação | ✅ Concluída |
 | 2 — Banco de dados | Esquema SQLite, carregamento de idiomas, ferramentas de validação | ✅ Concluída |
-| 3 — Pesquisa e verbetes | Campo de pesquisa, resultados, visualização completa de verbetes | ⏳ Pendente |
+| 3 — Pesquisa e verbetes | Campo de pesquisa, resultados, visualização completa de verbetes | ✅ Concluída (sugestões ao digitar pendentes) |
 | 4 — Descobrir palavras | Palavra do dia, palavras pouco conhecidas, curiosas e expressão popular | ⏳ Pendente |
 | 5 — Recursos pessoais | Favoritos, histórico e preferências | ⏳ Pendente |
 | 6 — Multilíngue | Gerenciamento de pacotes, painéis paralelos, relações semânticas | ⏳ Pendente |
@@ -24,9 +24,9 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 - Barra lateral com 8 itens, ícones vetoriais próprios e recolhimento animado.
 - Navegação funcional entre: Início, Pesquisar, Dicionário, Idiomas, Explorar palavras, Favoritos, Histórico e Configurações.
 - Tema claro e escuro (alternável em Configurações), com azul e lilás como cores de destaque.
-- Campo de pesquisa na barra superior (registra a consulta e abre a tela de pesquisa).
 - **Banco de dados SQLite por idioma** (Fase 2): esquema relacional versionado com verbetes, acepções, exemplos, relações semânticas, expressões e classificações editoriais.
-- **Acesso a dados em Rust** (Fase 2): consultas por palavra (ignorando acentos e maiúsculas), por prefixo e substring, listagem alfabética e leitura de acepções — testados de ponta a ponta contra o banco de semeadura.
+- **Pesquisa funcional** (Fase 3): consulta por palavra, prefixo ou substring, ignorando acentos e maiúsculas, direto no banco local — com lista de resultados clicável.
+- **Verbete completo** (Fase 3): acepções numeradas com exemplos, sinônimos e antônimos, sílabas, pronúncia, classes gramaticais, etimologia e observações — seções ausentes são omitidas.
 - **Ferramentas de manutenção** (Fase 2): validação estrutural dos JSONL, detecção de duplicatas e construção do banco SQLite por idioma.
 - Estrutura modular de componentes Slint, pronta para receber as fases seguintes.
 
@@ -40,6 +40,18 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 ```bash
 cd app
 cargo run --release
+```
+
+O aplicativo localiza o banco `dictionaries/pt-BR/pt-BR.db` automaticamente. Se ele não existir, construa a partir dos dados editoriais:
+
+```bash
+python3 -m tools.build_database pt-BR   # a partir da raiz do repositório
+```
+
+O aplicativo localiza o banco `dictionaries/pt-BR/pt-BR.db` automaticamente. Se ele não existir, construa a partir dos dados editoriais:
+
+```bash
+python3 -m tools.build_database pt-BR   # a partir da raiz do repositório
 ```
 
 ## Estrutura do projeto
@@ -73,7 +85,8 @@ Mestre/
 │       │   └── search-bar.slint
 │       └── views/
 │           ├── home.slint
-│           ├── search.slint
+│           ├── search.slint          # Resultados da pesquisa (Fase 3)
+│           ├── word_view.slint       # Verbete completo (Fase 3)
 │           ├── dictionary.slint
 │           ├── explore.slint
 │           ├── languages.slint

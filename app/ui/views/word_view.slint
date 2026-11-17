@@ -1,0 +1,254 @@
+// Visualização completa de um verbete — Fase 3.
+// Exibe as informações disponíveis: sílabas, pronúncia, classes
+// gramaticais, acepções numeradas com exemplos e relações semânticas,
+// etimologia e observações. Seções sem informação são omitidas.
+
+import { Colors } from "../theme/colors.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { AppState, View, WordData } from "../state.slint";
+import { Card } from "../components/card.slint";
+import { EmptyState } from "../components/empty-state.slint";
+import { Button, ScrollView } from "std-widgets.slint";
+
+export component WordView inherits Rectangle {
+    background: transparent;
+
+    ScrollView {
+        VerticalLayout {
+            padding: Spacing.spacing-xl;
+            padding-left: Spacing.spacing-2xl;
+            padding-right: Spacing.spacing-2xl;
+            spacing: Spacing.spacing-lg;
+            alignment: start;
+
+            HorizontalLayout {
+                Button {
+                    text: "← Voltar aos resultados";
+                    clicked => { AppState.open_view(View.search); }
+                }
+                Rectangle { horizontal-stretch: 1; }
+            }
+
+            if !WordData.loaded : EmptyState {
+                title: "Verbete não encontrado";
+                description: "Não foi possível carregar este verbete. Verifique se o banco de dados do idioma está construído.";
+            }
+
+            if WordData.loaded : VerticalLayout {
+                spacing: Spacing.spacing-lg;
+
+                // Cabeçalho
+                Text {
+                    text: WordData.word;
+                    font-size: Typography.font-display;
+                    font-weight: 700;
+                    color: Colors.text;
+                }
+
+                HorizontalLayout {
+                    spacing: Spacing.spacing-lg;
+
+                    if WordData.syllables != "" : Text {
+                        text: WordData.syllables;
+                        font-size: Typography.font-lg;
+                        color: Colors.text-secondary;
+                    }
+
+                    if WordData.pronunciation != "" : Text {
+                        text: WordData.pronunciation;
+                        font-size: Typography.font-lg;
+                        color: Colors.lilac;
+                    }
+                }
+
+                // Classes gramaticais
+                HorizontalLayout {
+                    spacing: Spacing.spacing-xs;
+
+                    for p in WordData.parts-of-speech : Rectangle {
+                        height: 26px;
+                        border-radius: Spacing.radius-full;
+                        background: Colors.accent-soft;
+                        horizontal-stretch: 0;
+
+                        HorizontalLayout {
+                            padding-left: Spacing.spacing-md;
+                            padding-right: Spacing.spacing-md;
+
+                            Text {
+                                text: p;
+                                font-size: Typography.font-xs;
+                                font-weight: 600;
+                                color: Colors.accent;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                }
+
+                // Estado editorial
+                if WordData.status == "draft" : Rectangle {
+                    height: 26px;
+                    border-radius: Spacing.radius-full;
+                    background: rgba(226, 181, 82, 0.18);
+                    horizontal-stretch: 0;
+
+                    HorizontalLayout {
+                        padding-left: Spacing.spacing-md;
+                        padding-right: Spacing.spacing-md;
+
+                        Text {
+                            text: "Rascunho editorial — conteúdo aguardando revisão";
+                            font-size: Typography.font-xs;
+                            color: Colors.warning;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                if WordData.status == "review" : Rectangle {
+                    height: 26px;
+                    border-radius: Spacing.radius-full;
+                    background: rgba(226, 181, 82, 0.18);
+                    horizontal-stretch: 0;
+
+                    HorizontalLayout {
+                        padding-left: Spacing.spacing-md;
+                        padding-right: Spacing.spacing-md;
+
+                        Text {
+                            text: "Em revisão editorial";
+                            font-size: Typography.font-xs;
+                            color: Colors.warning;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                // Acepções
+                if WordData.senses.length > 0 : Text {
+                    text: "Acepções";
+                    font-size: Typography.font-xl;
+                    font-weight: 600;
+                    color: Colors.text;
+                }
+
+                for sense[i] in WordData.senses : Card {
+                    VerticalLayout {
+                        padding: Spacing.spacing-lg;
+                        spacing: Spacing.spacing-sm;
+
+                        Text {
+                            text: "\{i + 1}. \{sense.definition}";
+                            font-size: Typography.font-md;
+                            color: Colors.text;
+                            wrap: word-wrap;
+                        }
+
+                        if sense.examples != "" : Text {
+                            text: sense.examples;
+                            font-size: Typography.font-sm;
+                            color: Colors.text-secondary;
+                            wrap: word-wrap;
+                        }
+
+                        if sense.synonyms != "" : HorizontalLayout {
+                            spacing: Spacing.spacing-sm;
+
+                            Text {
+                                text: "Sinônimos:";
+                                font-size: Typography.font-sm;
+                                color: Colors.text-tertiary;
+                            }
+
+                            Text {
+                                text: sense.synonyms;
+                                font-size: Typography.font-sm;
+                                color: Colors.text-secondary;
+                                wrap: word-wrap;
+                            }
+                        }
+
+                        if sense.antonyms != "" : HorizontalLayout {
+                            spacing: Spacing.spacing-sm;
+
+                            Text {
+                                text: "Antônimos:";
+                                font-size: Typography.font-sm;
+                                color: Colors.text-tertiary;
+                            }
+
+                            Text {
+                                text: sense.antonyms;
+                                font-size: Typography.font-sm;
+                                color: Colors.text-secondary;
+                                wrap: word-wrap;
+                            }
+                        }
+
+                        if sense.register != "" || sense.region != "" : HorizontalLayout {
+                            spacing: Spacing.spacing-lg;
+
+                            if sense.register != "" : Text {
+                                text: "Registro: \{sense.register}";
+                                font-size: Typography.font-xs;
+                                color: Colors.text-tertiary;
+                            }
+
+                            if sense.region != "" : Text {
+                                text: "Região: \{sense.region}";
+                                font-size: Typography.font-xs;
+                                color: Colors.text-tertiary;
+                            }
+                        }
+                    }
+                }
+
+                // Etimologia
+                if WordData.etymology != "" : Card {
+                    VerticalLayout {
+                        padding: Spacing.spacing-lg;
+                        spacing: Spacing.spacing-sm;
+
+                        Text {
+                            text: "Etimologia";
+                            font-size: Typography.font-lg;
+                            font-weight: 600;
+                            color: Colors.text;
+                        }
+
+                        Text {
+                            text: WordData.etymology;
+                            font-size: Typography.font-md;
+                            color: Colors.text-secondary;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+
+                // Observações de uso
+                if WordData.notes != "" : Card {
+                    VerticalLayout {
+                        padding: Spacing.spacing-lg;
+                        spacing: Spacing.spacing-sm;
+
+                        Text {
+                            text: "Observações de uso";
+                            font-size: Typography.font-lg;
+                            font-weight: 600;
+                            color: Colors.text;
+                        }
+
+                        Text {
+                            text: WordData.notes;
+                            font-size: Typography.font-md;
+                            color: Colors.text-secondary;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

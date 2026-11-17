@@ -1,4 +1,22 @@
-// Estado global do aplicativo: navegação e contexto compartilhado.
+// Estado global do aplicativo: navegação, pesquisa e verbetes.
+
+// Resultado de pesquisa exibido na lista da tela de busca.
+export struct SearchResult {
+    id: string,
+    word: string,
+    part_of_speech: string,
+    preview: string,
+}
+
+// Acepção pronta para exibição (listas achatadas em texto).
+export struct SenseView {
+    definition: string,
+    examples: string,   // um exemplo por linha
+    synonyms: string,   // separados por vírgula
+    antonyms: string,   // separados por vírgula
+    register: string,
+    region: string,
+}
 
 // Telas principais do aplicativo.
 export enum View {
@@ -10,17 +28,46 @@ export enum View {
     favorites,
     history,
     settings,
+    word, // visualização completa de um verbete
 }
 
+// Navegação e pesquisa.
 export global AppState {
     // Tela atualmente exibida na área principal.
-    out property <View> current-view: View.home;
+    in-out property <View> current-view: View.home;
 
     // Última consulta digitada na barra de pesquisa.
     in-out property <string> search-query: "";
+
+    // Resultados da última pesquisa (preenchidos pelo Rust).
+    in-out property <[SearchResult]> search-results: [];
+
+    // ID do verbete atualmente aberto na tela de verbete completo.
+    in-out property <string> current-word-id: "";
 
     // Abre uma tela da aplicação.
     public function open-view(view: View) {
         current-view = view;
     }
+
+    // Solicita ao backend (Rust) uma pesquisa por palavra.
+    callback search-requested(string);
+
+    // Solicita ao backend a abertura de um verbete pelo id.
+    callback open-word(string);
+}
+
+// Verbete atualmente aberto na tela de verbete completo.
+// O Rust preenche; seções vazias não são exibidas.
+export global WordData {
+    // Verbete carregado com sucesso?
+    in-out property <bool> loaded: false;
+    in-out property <string> word: "";
+    in-out property <string> syllables: "";
+    in-out property <string> pronunciation: "";
+    in-out property <[string]> parts-of-speech: [];
+    in-out property <string> etymology: "";
+    in-out property <string> notes: "";
+    in-out property <string> status: ""; // editorial_status (draft | review | reviewed)
+    in-out property <[SenseView]> senses: [];
 }

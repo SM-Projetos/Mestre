@@ -1,11 +1,10 @@
 // Janela principal do Mestre.
-// Quatro regiões: sidebar, barra superior, área principal e
-// painéis auxiliares (os painéis chegam na Fase 6).
+// Quatro regiões: sidebar, barra superior, área principal (painéis) e visualização de verbetes.
 
 import { Colors } from "theme/colors.slint";
 import { Typography } from "theme/typography.slint";
 import { Spacing } from "theme/spacing.slint";
-import { AppState, View } from "state.slint";
+import { AppState, View, SearchResult, WordData, SenseView } from "state.slint";
 import { Sidebar } from "components/sidebar.slint";
 import { SearchBar } from "components/search-bar.slint";
 import { IconSliders } from "components/icons.slint";
@@ -17,9 +16,10 @@ import { LanguagesView } from "views/languages.slint";
 import { FavoritesView } from "views/favorites.slint";
 import { HistoryView } from "views/history.slint";
 import { SettingsView } from "views/settings.slint";
+import { WordView } from "views/word_view.slint";
 
-// Exporta o estado global para a API Rust (fases seguintes).
-export { AppState, View }
+// Exporta o estado global e os modelos para a API Rust.
+export { AppState, View, SearchResult, WordData, SenseView }
 
 export component AppWindow inherits Window {
     title: "Mestre — Dicionário Multilíngue";
@@ -92,6 +92,7 @@ export component AppWindow inherits Window {
                 if AppState.current-view == View.favorites : FavoritesView { }
                 if AppState.current-view == View.history : HistoryView { }
                 if AppState.current-view == View.settings : SettingsView { }
+                if AppState.current-view == View.word : WordView { }
             }
         }
     }

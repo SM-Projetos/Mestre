@@ -4,6 +4,22 @@ Todas as alterações notáveis deste projeto serão registradas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue [Semântico (SemVer)](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] — 2026-11-17
+
+### Adicionado — Fase 3: Pesquisa e verbetes
+- Pesquisa conectada ao banco SQLite local: consulta por palavra ignorando acentos e maiúsculas, por prefixo (priorizado) e por substring, com escape de curingas.
+- Lista de resultados clicáveis na tela de pesquisa (palavra, classe gramatical e prévia da primeira definição).
+- Visualização completa de verbetes: cabeçalho com palavra, separação silábica e pronúncia; classes gramaticais em selos; acepções numeradas com exemplos, sinônimos, antônimos, registro e região; etimologia; observações de uso.
+- Selo de estado editorial no verbete (rascunho / em revisão), deixando transparente o conteúdo pendente de revisão.
+- Seções sem informação disponível são simplesmente omitidas (regra editorial do projeto).
+- Consultas novas no módulo `database`: `entry_by_id` e `first_definition`, com testes unitários (13 no total).
+- Navegação: barra de pesquisa dispara a consulta (Enter); clicar em um resultado abre o verbete completo; botão "← Voltar aos resultados".
+- O aplicativo localiza o banco em locais conhecidos (raiz do repositório ou `app/`) e avisa com instruções quando ele não existe.
+
+### Limitações conhecidas
+- Sugestões em tempo real enquanto o usuário digita ainda não implementadas (ficam como refinamento).
+- A pesquisa não cobre expressões (chega junto da tela de expressões populares, Fase 4).
+
 ## [0.2.0] — 2026-11-16
 
 ### Adicionado — Fase 2: Banco de dados
