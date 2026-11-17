@@ -9,7 +9,7 @@ Fase atual: **Fase 1 — Fundação** ✅
 | Fase | Escopo | Status |
 |------|--------|--------|
 | 1 — Fundação | Estrutura Rust + Slint, janela principal, tema claro/escuro, sidebar e navegação | ✅ Concluída |
-| 2 — Banco de dados | Esquema SQLite, carregamento de idiomas, ferramentas de validação | ⏳ Pendente |
+| 2 — Banco de dados | Esquema SQLite, carregamento de idiomas, ferramentas de validação | ✅ Concluída |
 | 3 — Pesquisa e verbetes | Campo de pesquisa, resultados, visualização completa de verbetes | ⏳ Pendente |
 | 4 — Descobrir palavras | Palavra do dia, palavras pouco conhecidas, curiosas e expressão popular | ⏳ Pendente |
 | 5 — Recursos pessoais | Favoritos, histórico e preferências | ⏳ Pendente |
@@ -25,6 +25,9 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 - Navegação funcional entre: Início, Pesquisar, Dicionário, Idiomas, Explorar palavras, Favoritos, Histórico e Configurações.
 - Tema claro e escuro (alternável em Configurações), com azul e lilás como cores de destaque.
 - Campo de pesquisa na barra superior (registra a consulta e abre a tela de pesquisa).
+- **Banco de dados SQLite por idioma** (Fase 2): esquema relacional versionado com verbetes, acepções, exemplos, relações semânticas, expressões e classificações editoriais.
+- **Acesso a dados em Rust** (Fase 2): consultas por palavra (ignorando acentos e maiúsculas), por prefixo e substring, listagem alfabética e leitura de acepções — testados de ponta a ponta contra o banco de semeadura.
+- **Ferramentas de manutenção** (Fase 2): validação estrutural dos JSONL, detecção de duplicatas e construção do banco SQLite por idioma.
 - Estrutura modular de componentes Slint, pronta para receber as fases seguintes.
 
 ## Requisitos
@@ -47,7 +50,14 @@ Mestre/
 │   ├── Cargo.toml
 │   ├── build.rs
 │   └── src/
-│       └── main.rs
+│       ├── main.rs
+│       ├── lib.rs
+│       ├── core/
+│       │   └── mod.rs              # Normalização de texto
+│       ├── database/
+│       │   └── mod.rs              # Acesso SQLite (rusqlite)
+│       └── tests/
+│           └── integration.rs      # Fluxo ponta-a-ponta JSONL → SQLite → Rust
 │   └── ui/
 │       ├── app-window.slint        # Janela principal
 │       ├── state.slint             # Estado global (navegação)
@@ -70,19 +80,27 @@ Mestre/
 │           ├── favorites.slint
 │           ├── history.slint
 │           └── settings.slint
-├── database/                       # Fase 2 — esquema e migrações
-├── dictionaries/                   # Fase 2+ — dados editoriais por idioma
-├── metadata/                       # Fase 2+ — metadados de idiomas e relações
-├── tools/                          # Fase 2 — ferramentas de validação e construção
-└── tests/                          # Fase 2+
+├── database/
+│   └── schema.sql                  # Esquema SQLite versionado (Fase 2)
+├── dictionaries/                   # Dados editoriais por idioma (JSONL + banco)
+│   └── pt-BR/
+├── metadata/
+│   └── languages.json              # Registro central de idiomas
+├── tools/
+│   ├── lib.py
+│   ├── validate_entries.py         # Validação estrutural (Fase 2)
+│   ├── check_duplicates.py         # Duplicatas e homônimos (Fase 2)
+│   └── build_database.py           # Construção do banco por idioma (Fase 2)
+└── tests/                          # (fases seguintes)
 ```
 
 ## Tecnologias
 
 - **Rust** — linguagem principal
-- **Slint 1.18** — interface gráfica nativa (sem WebView)
-- **SQLite** (fase 2) — banco local independente por idioma
-- **JSON/JSONL** (fase 2+) — formato de dados editoriais
+- **Slint 1.19** — interface gráfica nativa (sem WebView)
+- **SQLite** (rusqlite 0.43, bundled) — banco local independente por idioma
+- **JSON/JSONL** — formato de dados editoriais
+- **Python 3** — ferramentas de manutenção dos dicionários
 
 ## Documentação
 

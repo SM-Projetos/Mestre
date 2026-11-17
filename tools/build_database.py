@@ -59,7 +59,13 @@ def insert_entry(conn: sqlite3.Connection, entry: dict) -> None:
         ),
     )
 
-    for sense in entry.get("senses", []):
+    for position, sense in enumerate(entry.get("senses", []), start=1):
+        declared = sense.get("position")
+        if declared is not None and declared != position:
+            raise ValueError(
+                f"posição inconsistente na acepção {sense['id']}: "
+                f"declarada {declared}, esperada {position} (ordem no JSONL)"
+            )
         conn.execute(
             """
             INSERT INTO senses (id, entry_id, position, definition, register, region)
@@ -68,7 +74,7 @@ def insert_entry(conn: sqlite3.Connection, entry: dict) -> None:
             (
                 sense["id"],
                 entry["id"],
-                sense.get("position", 1),
+                position,
                 sense["definition"],
                 sense.get("register"),
                 sense.get("region"),
