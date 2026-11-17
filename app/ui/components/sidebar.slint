@@ -1,7 +1,8 @@
 // Barra lateral: navegação principal com recolhimento.
-// O item ativo recebe destaque com a cor de apoio do tema.
+// Identidade Gamefic: item ativo com "pill" de fundo que desliza entre os
+// itens em 300ms; navegação preservada (8 destinos do dicionário).
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { AppState, View } from "../state.slint";
@@ -14,11 +15,14 @@ component NavItem inherits Rectangle {
     in property <bool> collapsed;
 
     property <bool> is-active: AppState.current-view == root.target;
-    property <color> icon-color: is-active ? Colors.accent : Colors.text-secondary;
+    property <color> icon-color: is-active ? #ffffff : Theme.text-main;
 
-    height: 40px;
-    border-radius: Spacing.radius-md;
-    background: is-active ? Colors.accent-soft : (area.has-hover ? Colors.hover-overlay : transparent);
+    height: 52px;
+    border-radius: Spacing.radius-nav;
+    // o destaque do item ativo vem do "pill" deslizante da Sidebar; aqui
+    // fica só o hover dos itens inativos e a transição de cor do texto
+    background: area.has-hover && !root.is-active ? Theme.nav-hover : transparent;
+    animate background { duration: 150ms; easing: ease-out; }
 
     area := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -26,25 +30,29 @@ component NavItem inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding-left: root.collapsed ? 0 : Spacing.spacing-md;
-        padding-right: root.collapsed ? 0 : Spacing.spacing-md;
-        spacing: Spacing.spacing-md;
-        alignment: root.collapsed ? LayoutAlignment.center : LayoutAlignment.stretch;
+        padding-left: root.collapsed ? 0 : (root.is-active ? 16px : 12px);
+        animate padding-left { duration: 300ms; easing: ease-out; }
+        padding-right: 10px;
+        spacing: 12px;
+        alignment: root.collapsed ? LayoutAlignment.center : LayoutAlignment.start;
+        cross-axis-alignment: center;
 
-        if root.icon == "home" : IconHome { stroke: root.icon-color; }
-        if root.icon == "search" : IconSearch { stroke: root.icon-color; }
-        if root.icon == "book" : IconBook { stroke: root.icon-color; }
-        if root.icon == "globe" : IconGlobe { stroke: root.icon-color; }
-        if root.icon == "compass" : IconCompass { stroke: root.icon-color; }
-        if root.icon == "star" : IconStar { stroke: root.icon-color; }
-        if root.icon == "clock" : IconClock { stroke: root.icon-color; }
-        if root.icon == "sliders" : IconSliders { stroke: root.icon-color; }
+        if root.icon == "home" : IconHome { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
+        if root.icon == "search" : IconSearch { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
+        if root.icon == "book" : IconBook { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
+        if root.icon == "globe" : IconGlobe { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
+        if root.icon == "compass" : IconCompass { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
+        if root.icon == "star" : IconStar { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
+        if root.icon == "clock" : IconClock { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
+        if root.icon == "sliders" : IconSliders { width: 22px; height: 22px; stroke: root.icon-color; animate stroke { duration: 300ms; } }
 
         Text {
             text: root.label;
+            font-family: "Inter";
             font-size: Typography.font-md;
             font-weight: root.is-active ? 600 : 400;
-            color: root.is-active ? Colors.accent : Colors.text-secondary;
+            color: root.is-active ? #ffffff : Theme.text-main;
+            animate color { duration: 300ms; }
             vertical-alignment: center;
             overflow: elide;
             visible: !root.collapsed;
@@ -55,21 +63,41 @@ component NavItem inherits Rectangle {
 export component Sidebar inherits Rectangle {
     in-out property <bool> collapsed: false;
 
-    background: Colors.sidebar;
-    width: root.collapsed ? Spacing.sidebar-collapsed-width : Spacing.sidebar-width;
-    animate width { duration: 160ms; easing: ease-out; }
+    background: Theme.sidebar-bg;
+    // A largura acompanha a escala da fonte para não comprimir os
+    // rótulos em tamanhos maiores.
+    width: root.collapsed ? Spacing.sidebar-collapsed-width : max(Spacing.sidebar-width, Spacing.sidebar-width * Typography.scale);
+    animate width { duration: 200ms; easing: ease-out; }
 
-    // Borda direita sutil
+    // Linha de separação da área de conteúdo
     Rectangle {
         x: parent.width - 1px;
         width: 1px;
         height: 100%;
-        background: Colors.border;
+        background: Theme.separator;
+    }
+
+    // Índice do item ativo na ordem de navegação (para posicionar o pill)
+    function active-index() -> int {
+        if (AppState.current-view == View.home) { return 0; }
+        if (AppState.current-view == View.search) { return 1; }
+        if (AppState.current-view == View.dictionary) { return 2; }
+        if (AppState.current-view == View.languages) { return 3; }
+        if (AppState.current-view == View.explore) { return 4; }
+        if (AppState.current-view == View.favorites) { return 5; }
+        if (AppState.current-view == View.history) { return 6; }
+        return 7; // settings
+    }
+
+    // Offset (y) do item `index` dentro da lista de navegação:
+    // alturas 52px acumuladas com spacing 8px → passo de 60px.
+    function nav-item-offset(index: int) -> length {
+        return index * 60px;
     }
 
     VerticalLayout {
         padding: Spacing.spacing-md;
-        spacing: Spacing.spacing-sm;
+        spacing: Spacing.spacing-md;
 
         // Cabeçalho
         HorizontalLayout {
@@ -79,13 +107,14 @@ export component Sidebar inherits Rectangle {
             spacing: Spacing.spacing-md;
 
             Rectangle {
-                width: 34px;
-                height: 34px;
-                border-radius: Spacing.radius-md;
-                background: Colors.accent;
+                width: 36px;
+                height: 36px;
+                border-radius: Spacing.radius-secondary;
+                background: Theme.accent;
 
                 Text {
                     text: "M";
+                    font-family: "Inter";
                     color: #ffffff;
                     font-size: Typography.font-lg;
                     font-weight: 700;
@@ -96,35 +125,54 @@ export component Sidebar inherits Rectangle {
 
             Text {
                 text: "Mestre";
+                font-family: "Inter";
                 font-size: Typography.font-lg;
                 font-weight: 700;
-                color: Colors.text;
+                color: Theme.text-main;
                 vertical-alignment: center;
                 visible: !root.collapsed;
             }
         }
 
-        // Navegação
-        VerticalLayout {
-            spacing: Spacing.spacing-xs;
+        // Navegação com o destaque deslizante
+        Rectangle {
+            height: nav-list.preferred-height;
 
-            NavItem { icon: "home"; label: "Início"; target: View.home; collapsed: root.collapsed; }
-            NavItem { icon: "search"; label: "Pesquisar"; target: View.search; collapsed: root.collapsed; }
-            NavItem { icon: "book"; label: "Dicionário"; target: View.dictionary; collapsed: root.collapsed; }
-            NavItem { icon: "globe"; label: "Idiomas"; target: View.languages; collapsed: root.collapsed; }
-            NavItem { icon: "compass"; label: "Explorar palavras"; target: View.explore; collapsed: root.collapsed; }
-            NavItem { icon: "star"; label: "Favoritos"; target: View.favorites; collapsed: root.collapsed; }
-            NavItem { icon: "clock"; label: "Histórico"; target: View.history; collapsed: root.collapsed; }
-            NavItem { icon: "sliders"; label: "Configurações"; target: View.settings; collapsed: root.collapsed; }
+            // Destaque do item ativo: declarado antes dos itens para
+            // ficar atrás deles; desliza de um item para o outro em
+            // 300ms (ease-out).
+            active-pill := Rectangle {
+                x: 0px;
+                y: nav-list.y + root.nav-item-offset(root.active-index());
+                width: parent.width;
+                height: 52px;
+                border-radius: Spacing.radius-nav;
+                background: Theme.active-menu;
+                animate y { duration: 300ms; easing: ease-out; }
+            }
+
+            nav-list := VerticalLayout {
+                spacing: Spacing.spacing-sm;
+
+                NavItem { icon: "home"; label: "Início"; target: View.home; collapsed: root.collapsed; }
+                NavItem { icon: "search"; label: "Pesquisar"; target: View.search; collapsed: root.collapsed; }
+                NavItem { icon: "book"; label: "Dicionário"; target: View.dictionary; collapsed: root.collapsed; }
+                NavItem { icon: "globe"; label: "Idiomas"; target: View.languages; collapsed: root.collapsed; }
+                NavItem { icon: "compass"; label: "Explorar palavras"; target: View.explore; collapsed: root.collapsed; }
+                NavItem { icon: "star"; label: "Favoritos"; target: View.favorites; collapsed: root.collapsed; }
+                NavItem { icon: "clock"; label: "Histórico"; target: View.history; collapsed: root.collapsed; }
+                NavItem { icon: "sliders"; label: "Configurações"; target: View.settings; collapsed: root.collapsed; }
+            }
         }
 
         Rectangle { vertical-stretch: 1; }
 
         // Recolher / expandir
         Rectangle {
-            height: 40px;
-            border-radius: Spacing.radius-md;
-            background: toggle.has-hover ? Colors.hover-overlay : transparent;
+            height: 44px;
+            border-radius: Spacing.radius-nav;
+            background: toggle.has-hover ? Theme.nav-hover : transparent;
+            animate background { duration: 150ms; easing: ease-out; }
 
             toggle := TouchArea {
                 mouse-cursor: MouseCursor.pointer;
@@ -133,8 +181,8 @@ export component Sidebar inherits Rectangle {
                 HorizontalLayout {
                     alignment: center;
 
-                    if root.collapsed : IconChevronRight { stroke: toggle.has-hover ? Colors.text : Colors.text-secondary; }
-                    if !root.collapsed : IconChevronLeft { stroke: toggle.has-hover ? Colors.text : Colors.text-secondary; }
+                    if root.collapsed : IconChevronRight { stroke: toggle.has-hover ? Theme.text-main : Theme.text-muted; }
+                    if !root.collapsed : IconChevronLeft { stroke: toggle.has-hover ? Theme.text-main : Theme.text-muted; }
                 }
             }
         }

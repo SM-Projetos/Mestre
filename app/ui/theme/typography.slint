@@ -1,11 +1,19 @@
 // Escala tipográfica confortável para leitura prolongada.
+// O fator `scale` (ajustável em Configurações, persistido entre sessões)
+// multiplica todos os tamanhos — aplicado imediatamente, sem reinício.
 
 export global Typography {
-    out property <length> font-xs: 11px;
-    out property <length> font-sm: 12px;
-    out property <length> font-md: 14px;
-    out property <length> font-lg: 16px;
-    out property <length> font-xl: 20px;
-    out property <length> font-title: 26px;
-    out property <length> font-display: 32px;
+    // 1.0 = Médio (padrão). Valores: pequeno 0.85, grande 1.15,
+    // muito grande 1.35. As bases já incorporam o aumento único de
+    // 2 pontos aplicado a todas as opções (ex.: font-md = 16px em Médio);
+    // trocar a preferência só altera a escala, sem somar nada de novo.
+    in-out property <float> scale: 1.0;
+
+    out property <length> font-xs: 13px * scale;
+    out property <length> font-sm: 14px * scale;
+    out property <length> font-md: 16px * scale;
+    out property <length> font-lg: 18px * scale;
+    out property <length> font-xl: 22px * scale;
+    out property <length> font-title: 28px * scale;
+    out property <length> font-display: 34px * scale;
 }

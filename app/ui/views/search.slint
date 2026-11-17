@@ -2,7 +2,7 @@
 // Resultados consultados no banco SQLite local, sem internet.
 // Um clique abre o verbete completo.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { AppState } from "../state.slint";
@@ -16,8 +16,8 @@ component ResultItem inherits Rectangle {
     in property <string> result-preview;
 
     height: 72px;
-    border-radius: Spacing.radius-md;
-    background: touch.has-hover ? Colors.hover-overlay : transparent;
+    border-radius: Spacing.radius-secondary;
+    background: touch.has-hover ? Theme.nav-hover : transparent;
 
     touch := TouchArea {
         mouse-cursor: MouseCursor.pointer;
@@ -32,17 +32,19 @@ component ResultItem inherits Rectangle {
         spacing: Spacing.spacing-xs;
 
         Text {
+            font-family: "Inter";
             text: root.result-word;
             font-size: Typography.font-lg;
             font-weight: 600;
-            color: Colors.text;
+            color: Theme.text-main;
             overflow: elide;
         }
 
         Text {
+            font-family: "Inter";
             text: root.result-pos == "" ? root.result-preview : "\{root.result-pos} · \{root.result-preview}";
             font-size: Typography.font-sm;
-            color: Colors.text-secondary;
+            color: Theme.text-muted;
             overflow: elide;
         }
     }
@@ -59,16 +61,18 @@ export component SearchView inherits Rectangle {
         alignment: start;
 
         Text {
+            font-family: "Inter";
             text: "Pesquisar";
             font-size: Typography.font-display;
             font-weight: 700;
-            color: Colors.text;
+            color: Theme.text-main;
         }
 
         if AppState.search-query == "" : Text {
+            font-family: "Inter";
             text: "Digite uma palavra ou expressão na barra superior.\nA pesquisa é executada localmente, sem internet.";
             font-size: Typography.font-md;
-            color: Colors.text-secondary;
+            color: Theme.text-muted;
             wrap: word-wrap;
         }
 
@@ -78,25 +82,28 @@ export component SearchView inherits Rectangle {
                 spacing: Spacing.spacing-sm;
 
                 Text {
+                    font-family: "Inter";
                     text: "Nenhum resultado para “\{AppState.search-query}”.";
                     font-size: Typography.font-md;
-                    color: Colors.text-secondary;
+                    color: Theme.text-muted;
                     wrap: word-wrap;
                 }
 
                 Text {
+                    font-family: "Inter";
                     text: "O acervo de semeadura ainda é pequeno — outras palavras chegarão com as próximas fases de dados editoriais.";
                     font-size: Typography.font-sm;
-                    color: Colors.text-tertiary;
+                    color: Theme.text-muted;
                     wrap: word-wrap;
                 }
             }
         }
 
         if AppState.search-results.length > 0 : Text {
+            font-family: "Inter";
             text: "\{AppState.search-results.length} resultado(s) para “\{AppState.search-query}”";
             font-size: Typography.font-sm;
-            color: Colors.text-secondary;
+            color: Theme.text-muted;
         }
 
         if AppState.search-results.length > 0 : ListView {

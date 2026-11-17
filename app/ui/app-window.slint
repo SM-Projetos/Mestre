@@ -1,15 +1,23 @@
 // Janela principal do Mestre.
 // Quatro regiões: sidebar, barra superior, área principal (painéis) e visualização de verbetes.
 
-import { Colors } from "theme/colors.slint";
+// Fonte Inter embutida (SIL OFL 1.1 — ver assets/fonts/LICENSE-Inter-OFL.txt),
+// garante pesos 400–800 independente das fontes do sistema (padrão Gamefic).
+import "../assets/fonts/Inter-Regular.ttf";
+import "../assets/fonts/Inter-Medium.ttf";
+import "../assets/fonts/Inter-SemiBold.ttf";
+import "../assets/fonts/Inter-Bold.ttf";
+import "../assets/fonts/Inter-ExtraBold.ttf";
+
+import { Theme, Familia } from "theme/theme.slint";
 import { Typography } from "theme/typography.slint";
 import { Spacing } from "theme/spacing.slint";
 import { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, CrossLanguageView, DictionaryData, DictionaryEntry } from "state.slint";
-import { AppState, View, LanguagesData } from "state.slint";
 import { Sidebar } from "components/sidebar.slint";
 import { SearchBar } from "components/search-bar.slint";
 import { IconSliders } from "components/icons.slint";
-import { ComboBox } from "std-widgets.slint";
+import { LanguageSelector } from "components/language-selector.slint";
+import { TitleBar } from "components/title-bar.slint";
 import { HomeView } from "views/home.slint";
 import { SearchView } from "views/search.slint";
 import { DictionaryView } from "views/dictionary.slint";
@@ -21,19 +29,38 @@ import { SettingsView } from "views/settings.slint";
 import { WordView } from "views/word_view.slint";
 
 // Exporta o estado global e os modelos para a API Rust.
-export { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, CrossLanguageView, DictionaryData, DictionaryEntry, Colors }
+export { AppState, View, SearchResult, WordData, SenseView, DiscoveryData, WotdView, DiscoveryItem, ExpressionView, UserData, FavoriteItem, HistoryItem, LanguagesData, PackageInfo, CrossLanguageView, DictionaryData, DictionaryEntry, Theme, Familia, Typography }
 
 export component AppWindow inherits Window {
     title: "Mestre — Dicionário Multilíngue";
+    no-frame: true;
+    resize-border-width: 5px;
     min-width: 960px;
     min-height: 620px;
     preferred-width: 1220px;
     preferred-height: 780px;
-    background: Colors.background;
+    background: transparent;
 
     property <bool> sidebar-collapsed <=> sidebar.collapsed;
 
-    HorizontalLayout {
+    // Contêiner com cantos arredondados: com a janela sem moldura e o
+    // fundo transparente, todo o conteúdo fica dentro deste retângulo
+    // com clip, conferindo cantos de 18px à janela (padrão Gamefic).
+    shape := Rectangle {
+        border-radius: Spacing.radius-window;
+        clip: true;
+
+        VerticalLayout {
+            spacing: 0px;
+
+            // 4.0 — Barra de título própria (sem moldura do SO)
+            TitleBar {
+                minimize-requested => { root.minimized = true; }
+                maximize-requested => { root.maximized = !root.maximized; }
+                close-requested => { root.close(); }
+            }
+
+            HorizontalLayout {
 
         // 4.1 — Barra lateral
         sidebar := Sidebar {}
@@ -43,7 +70,7 @@ export component AppWindow inherits Window {
             // 4.2 — Barra superior
             Rectangle {
                 height: Spacing.topbar-height;
-                background: Colors.background;
+                background: Theme.topbar-bg;
 
                 HorizontalLayout {
                     padding-left: Spacing.spacing-xl;
@@ -56,18 +83,13 @@ export component AppWindow inherits Window {
                     }
 
                     // Seleção do idioma principal (Fase 6).
-                    ComboBox {
-                        model: LanguagesData.installed-labels;
-                        current-index <=> LanguagesData.current-index;
-                        min-width: 130px;
-                        selected(v) => { LanguagesData.select-main-label(v); }
-                    }
+                    LanguageSelector { }
 
                     settings-btn := Rectangle {
                         width: 36px;
                         height: 36px;
-                        border-radius: Spacing.radius-full;
-                        background: settings-btn-area.has-hover ? Colors.hover-overlay : transparent;
+                        border-radius: Spacing.radius-control;
+                        background: settings-btn-area.has-hover ? Theme.nav-hover : transparent;
 
                         settings-btn-area := TouchArea {
                             mouse-cursor: MouseCursor.pointer;
@@ -79,7 +101,7 @@ export component AppWindow inherits Window {
                             y: (parent.height - self.height) / 2;
                             width: 18px;
                             height: 18px;
-                            stroke: settings-btn-area.has-hover ? Colors.text : Colors.text-secondary;
+                            stroke: settings-btn-area.has-hover ? Theme.text-main : Theme.text-muted;
                         }
                     }
                 }
@@ -88,12 +110,14 @@ export component AppWindow inherits Window {
                     y: parent.height - 1px;
                     width: 100%;
                     height: 1px;
-                    background: Colors.border;
+                    background: Theme.separator;
                 }
             }
 
             // 4.3 — Área principal
             Rectangle {
+                background: Theme.page-bg;
+
                 if AppState.current-view == View.home : HomeView { }
                 if AppState.current-view == View.search : SearchView { }
                 if AppState.current-view == View.dictionary : DictionaryView { }
@@ -103,6 +127,8 @@ export component AppWindow inherits Window {
                 if AppState.current-view == View.history : HistoryView { }
                 if AppState.current-view == View.settings : SettingsView { }
                 if AppState.current-view == View.word : WordView { }
+            }
+        }
             }
         }
     }

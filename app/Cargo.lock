@@ -216,10 +216,16 @@ name = "app"
 version = "0.1.0"
 dependencies = [
  "chrono",
+ "libc",
+ "raw-window-handle",
  "rusqlite",
  "serde_json",
  "slint",
  "slint-build",
+ "wayland-client",
+ "wayland-protocols",
+ "wayland-sys",
+ "x11rb",
 ]
 
 [[package]]
@@ -4032,6 +4038,7 @@ dependencies = [
  "i-slint-renderer-software",
  "once_cell",
  "pin-weak",
+ "raw-window-handle",
  "slint-macros",
  "vtable",
 ]

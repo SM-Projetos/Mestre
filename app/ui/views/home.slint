@@ -10,7 +10,7 @@
 // As seleções são persistidas pelo backend: reabrir o aplicativo
 // não altera o que já está em exibição no dia.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { AppState, DiscoveryData, DiscoveryItem } from "../state.slint";
@@ -18,7 +18,8 @@ import { Card } from "../components/card.slint";
 import { DiscoveryCard } from "../components/discovery-card.slint";
 import { ExpressionCard } from "../components/expression-card.slint";
 import { IconRefresh } from "../components/icons.slint";
-import { Button, ScrollView } from "std-widgets.slint";
+import { ActionButton } from "../components/action-button.slint";
+import { ScrollView } from "std-widgets.slint";
 
 // Seção renovável de palavras (pouco conhecidas / curiosas).
 component DiscoverySection inherits Card {
@@ -35,10 +36,11 @@ component DiscoverySection inherits Card {
             spacing: Spacing.spacing-sm;
 
             Text {
+                font-family: "Inter";
                 text: root.section-title;
                 font-size: Typography.font-lg;
                 font-weight: 600;
-                color: Colors.text;
+                color: Theme.text-main;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
                 overflow: elide;
@@ -49,7 +51,7 @@ component DiscoverySection inherits Card {
                 width: 30px;
                 height: 30px;
                 border-radius: Spacing.radius-full;
-                background: refresh-touch.has-hover ? Colors.hover-overlay : Colors.surface-alt;
+                background: refresh-touch.has-hover ? Theme.hover-overlay : Theme.surface-alt;
                 animate background { duration: 100ms; }
 
                 refresh-touch := TouchArea {
@@ -73,9 +75,10 @@ component DiscoverySection inherits Card {
         }
 
         if root.items.length == 0 : Text {
+            font-family: "Inter";
             text: root.empty-note;
             font-size: Typography.font-sm;
-            color: Colors.text-tertiary;
+            color: Theme.text-muted;
             wrap: word-wrap;
         }
     }
@@ -93,25 +96,25 @@ export component HomeView inherits Rectangle {
             alignment: start;
 
             Text {
+                font-family: "Inter";
                 text: "Descobrir palavras";
                 font-size: Typography.font-display;
                 font-weight: 700;
-                color: Colors.text;
+                color: Theme.text-main;
             }
 
             Text {
+                font-family: "Inter";
                 text: "Uma seleção diária para alimentar a sua curiosidade linguística. As escolhas de hoje ficam guardadas — reabrir o aplicativo não as altera.";
                 font-size: Typography.font-md;
-                color: Colors.text-secondary;
+                color: Theme.text-muted;
                 wrap: word-wrap;
             }
 
             // Palavra do dia — destaque da página
             Rectangle {
-                border-radius: Spacing.radius-lg;
-                background: Colors.accent-soft;
-                drop-shadow-blur: 14px;
-                drop-shadow-color: rgba(23, 30, 54, 0.06);
+                border-radius: Spacing.radius-card;
+                background: Theme.accent-soft;
 
                 VerticalLayout {
                     padding: Spacing.spacing-xl;
@@ -121,10 +124,11 @@ export component HomeView inherits Rectangle {
                         spacing: Spacing.spacing-sm;
 
                         Text {
+                            font-family: "Inter";
                             text: "Palavra do dia";
                             font-size: Typography.font-sm;
                             font-weight: 600;
-                            color: Colors.accent;
+                            color: Theme.accent;
                             vertical-alignment: center;
                             horizontal-stretch: 1;
                         }
@@ -140,9 +144,10 @@ export component HomeView inherits Rectangle {
                                 padding-right: Spacing.spacing-md;
 
                                 Text {
+                                    font-family: "Inter";
                                     text: "Rascunho editorial";
                                     font-size: Typography.font-xs;
-                                    color: Colors.warning;
+                                    color: Theme.warning;
                                     vertical-alignment: center;
                                 }
                             }
@@ -150,11 +155,12 @@ export component HomeView inherits Rectangle {
                     }
 
                     if !DiscoveryData.wotd.loaded : Text {
+                        font-family: "Inter";
                         text: DiscoveryData.ready ?
                             "A palavra do dia aparecerá aqui quando o acervo do idioma estiver disponível." :
                             "O banco de dados do idioma principal não foi encontrado. Construa-o com `python3 -m tools.build_database pt-BR`.";
                         font-size: Typography.font-md;
-                        color: Colors.text-secondary;
+                        color: Theme.text-muted;
                         wrap: word-wrap;
                     }
 
@@ -162,32 +168,35 @@ export component HomeView inherits Rectangle {
                         spacing: Spacing.spacing-md;
 
                         Text {
+                            font-family: "Inter";
                             text: DiscoveryData.wotd.word;
                             font-size: Typography.font-display;
                             font-weight: 700;
-                            color: Colors.text;
+                            color: Theme.text-main;
                         }
 
                         HorizontalLayout {
                             spacing: Spacing.spacing-lg;
 
                             if DiscoveryData.wotd.syllables != "" : Text {
+                                font-family: "Inter";
                                 text: DiscoveryData.wotd.syllables;
                                 font-size: Typography.font-lg;
-                                color: Colors.text-secondary;
+                                color: Theme.text-muted;
                             }
 
                             if DiscoveryData.wotd.pronunciation != "" : Text {
+                                font-family: "Inter";
                                 text: DiscoveryData.wotd.pronunciation;
                                 font-size: Typography.font-lg;
-                                color: Colors.lilac;
+                                color: Theme.accent-deep;
                             }
                         }
 
                         if DiscoveryData.wotd.part-of-speech != "" : Rectangle {
                             height: 26px;
                             border-radius: Spacing.radius-full;
-                            background: Colors.surface;
+                            background: Theme.card-bg;
                             horizontal-stretch: 0;
 
                             HorizontalLayout {
@@ -195,31 +204,36 @@ export component HomeView inherits Rectangle {
                                 padding-right: Spacing.spacing-md;
 
                                 Text {
+                                    font-family: "Inter";
                                     text: DiscoveryData.wotd.part-of-speech;
                                     font-size: Typography.font-xs;
                                     font-weight: 600;
-                                    color: Colors.accent;
+                                    color: Theme.accent;
                                     vertical-alignment: center;
                                 }
                             }
                         }
 
                         Text {
+                            font-family: "Inter";
                             text: DiscoveryData.wotd.definition;
                             font-size: Typography.font-md;
-                            color: Colors.text;
+                            color: Theme.text-main;
                             wrap: word-wrap;
                         }
 
                         if DiscoveryData.wotd.example != "" : Text {
+                            font-family: "Inter";
                             text: "“\{DiscoveryData.wotd.example}”";
                             font-size: Typography.font-sm;
-                            color: Colors.text-secondary;
+                            color: Theme.text-muted;
                             wrap: word-wrap;
                         }
 
-                        Button {
-                            text: "Abrir verbete completo";
+                        ActionButton {
+                            label: "Abrir verbete completo";
+                            primary: true;
+                            horizontal-stretch: 1;
                             clicked => { AppState.open-word(DiscoveryData.wotd.entry-id); }
                         }
                     }
@@ -266,18 +280,20 @@ export component HomeView inherits Rectangle {
                     padding: Spacing.spacing-lg;
 
                     Text {
+                        font-family: "Inter";
                         text: "Expressão popular";
                         font-size: Typography.font-lg;
                         font-weight: 600;
-                        color: Colors.text;
+                        color: Theme.text-main;
                     }
 
                     Text {
+                        font-family: "Inter";
                         text: DiscoveryData.ready ?
                             "Nenhuma expressão registrada no acervo deste idioma ainda." :
                             "O banco de dados do idioma não foi encontrado.";
                         font-size: Typography.font-sm;
-                        color: Colors.text-tertiary;
+                        color: Theme.text-muted;
                         wrap: word-wrap;
                     }
                 }

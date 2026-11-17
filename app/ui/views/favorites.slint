@@ -3,7 +3,7 @@
 // e abertura direta do verbete. Os dados vivem no banco pessoal do
 // usuário, separado dos bancos de idiomas.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { AppState, UserData, FavoriteItem } from "../state.slint";
@@ -15,13 +15,11 @@ import { ScrollView } from "std-widgets.slint";
 component FavoriteRow inherits Card {
     in property <FavoriteItem> fav;
 
-    height: 64px;
-
     // A linha abre o verbete; o botão à direita remove.
-    row-touch := TouchArea {
-        mouse-cursor: MouseCursor.pointer;
-        clicked => { AppState.open-word(root.fav.entry-id); }
-    }
+    interactive: true;
+    activated => { AppState.open-word(root.fav.entry-id); }
+
+    height: 64px;
 
     HorizontalLayout {
         padding-left: Spacing.spacing-lg;
@@ -33,10 +31,11 @@ component FavoriteRow inherits Card {
             spacing: Spacing.spacing-xs;
 
             Text {
+                font-family: "Inter";
                 text: root.fav.word;
                 font-size: Typography.font-md;
                 font-weight: 600;
-                color: Colors.text;
+                color: Theme.text-main;
                 overflow: elide;
             }
 
@@ -45,16 +44,18 @@ component FavoriteRow inherits Card {
                 alignment: start;
 
                 if root.fav.detail != "" : Text {
+                    font-family: "Inter";
                     text: root.fav.detail;
                     font-size: Typography.font-xs;
-                    color: Colors.text-tertiary;
+                    color: Theme.text-muted;
                     overflow: elide;
                 }
 
                 Text {
+                    font-family: "Inter";
                     text: root.fav.language;
                     font-size: Typography.font-xs;
-                    color: Colors.text-tertiary;
+                    color: Theme.text-muted;
                 }
             }
         }
@@ -65,7 +66,7 @@ component FavoriteRow inherits Card {
             width: 30px;
             height: 30px;
             border-radius: Spacing.radius-full;
-            background: remove-touch.has-hover ? Colors.hover-overlay : Colors.surface-alt;
+            background: remove-touch.has-hover ? Theme.hover-overlay : Theme.surface-alt;
             animate background { duration: 100ms; }
 
             remove-touch := TouchArea {
@@ -78,7 +79,7 @@ component FavoriteRow inherits Card {
                 height: 13px;
                 x: (parent.width - self.width) / 2;
                 y: (parent.height - self.height) / 2;
-                stroke: Colors.text-tertiary;
+                stroke: Theme.text-muted;
             }
         }
     }
@@ -96,10 +97,11 @@ export component FavoritesView inherits Rectangle {
             alignment: start;
 
             Text {
+                font-family: "Inter";
                 text: "Favoritos";
                 font-size: Typography.font-display;
                 font-weight: 700;
-                color: Colors.text;
+                color: Theme.text-main;
             }
 
             if UserData.favorites.length == 0 : EmptyState {

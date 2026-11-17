@@ -1,6 +1,13 @@
 //! Preferências do usuário: armazenamento chave-valor simples.
 //!
-//! Exemplos de chaves: `theme` ("light" | "dark").
+//! Exemplos de chaves:
+//! `theme` ("light" | "dark") — legado: espelha a família de cores
+//!   (famílias escuras gravam "dark", as claras gravam "light");
+//! `familia` ("clara" | "escura" | "vinho" | "verde-escura" | "rosa-clara");
+//! `glass` ("true" | "false") — efeito de vidro (transparência + blur do
+//!   compositor; padrão "false");
+//! `font_size` ("pequeno" | "medio" | "grande" | "muito-grande");
+//! `main_language` — idioma principal selecionado.
 
 use super::{now_iso, UserDb};
 use rusqlite::{params, OptionalExtension};

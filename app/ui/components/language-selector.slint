@@ -1,0 +1,97 @@
+// Seletor do idioma principal na barra superior.
+// Substitui o ComboBox padrão (fonte própria e fixa): o rótulo e o menu
+// acompanham a escala tipográfica das Configurações.
+
+import { Theme } from "../theme/theme.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+import { IconGlobe, IconChevronRight } from "icons.slint";
+import { LanguagesData } from "../state.slint";
+import { SelectMenuItem } from "select-menu-item.slint";
+
+export component LanguageSelector inherits Rectangle {
+    // Texto atual: o idioma selecionado (ou "Idioma" se nada instalado).
+    property <string> current-label:
+        LanguagesData.installed-labels.length > 0 && LanguagesData.current-index >= 0
+        ? LanguagesData.installed-labels[LanguagesData.current-index]
+        : "Idioma";
+
+    horizontal-stretch: 0;
+    min-width: max(150px, row.min-width);
+    preferred-width: max(150px, row.min-width);
+    height: 36px;
+    border-radius: Spacing.radius-full;
+    background: button-area.has-hover ? Theme.hover-overlay : Theme.surface-alt;
+    animate background { duration: 100ms; }
+
+    button-area := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => {
+            if LanguagesData.installed-labels.length > 0 {
+                selector-popup.show();
+            }
+        }
+    }
+
+    row := HorizontalLayout {
+        padding-left: Spacing.spacing-md;
+        padding-right: Spacing.spacing-sm;
+        spacing: Spacing.spacing-sm;
+        alignment: center;
+
+        IconGlobe {
+            width: 16px;
+            height: 16px;
+            stroke: Theme.accent;
+            vertical-stretch: 0;
+        }
+
+        Text {
+            text: root.current-label;
+            font-family: "Inter";
+            font-size: Typography.font-md;
+            font-weight: 600;
+            color: Theme.text-main;
+            vertical-alignment: center;
+        }
+
+        IconChevronRight {
+            width: 14px;
+            height: 14px;
+            transform-rotation: 90deg;
+            stroke: Theme.text-muted;
+            vertical-stretch: 0;
+        }
+    }
+
+    // Menu com os idiomas instalados; o atual leva a marca de seleção.
+    selector-popup := PopupWindow {
+        x: parent.width - 236px;
+        y: parent.height + 6px;
+        width: 236px;
+        height: 4px + LanguagesData.installed-labels.length * 42px + 4px;
+
+        Rectangle {
+            width: 100%;
+            height: 100%;
+            background: Theme.card-bg-highlight;
+            border-radius: Spacing.radius-modal;
+            border-width: 1px;
+            border-color: Theme.card-border;
+            drop-shadow-offset-y: 7px;
+            drop-shadow-blur: 19px;
+            drop-shadow-color: rgba(0, 0, 0, 0.28);
+
+            VerticalLayout {
+                padding: 4px;
+                spacing: 0;
+
+                for label[index] in LanguagesData.installed-labels : SelectMenuItem {
+                    label: label;
+                    selected: index == LanguagesData.current-index;
+                    chosen => { LanguagesData.select-main-label(label); }
+                }
+            }
+        }
+    }
+}

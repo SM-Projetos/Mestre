@@ -1,16 +1,38 @@
-// Cartão base: superfície com cantos arredondados, borda sutil
-// e sombra suave — elemento central da linguagem visual.
+// Cartão base — padrão AppCard do Gamefic: superfície em camadas,
+// borda 1px (2px com o acento no hover), sombra vertical de 7px
+// (blur 12 → 19px no hover) e transição de 150ms ease-out.
+// `interactive: true` liga o hover de elevação e o clique no cartão
+// inteiro; sem ele, o cartão é uma superfície estática.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Spacing } from "../theme/spacing.slint";
 
 export component Card inherits Rectangle {
-    border-radius: Spacing.radius-lg;
-    background: Colors.surface;
-    border-width: 1px;
-    border-color: Colors.border;
-    drop-shadow-blur: 14px;
-    drop-shadow-color: rgba(23, 30, 54, 0.06);
+    in property <bool> interactive: false;
+
+    callback activated();
+
+    private property <bool> hovered: hover-area.has-hover && root.interactive;
+
+    border-radius: Spacing.radius-card;
+    background: root.hovered ? Theme.card-bg-highlight : Theme.card-bg;
+    border-width: root.hovered ? 2px : 1px;
+    border-color: root.hovered ? Theme.accent : Theme.card-border;
+    drop-shadow-offset-y: 7px;
+    drop-shadow-blur: root.hovered ? 19px : 12px;
+    drop-shadow-color: Theme.dark-mode
+        ? rgba(0, 8, 18, 0.30)
+        : rgba(80, 130, 170, 0.13);
+    animate border-color, border-width, background, drop-shadow-blur { duration: 150ms; easing: ease-out; }
+
+    // Área de toque atrás do conteúdo: os filhos inertes (textos e
+    // ícones) deixam o clique passar; filhos interativos (botões)
+    // capturam o próprio clique normalmente.
+    hover-area := TouchArea {
+        mouse-cursor: root.interactive ? MouseCursor.pointer : MouseCursor.default;
+        enabled: root.interactive;
+        clicked => { root.activated(); }
+    }
 
     @children
 }

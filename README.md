@@ -8,7 +8,7 @@ Fase atual: **Fase 6 — Multilíngue** ✅ Concluída
 
 | Fase | Escopo | Status |
 |------|--------|--------|
-| 1 — Fundação | Estrutura Rust + Slint, janela principal, tema claro/escuro, sidebar e navegação | ✅ Concluída |
+| 1 — Fundação | Estrutura Rust + Slint, janela principal, identidade Gamefic (5 famílias de cor, vidro), sidebar e navegação | ✅ Concluída |
 | 2 — Banco de dados | Esquema SQLite, carregamento de idiomas, ferramentas de validação | ✅ Concluída |
 | 3 — Pesquisa e verbetes | Campo de pesquisa, resultados, visualização completa de verbetes | ✅ Concluída (sugestões ao digitar pendentes) |
 | 4 — Descobrir palavras | Palavra do dia, palavras pouco conhecidas, curiosas e expressão popular | ✅ Concluída |
@@ -23,14 +23,15 @@ Telas ainda não implementadas exibem um estado vazio com a fase em que chegarã
 - Janela nativa (sem navegador/WebView), com quatro regiões: sidebar, barra superior, área principal e preparação para painéis auxiliares.
 - Barra lateral com 8 itens, ícones vetoriais próprios e recolhimento animado.
 - Navegação funcional entre: Início, Pesquisar, Dicionário, Idiomas, Explorar palavras, Favoritos, Histórico e Configurações.
-- Tema claro e escuro (alternável em Configurações), com azul e lilás como cores de destaque.
+- **Identidade visual do Gamefic** (mesma família de aplicativos): janela sem moldura com barra de título própria (minimizar/maximizar/fechar, arraste e duplo clique), cantos de 18px e cinco famílias de cores — Clara, Escura, Vinho, Verde-escura e Rosa-clara — selecionáveis em Configurações → Aparência. Efeito de vidro opcional (transparência real com blur do compositor; Wayland `ext-background-effect-v1` ou propriedade KWin no X11), cards e botões padronizados, tipografia Inter embutida — tudo com as cores, raios, sombras e animações portados do Gamefic.
 - **Banco de dados SQLite por idioma** (Fase 2): esquema relacional versionado com verbetes, acepções, exemplos, relações semânticas, expressões e classificações editoriais.
 - **Pesquisa funcional** (Fase 3): consulta por palavra, prefixo ou substring, ignorando acentos e maiúsculas, direto no banco local — com lista de resultados clicável.
 - **Verbete completo** (Fase 3): acepções numeradas com exemplos, sinônimos e antônimos, sílabas, pronúncia, classes gramaticais, etimologia e observações — seções ausentes são omitidas.
 - **Dicionário alfabético** (Fase 3): a tela Dicionário abre com botões redondos de A a Z no topo; a letra selecionada lista os verbetes do acervo (na forma normalizada) em cartões de tamanho flexível — palavra em destaque tipográfico, sílabas, pronúncia, classe gramatical como etiqueta e a primeira definição como prévia — com rolagem e um clique para abrir o verbete completo. A seleção da letra se mantém ao trocar o idioma principal.
 - **Descobrir palavras** (Fase 4): tela inicial com palavra do dia (estável durante o dia, independente das renovações), palavras pouco conhecidas e curiosas renováveis por seção, e expressão popular — tudo a partir das classificações editoriais do acervo, com seleções persistidas no diretório do usuário.
 - **Favoritos e histórico** (Fase 5): verbetes favoritáveis com um clique, tela própria com remoção individual; histórico de pesquisas e verbetes abertos com data e horário, reabertura direta e limpeza total — tudo em um banco pessoal do usuário, separado dos bancos de idiomas.
-- **Preferências persistentes** (Fase 5): o tema escolhido é reaplicado na inicialização.
+- **Preferências persistentes** (Fase 5): a família de cores, o efeito de vidro e o tamanho da fonte escolhidos são reaplicados na inicialização.
+- **Tamanho da fonte ajustável** (Configurações): quatro tamanhos predefinidos — Pequeno, Médio, Grande e Muito grande — escolhidos em um menu com marca de seleção. A mudança é aplicada imediatamente a todo o conteúdo (tela inicial, resultados de pesquisa, cards e verbetes), sem reinício; a sidebar alarga proporcionalmente nos tamanhos maiores para não comprimir os rótulos, e a preferência é persistida no banco pessoal e reaplicada ao reabrir o aplicativo.
 - **Ferramentas de manutenção** (Fase 2): validação estrutural dos JSONL, detecção de duplicatas e construção do banco SQLite por idioma.
 - **Seleção de idioma principal** na barra superior (Fase 6): lista apenas idiomas instalados; ao selecionar, o banco, a pesquisa, a palavra do dia e as seções de descoberta são atualizados para o idioma escolhido. A preferência `main_language` é persistida e reaplicada na inicialização.
 - **Tela de Idiomas real** (Fase 6): cada idioma do registro central aparece com o estado verificado em disco — pacote instalado (contagem de verbetes e expressões lidas do banco) com botão "Definir como principal", ou "pacote ainda não publicado". Nenhum estado fictício: o que importa é o que existe de fato.

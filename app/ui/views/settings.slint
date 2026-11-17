@@ -3,15 +3,60 @@
 // Fases seguintes: idiomas, painéis, pesquisa, descoberta
 // e preferências de inicialização.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme, Familia } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { Card } from "../components/card.slint";
+import { IconChevronRight } from "../components/icons.slint";
+import { SelectMenuItem } from "../components/select-menu-item.slint";
 import { UserData } from "../state.slint";
 import { ScrollView, Switch } from "std-widgets.slint";
 
+// Amostra de família de cores: quadradinho arredondado preenchido com o
+// acento da família; anel quando selecionada (padrão dos chips do Gamefic).
+component FamilySwatch inherits Rectangle {
+    in property <color> swatch;
+    in property <bool> selected: false;
+
+    callback chosen();
+
+    width: 30px;
+    height: 30px;
+    border-radius: Spacing.radius-control;
+    background: root.swatch;
+    border-width: root.selected ? 2px : 1px;
+    border-color: root.selected ? Theme.text-main : Theme.card-border;
+    animate border-width, border-color { duration: 120ms; }
+
+    swatch-area := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.chosen(); }
+    }
+}
+
 export component SettingsView inherits Rectangle {
     background: transparent;
+
+    // Aplica a família de cores escolhida (escura | clara | vinho |
+    // verde-escura | rosa-clara): imediata pelo Slint + persistência.
+    function apply-family(name: string) {
+        if (name == "escura") { Theme.familia = Familia.escura; }
+        else if (name == "clara") { Theme.familia = Familia.clara; }
+        else if (name == "vinho") { Theme.familia = Familia.vinho; }
+        else if (name == "verde-escura") { Theme.familia = Familia.verde-escura; }
+        else { Theme.familia = Familia.rosa-clara; }
+        Theme.family-changed(name);
+    }
+
+    // Aplica o preset escolhido: escala imediata (Slint), rótulo
+    // correto e persistência via backend. Trocar de opção só muda a
+    // escala — nunca soma de novo o aumento de 2 pontos (ele já está
+    // embutido nas bases do Typography).
+    function apply-font-size(preset: string, scale: float) {
+        Typography.scale = scale;
+        UserData.font-size = preset;
+        UserData.font-size-changed(preset);
+    }
 
     ScrollView {
         VerticalLayout {
@@ -22,10 +67,11 @@ export component SettingsView inherits Rectangle {
             alignment: start;
 
             Text {
+                font-family: "Inter";
                 text: "Configurações";
                 font-size: Typography.font-display;
                 font-weight: 700;
-                color: Colors.text;
+                color: Theme.text-main;
             }
 
             Card {
@@ -34,10 +80,11 @@ export component SettingsView inherits Rectangle {
                     spacing: Spacing.spacing-md;
 
                     Text {
+                        font-family: "Inter";
                         text: "Aparência";
                         font-size: Typography.font-lg;
                         font-weight: 600;
-                        color: Colors.text;
+                        color: Theme.text-main;
                     }
 
                     HorizontalLayout {
@@ -47,23 +94,204 @@ export component SettingsView inherits Rectangle {
                             spacing: Spacing.spacing-xs;
 
                             Text {
+                                font-family: "Inter";
                                 text: "Tema escuro";
                                 font-size: Typography.font-md;
-                                color: Colors.text;
+                                color: Theme.text-main;
                             }
 
                             Text {
-                                text: "Alterna entre os temas claro e escuro do aplicativo.";
+                                font-family: "Inter";
+                                text: "Escuro (Escura) ou claro (Clara); as outras famílias ficam nos quadradinhos abaixo.";
                                 font-size: Typography.font-sm;
-                                color: Colors.text-secondary;
+                                color: Theme.text-muted;
                             }
                         }
 
                         Rectangle { horizontal-stretch: 1; }
 
                         Switch {
-                            checked <=> Colors.dark-mode;
-                            toggled => { UserData.theme-changed(Colors.dark-mode); }
+                            checked: Theme.dark-mode;
+                            toggled => { root.apply-family(Theme.dark-mode ? "clara" : "escura"); }
+                        }
+                    }
+
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.separator;
+                    }
+
+                    // Família de cores: as cinco paletas do Gamefic.
+                    HorizontalLayout {
+                        spacing: Spacing.spacing-lg;
+
+                        VerticalLayout {
+                            spacing: Spacing.spacing-xs;
+
+                            Text {
+                                font-family: "Inter";
+                                text: "Família de cores";
+                                font-size: Typography.font-md;
+                                color: Theme.text-main;
+                            }
+
+                            Text {
+                                font-family: "Inter";
+                                text: "Escura · Clara · Vinho · Verde-escura · Rosa-clara";
+                                font-size: Typography.font-sm;
+                                color: Theme.text-muted;
+                            }
+                        }
+
+                        Rectangle { horizontal-stretch: 1; }
+
+                        HorizontalLayout {
+                            spacing: Spacing.spacing-sm;
+
+                            FamilySwatch { swatch: #16d3e8; selected: Theme.familia == Familia.escura; chosen => { root.apply-family("escura"); } }
+                            FamilySwatch { swatch: #0799df; selected: Theme.familia == Familia.clara; chosen => { root.apply-family("clara"); } }
+                            FamilySwatch { swatch: #ff5d80; selected: Theme.familia == Familia.vinho; chosen => { root.apply-family("vinho"); } }
+                            FamilySwatch { swatch: #2ee6a0; selected: Theme.familia == Familia.verde-escura; chosen => { root.apply-family("verde-escura"); } }
+                            FamilySwatch { swatch: #c93a64; selected: Theme.familia == Familia.rosa-clara; chosen => { root.apply-family("rosa-clara"); } }
+                        }
+                    }
+
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.separator;
+                    }
+
+                    // Efeito de vidro: transparência real + blur do ambiente
+                    // (Wayland ext-background-effect-v1 / KWin no X11).
+                    HorizontalLayout {
+                        spacing: Spacing.spacing-lg;
+
+                        VerticalLayout {
+                            spacing: Spacing.spacing-xs;
+
+                            Text {
+                                font-family: "Inter";
+                                text: "Efeito de vidro";
+                                font-size: Typography.font-md;
+                                color: Theme.text-main;
+                            }
+
+                            Text {
+                                font-family: "Inter";
+                                text: "Transparência com blur de fundo. Requer suporte do ambiente (Wayland / KDE); desligado, as superfícies ficam opacas.";
+                                font-size: Typography.font-sm;
+                                color: Theme.text-muted;
+                                wrap: word-wrap;
+                            }
+                        }
+
+                        Rectangle { horizontal-stretch: 1; }
+
+                        Switch {
+                            checked <=> Theme.glass;
+                            toggled => { Theme.glass-changed(Theme.glass); }
+                        }
+                    }
+
+                    // Tamanho da fonte: toque abre um menu com quatro
+                    // tamanhos predefinidos; a mudança é imediata.
+                    font-size-row := Rectangle {
+                        height: 46px;
+
+                        HorizontalLayout {
+                            spacing: Spacing.spacing-lg;
+
+                            VerticalLayout {
+                                spacing: Spacing.spacing-xs;
+                                alignment: center;
+
+                                Text {
+                                    font-family: "Inter";
+                                    text: "Tamanho da fonte";
+                                    font-size: Typography.font-md;
+                                    color: Theme.text-main;
+                                }
+
+                                Text {
+                                    font-family: "Inter";
+                                    text: "Aplicado imediatamente a todo o conteúdo.";
+                                    font-size: Typography.font-sm;
+                                    color: Theme.text-muted;
+                                }
+                            }
+
+                            Rectangle { horizontal-stretch: 1; }
+
+                            font-size-button := Rectangle {
+                                width: 150px;
+                                height: 34px;
+                                border-radius: Spacing.radius-full;
+                                background: button-area.has-hover ? Theme.hover-overlay : Theme.surface-alt;
+                                animate background { duration: 100ms; }
+
+                                button-area := TouchArea {
+                                    mouse-cursor: MouseCursor.pointer;
+                                    clicked => { font-menu.show(); }
+                                }
+
+                                HorizontalLayout {
+                                    padding-left: Spacing.spacing-md;
+                                    padding-right: Spacing.spacing-sm;
+                                    spacing: Spacing.spacing-xs;
+
+                                    Text {
+                                        font-family: "Inter";
+                                        text: UserData.font-size == "pequeno" ? "Pequeno"
+                                            : UserData.font-size == "grande" ? "Grande"
+                                            : UserData.font-size == "muito-grande" ? "Muito grande"
+                                            : "Médio";
+                                        font-size: Typography.font-sm;
+                                        font-weight: 600;
+                                        color: Theme.text-main;
+                                        vertical-alignment: center;
+                                    }
+
+                                    Rectangle { horizontal-stretch: 1; }
+
+                                    IconChevronRight {
+                                        width: 14px;
+                                        height: 14px;
+                                        transform-rotation: 90deg;
+                                        stroke: Theme.text-muted;
+                                        vertical-stretch: 0;
+                                    }
+                                }
+                            }
+                        }
+
+                        // Menu de seleção do tamanho da fonte.
+                        font-menu := PopupWindow {
+                            x: parent.width - 236px;
+                            y: parent.height + 6px;
+                            width: 236px;
+                            height: 4px + 4 * 42px + 4px;
+
+                            Rectangle {
+                                width: 100%;
+                                height: 100%;
+                                background: Theme.card-bg-highlight;
+                                border-radius: Spacing.radius-modal;
+                                border-width: 1px;
+                                border-color: Theme.card-border;
+                                drop-shadow-offset-y: 7px;
+                                drop-shadow-blur: 19px;
+                                drop-shadow-color: rgba(0, 0, 0, 0.28);
+
+                                VerticalLayout {
+                                    padding: 4px;
+                                    spacing: 0;
+
+                                    SelectMenuItem { label: "Pequeno"; selected: UserData.font-size == "pequeno"; chosen => { root.apply-font-size("pequeno", 0.85); } }
+                                    SelectMenuItem { label: "Médio"; selected: UserData.font-size == "medio"; chosen => { root.apply-font-size("medio", 1.0); } }
+                                    SelectMenuItem { label: "Grande"; selected: UserData.font-size == "grande"; chosen => { root.apply-font-size("grande", 1.15); } }
+                                    SelectMenuItem { label: "Muito grande"; selected: UserData.font-size == "muito-grande"; chosen => { root.apply-font-size("muito-grande", 1.35); } }
+                                }
+                            }
                         }
                     }
                 }
@@ -75,16 +303,18 @@ export component SettingsView inherits Rectangle {
                     spacing: Spacing.spacing-sm;
 
                     Text {
+                        font-family: "Inter";
                         text: "Outras categorias";
                         font-size: Typography.font-lg;
                         font-weight: 600;
-                        color: Colors.text;
+                        color: Theme.text-main;
                     }
 
                     Text {
+                        font-family: "Inter";
                         text: "Idiomas e pacotes, painéis paralelos, preferências de pesquisa, descoberta de palavras e inicialização serão configuráveis nas fases seguintes do desenvolvimento.";
                         font-size: Typography.font-sm;
-                        color: Colors.text-secondary;
+                        color: Theme.text-muted;
                         wrap: word-wrap;
                     }
                 }

@@ -2,7 +2,7 @@
 // Exibe a palavra e, quando disponível, uma indicação curta de classe
 // gramatical; a definição completa fica para o verbete aberto no clique.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { AppState } from "../state.slint";
@@ -13,8 +13,8 @@ export component DiscoveryCard inherits Rectangle {
     in property <string> item-detail;
 
     height: 46px;
-    border-radius: Spacing.radius-md;
-    background: touch.has-hover ? Colors.hover-overlay : Colors.surface-alt;
+    border-radius: Spacing.radius-secondary;
+    background: touch.has-hover ? Theme.nav-hover : Theme.surface-alt;
     animate background { duration: 100ms; }
 
     touch := TouchArea {
@@ -29,18 +29,20 @@ export component DiscoveryCard inherits Rectangle {
         alignment: start;
 
         Text {
+            font-family: "Inter";
             text: root.item-word;
             font-size: Typography.font-md;
             font-weight: 600;
-            color: Colors.text;
+            color: Theme.text-main;
             overflow: elide;
             vertical-alignment: center;
         }
 
         if root.item-detail != "" : Text {
+            font-family: "Inter";
             text: root.item-detail;
             font-size: Typography.font-xs;
-            color: Colors.text-tertiary;
+            color: Theme.text-muted;
             overflow: elide;
             vertical-alignment: center;
         }

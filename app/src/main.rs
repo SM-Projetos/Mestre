@@ -10,6 +10,8 @@
 
 slint::include_modules!();
 
+mod glass;
+
 use app::core::paths;
 use app::database::{Entry, LanguageDb};
 use app::discovery::{self, DiscoveryStore};
@@ -19,6 +21,41 @@ use slint::{ModelRc, SharedString, VecModel};
 use std::cell::RefCell;
 use std::path::Path;
 use std::rc::Rc;
+
+/// Normaliza o preset de tamanho de fonte lido das preferências
+/// (valores desconhecidos viram "medio").
+fn normalize_font_preset(preset: &str) -> &'static str {
+    match preset {
+        "pequeno" => "pequeno",
+        "grande" => "grande",
+        "muito-grande" => "muito-grande",
+        _ => "medio",
+    }
+}
+
+/// Fator de escala tipográfica de cada preset (1.0 = Médio).
+fn font_scale(preset: &str) -> f32 {
+    match preset {
+        "pequeno" => 0.85,
+        "grande" => 1.15,
+        "muito-grande" => 1.35,
+        _ => 1.0,
+    }
+}
+
+/// Aplica a família de cores pelo nome persistido
+/// ("escura" | "clara" | "vinho" | "verde-escura" | "rosa-clara").
+/// Nomes desconhecidos caem na Escura.
+fn apply_family(app: &AppWindow, name: &str) {
+    let familia = match name {
+        "clara" => Familia::Clara,
+        "vinho" => Familia::Vinho,
+        "verde-escura" => Familia::VerdeEscura,
+        "rosa-clara" => Familia::RosaClara,
+        _ => Familia::Escura,
+    };
+    app.global::<Theme>().set_familia(familia);
+}
 
 /// Data local de hoje, no formato ISO — semente das seleções diárias.
 fn today_iso() -> String {
@@ -72,7 +109,17 @@ fn package_counts(language_id: &str) -> (i64, i64) {
 }
 
 fn main() {
+    // Vidro: decide o meio (Wayland nativo com ext-background-effect-v1,
+    // ou X11/XWayland com a propriedade KWin) ANTES de criar a janela —
+    // sem suporte Wayland, as variáveis de Wayland são removidas e o
+    // winit nasce X11/XWayland.
+    glass::decidir_meio_vidro();
     let app = AppWindow::new().expect("Falha ao criar a janela principal");
+    // O platform só é inicializado na criação da janela; o app_id (app_id
+    // wl/xid + WM_CLASS) vai logo depois dela.
+    if let Err(err) = slint::set_xdg_app_id("io.github.sm-projetos.mestre") {
+        eprintln!("Aviso: não consegui definir o app_id: {err}");
+    }
 
     // Banco pessoal do usuário: favoritos, histórico e preferências.
     let user_db: Option<Rc<UserDb>> = match UserDb::open(&paths::user_db_path()) {
@@ -83,12 +130,47 @@ fn main() {
         }
     };
 
-    // Preferência de tema persistida, aplicada antes da interface.
+    // Família de cores persistida, aplicada antes da interface.
+    // Fallback: migra o "theme" legado (dark/light) para Escura/Clara.
     if let Some(user) = user_db.as_ref() {
-        match preferences::get(user, "theme") {
-            Ok(Some(theme)) => app.global::<Colors>().set_dark_mode(theme == "dark"),
+        match preferences::get(user, "familia") {
+            Ok(Some(name)) => apply_family(&app, &name),
+            Ok(None) => match preferences::get(user, "theme") {
+                Ok(Some(theme)) => apply_family(&app, if theme == "dark" { "escura" } else { "clara" }),
+                Ok(None) => {}
+                Err(err) => eprintln!("Aviso: não foi possível ler o tema: {err}"),
+            },
+            Err(err) => eprintln!("Aviso: não foi possível ler a família de cores: {err}"),
+        }
+    }
+
+    // Efeito de vidro persistido (padrão: desligado).
+    if let Some(user) = user_db.as_ref() {
+        match preferences::get(user, "glass") {
+            Ok(Some(value)) => app.global::<Theme>().set_glass(value == "true"),
             Ok(None) => {}
-            Err(err) => eprintln!("Aviso: não foi possível ler preferências: {err}"),
+            Err(err) => eprintln!("Aviso: não foi possível ler o vidro: {err}"),
+        }
+    }
+    // Captura a janela (id X11 / wl_surface) e, com o vidro ligado,
+    // aplica o blur pelo meio detectado; mesmo desligado, o id é
+    // capturado para as alternâncias futuras nas Configurações.
+    glass::ativar_vidro(&app);
+    if app.global::<Theme>().get_glass() {
+        glass::blur_forca_aplicar(); // 30% de blur: força 5 de 1..15
+    }
+    glass::iniciar_verificador_blur();
+
+    // Preferência de tamanho da fonte persistida, aplicada antes da interface.
+    if let Some(user) = user_db.as_ref() {
+        match preferences::get(user, "font_size") {
+            Ok(Some(preset)) => {
+                let preset = normalize_font_preset(&preset);
+                app.global::<Typography>().set_scale(font_scale(preset));
+                app.global::<UserData>().set_font_size(preset.into());
+            }
+            Ok(None) => {}
+            Err(err) => eprintln!("Aviso: não foi possível ler o tamanho da fonte: {err}"),
         }
     }
 
@@ -413,13 +495,44 @@ fn main() {
         }
     });
 
-    // Persistência da preferência de tema.
-    let user_for_theme = user_db.clone();
-    app.global::<UserData>().on_theme_changed(move |dark| {
-        if let Some(user) = user_for_theme.as_ref() {
-            let theme = if dark { "dark" } else { "light" };
-            if let Err(err) = preferences::set(user, "theme", theme) {
+    // Persistência da família de cores (sincroniza o "theme" legado:
+    // dark para famílias escuras, light para as claras) e do vidro.
+    let user_for_family = user_db.clone();
+    app.global::<Theme>().on_family_changed(move |name| {
+        if let Some(user) = user_for_family.as_ref() {
+            if let Err(err) = preferences::set(user, "familia", &name) {
+                eprintln!("Aviso: não foi possível salvar a família de cores: {err}");
+            }
+            let legacy = if matches!(name.as_str(), "escura" | "vinho" | "verde-escura") { "dark" } else { "light" };
+            if let Err(err) = preferences::set(user, "theme", legacy) {
                 eprintln!("Aviso: não foi possível salvar o tema: {err}");
+            }
+        }
+    });
+    let user_for_glass = user_db.clone();
+    app.global::<Theme>().on_glass_changed(move |on| {
+        glass::vidro_alterada(on);
+        if let Some(user) = user_for_glass.as_ref() {
+            let value = if on { "true" } else { "false" };
+            if let Err(err) = preferences::set(user, "glass", value) {
+                eprintln!("Aviso: não foi possível salvar o vidro: {err}");
+            }
+        }
+    });
+
+    // Persistência da preferência de tamanho da fonte.
+    // A escala é aplicada imediatamente pelo Slint; aqui normalizamos,
+    // garantimos a escala e gravamos no banco pessoal.
+    let user_for_font = user_db.clone();
+    let app_weak_for_font = app.as_weak();
+    app.global::<UserData>().on_font_size_changed(move |preset| {
+        let preset = normalize_font_preset(&preset);
+        if let Some(app) = app_weak_for_font.upgrade() {
+            app.global::<Typography>().set_scale(font_scale(preset));
+        }
+        if let Some(user) = user_for_font.as_ref() {
+            if let Err(err) = preferences::set(user, "font_size", preset) {
+                eprintln!("Aviso: não foi possível salvar o tamanho da fonte: {err}");
             }
         }
     });

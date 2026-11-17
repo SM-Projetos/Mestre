@@ -3,12 +3,13 @@
 // pacote: instalado (com contagens do banco e botão para definir como
 // principal) ou ainda não publicado. Dados do acervo, sem fictícios.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { LanguagesData } from "../state.slint";
 import { Card } from "../components/card.slint";
-import { ScrollView, Button } from "std-widgets.slint";
+import { ActionButton } from "../components/action-button.slint";
+import { ScrollView } from "std-widgets.slint";
 
 export component LanguagesView inherits Rectangle {
     background: transparent;
@@ -22,16 +23,18 @@ export component LanguagesView inherits Rectangle {
             alignment: start;
 
             Text {
+                font-family: "Inter";
                 text: "Idiomas";
                 font-size: Typography.font-display;
                 font-weight: 700;
-                color: Colors.text;
+                color: Theme.text-main;
             }
 
             Text {
+                font-family: "Inter";
                 text: "Cada idioma é um pacote independente. Instale apenas o que quiser usar; as consultas funcionam totalmente offline.";
                 font-size: Typography.font-md;
-                color: Colors.text-secondary;
+                color: Theme.text-muted;
                 wrap: word-wrap;
             }
 
@@ -44,31 +47,34 @@ export component LanguagesView inherits Rectangle {
                         spacing: Spacing.spacing-md;
 
                         Text {
+                            font-family: "Inter";
                             text: pkg.name;
                             font-size: Typography.font-xl;
                             font-weight: 600;
-                            color: Colors.text;
+                            color: Theme.text-main;
                             vertical-alignment: center;
                         }
 
                         Text {
+                            font-family: "Inter";
                             text: pkg.id;
                             font-size: Typography.font-sm;
-                            color: Colors.text-tertiary;
+                            color: Theme.text-muted;
                             vertical-alignment: center;
                         }
 
                         Rectangle { horizontal-stretch: 1; }
 
-                        if pkg.installed && !pkg.current : Button {
-                            text: "Definir como principal";
+                        if pkg.installed && !pkg.current : ActionButton {
+                            label: "Definir como principal";
+                            primary: true;
                             clicked => { LanguagesData.select-main(pkg.id); }
                         }
 
                         if pkg.current : Rectangle {
                             height: 26px;
                             border-radius: Spacing.radius-full;
-                            background: Colors.accent-soft;
+                            background: Theme.accent-soft;
                             horizontal-stretch: 0;
 
                             HorizontalLayout {
@@ -76,10 +82,11 @@ export component LanguagesView inherits Rectangle {
                                 padding-right: Spacing.spacing-md;
 
                                 Text {
+                                    font-family: "Inter";
                                     text: "Principal";
                                     font-size: Typography.font-xs;
                                     font-weight: 600;
-                                    color: Colors.accent;
+                                    color: Theme.accent;
                                     vertical-alignment: center;
                                 }
                             }
@@ -87,23 +94,26 @@ export component LanguagesView inherits Rectangle {
                     }
 
                     if pkg.variant != "" : Text {
+                        font-family: "Inter";
                         text: pkg.variant;
                         font-size: Typography.font-sm;
-                        color: Colors.text-secondary;
+                        color: Theme.text-muted;
                     }
 
                     if pkg.installed : Text {
+                        font-family: "Inter";
                         text: pkg.expression-count > 0 ?
                             "Instalado — \{pkg.entry-count} verbetes · \{pkg.expression-count} expressões" :
                             "Instalado — \{pkg.entry-count} verbetes";
                         font-size: Typography.font-sm;
-                        color: Colors.success;
+                        color: Theme.success;
                     }
 
                     if !pkg.installed : Text {
+                        font-family: "Inter";
                         text: "Pacote ainda não publicado — o conteúdo editorial deste idioma está em preparação.";
                         font-size: Typography.font-sm;
-                        color: Colors.text-tertiary;
+                        color: Theme.text-muted;
                         wrap: word-wrap;
                     }
                 }

@@ -6,6 +6,36 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — Identidade visual Gamefic (etapas 1 a 4)
+Aparência portada do Gamefic (branch `Transparencia`), mantendo todas as funcionalidades do dicionário:
+
+- **Cinco famílias de cores** no lugar de claro/escuro simples — Clara, Escura, Vinho, Verde-escura e Rosa-clara — com paleta exata por família (unidades verificadas), selecionável por amostra (swatch) em Configurações → Aparência e persistida na preferência `familia`. O `theme` legado continua existindo e é migrado automaticamente ("dark" → escura, "light" → clara) e sincronizado nas mudanças ("dark" para famílias escuras, "light" para as claras). O modo escuro passou a ser derivado da família ativa.
+- **Efeito de vidro** — interruptor em Configurações → Aparência (preferência `glass`, padrão desligado): janela com transparência real e blur de fundo portado do Gamefic (GPL-3.0). Wayland nativo usa o protocolo padrão `ext-background-effect-v1` (GNOME 51+/Mutter, KWin 6.7+, COSMIC, Muffin 6.7.4+); X11/XWayland usa a propriedade do KWin `_KDE_NET_WM_BLUR_BEHIND_REGION` com `BlurStrength=5` no kwinrc (30% do intervalo 1–15), gravada apenas quando o KWin é o gerenciador. Sem compositor adequado, o vidro mantém a transparência e o blur é ignorado — nunca há falha visível; erros vão para a saída padrão.
+- **Janela sem moldura própria**: moldura do sistema desativada (`no-frame`), `resize-border-width: 5px`, cantos de 18px, barra de título própria com título centrado, botões de minimizar/maximizar/fechar, arraste por `WindowMoveArea` e duplo clique maximizando/restaurando. O `app_id` do Wayland/X11 passou a ser `io.github.sm-projetos.mestre` (valor provisório, a definir no empacotamento).
+- **Tipografia Inter embutida** (SIL OFL, pesos 400–800) em todos os textos visíveis, independente das fontes do sistema; os tamanhos acompanham a escala definida nas Configurações (2 pontos a mais em toda a tipografia, já aplicado anteriormente).
+- **Sidebar no padrão Gamefic**: itens de 52px com raio de navegação de 14px, ícones de 22px, padding ativo de 16px e destaque de item ativo com "pílula" saturada (`active-menu`) que **desliza em 300ms** entre os destinos (animação `ease-out`); separador de 1px mais discreto; recolhimento preservado.
+- **Cartões no padrão AppCard**: raio de 22px, borda 1px que passa a 2px com o acento no hover, sombra vertical de 7px (blur 12 → 19px no hover), transição de 150ms; botões de ação padronizados (primário — acento com texto branco; secundário — fundo discreto e borda fina; perigo — vermelho para ações destrutivas; estados normal, hover, pressionado e desabilitado). Chip selecionável não existe no Mestre (as classes gramaticais são indicadores pílula); as etiquetas continuam como indicadores, não como controles.
+- **Pop-ups** (menu de fonte, seletor de idioma) com visual de cartão modal: raio de 26px, sombra de 7/19px e fundo de destaque.
+- Tokens de layout centralizados em tema único (`app/ui/theme/theme.slint`), espaçamentos em `spacing.slint` (janela 18 · cartões 22 · modais 26 · cartões secundários 14 · navegação 14 · botões 22 · controles 8) e tipografia em `typography.slint`.
+
+### Limitações conhecidas (documentadas, não escondidas)
+- O blur real **só existe** em compositores com suporte (Wayland com `ext-background-effect-v1` ou KWin no X11); sem um deles, o interruptor de vidro mantém a transparência sem borrado. No X11, o blur só funciona sob o KWin (ou dde-kwin); em outros gerenciadores a propriedade é ignorada sem efeito.
+- `PopupWindow` (listas suspensas) não suporta animação de abertura/zoom como os modais do Gamefic — o zoom ficaria desproporcional; por isso os pop-ups herdam o visual de cartão modal, sem animação.
+- A elevação vertical (conteúdo sobe 3px no hover) não foi reproduzida: o Slint não permite mover o conteúdo do cartão sobre o próprio layout; a elevação é dada por borda/fundo/sombra.
+- Chips selecionáveis inexistentes no Mestre; nenhum foi inventado.
+- A verificação visual em Xvfb foi feita nas famílias Clara, Escura e Vinho (as demais derivam da mesma função `por-familia()`); as cinco famílias compilam e são selecionáveis.
+- Dependências adicionadas para o vidro: `slint/raw-window-handle-06`, `x11rb`, `raw-window-handle`, `wayland-client`, `wayland-protocols`, `wayland-sys`, `libc` — todas gratuitas e de código aberto; sem elas o vidro mantém a transparência sem blur.
+- Testes: **42 verdes** (37 unitários + 5 de integração); build limpo; validação visual no Xvfb (sem compositor — blur desativado, comportamento esperado).
+
+### Adicionado — tamanho da fonte nas Configurações
+- Nova opção **Tamanho da fonte** na tela Configurações (seção Aparência, abaixo do tema): um botão com o tamanho atual abre um menu com quatro tamanhos predefinidos — **Pequeno, Médio, Grande e Muito grande** — com marca de seleção no item ativo.
+- A mudança é aplicada **imediatamente** a todo o conteúdo do aplicativo, sem reinício: o fator de escala vive no `Typography` global e multiplica todos os tamanhos tipográficos — tela inicial, resultados de pesquisa, cards e verbetes abertos incluídos.
+- **Aumento único de 2 pontos** aplicado às bases tipográficas (font-md: 14 → 16px; font-xs/sm/lg/xl/title/display na mesma proporção). Cada preset sobe exatamente 2 pontos (Pequeno 0.85, Médio 1.0, Grande 1.15, Muito grande 1.35 — fatores inalterados), preservando a diferença proporcional entre as opções; o aumento é embutido nas bases e nunca é somado de novo ao mudar a preferência.
+- Os widgets padrão com fonte própria e fixa foram substituídos por componentes próprios que acompanham a escala: os cinco botões (`Abrir verbete completo`, `Definir como principal`, `← Voltar`, `Abrir`, `Limpar histórico`) pelo novo `ActionButton`, e o seletor de idioma da barra superior pelo novo `LanguageSelector` (com os mesmos callbacks do `LanguagesData`). Os itens de menu suspenso usam o novo componente compartilhado `SelectMenuItem`.
+- O layout se adapta aos tamanhos maiores: a sidebar alarga proporcionalmente (nunca abaixo da largura padrão) para manter os rótulos legíveis; chips, etiquetas e linhas comportam o texto ampliado sem corte de conteúdo.
+- A preferência `font_size` é persistida no banco pessoal do usuário (`preferences`, separado dos bancos de idiomas) e **reaplicada na inicialização**, no mesmo ponto em que o tema é aplicado. Valores desconhecidos gravados anteriormente são normalizados para "Médio".
+- Chaves válidas documentadas em `app/src/user/preferences.rs`. Nenhum dado de demonstração foi adicionado.
+
 ### Adicionado — Fase 3 (continuação): navegação alfabética do Dicionário
 - A tela **Dicionário** deixou de ser um placeholder: no topo, botões redondos de **A a Z** (com quebra de linha em janelas estreitas). A letra selecionada — destacada com a cor de apoio do tema — lista os verbetes do acervo (consulta pela forma normalizada, com acentos ignorados) em **cartões clicáveis**.
 - Cada cartão exibe o verbete em destaque tipográfico (fonte maior e em negrito), a separação silábica, a pronúncia (quando disponível), a classe gramatical como etiqueta e a primeira definição como prévia (truncada pelo backend em ~170 caracteres, cortando em limite de palavra).

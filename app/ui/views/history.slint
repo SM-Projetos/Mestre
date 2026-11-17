@@ -2,27 +2,22 @@
 // Consultas realizadas com palavra, idioma, data e horário;
 // itens com verbete associado podem ser reabertos com um clique.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { AppState, UserData, HistoryItem } from "../state.slint";
 import { Card } from "../components/card.slint";
 import { EmptyState } from "../components/empty-state.slint";
-import { Button, ScrollView } from "std-widgets.slint";
+import { ActionButton } from "../components/action-button.slint";
+import { ScrollView } from "std-widgets.slint";
 
 component HistoryRow inherits Card {
     in property <HistoryItem> item;
 
-    height: 60px;
-    background: root.item.entry-id != "" && row-touch.has-hover
-        ? Colors.hover-overlay
-        : Colors.surface;
-    animate background { duration: 100ms; }
+    interactive: root.item.entry-id != "";
+    activated => { AppState.open-word(root.item.entry-id); }
 
-    row-touch := TouchArea {
-        mouse-cursor: root.item.entry-id != "" ? MouseCursor.pointer : MouseCursor.default;
-        clicked => { AppState.open-word(root.item.entry-id); }
-    }
+    height: 60px;
 
     HorizontalLayout {
         padding-left: Spacing.spacing-lg;
@@ -34,26 +29,29 @@ component HistoryRow inherits Card {
             spacing: Spacing.spacing-xs;
 
             Text {
+                font-family: "Inter";
                 text: root.item.word;
                 font-size: Typography.font-md;
                 font-weight: 600;
-                color: root.item.entry-id != "" ? Colors.text : Colors.text-secondary;
+                color: root.item.entry-id != "" ? Theme.text-main : Theme.text-muted;
                 overflow: elide;
             }
 
             Text {
+                font-family: "Inter";
                 text: root.item.language;
                 font-size: Typography.font-xs;
-                color: Colors.text-tertiary;
+                color: Theme.text-muted;
             }
         }
 
         Rectangle { horizontal-stretch: 1; }
 
         Text {
+            font-family: "Inter";
             text: root.item.when;
             font-size: Typography.font-xs;
-            color: Colors.text-tertiary;
+            color: Theme.text-muted;
             vertical-alignment: center;
         }
     }
@@ -74,15 +72,17 @@ export component HistoryView inherits Rectangle {
                 spacing: Spacing.spacing-lg;
 
                 Text {
+                    font-family: "Inter";
                     text: "Histórico";
                     font-size: Typography.font-display;
                     font-weight: 700;
-                    color: Colors.text;
+                    color: Theme.text-main;
                     horizontal-stretch: 1;
                 }
 
-                if UserData.history.length > 0 : Button {
-                    text: "Limpar histórico";
+                if UserData.history.length > 0 : ActionButton {
+                    label: "Limpar histórico";
+                    danger: true;
                     clicked => { UserData.clear-history(); }
                 }
             }

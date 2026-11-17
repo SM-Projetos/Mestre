@@ -3,7 +3,7 @@
 // região/contexto quando disponíveis. Transparência editorial:
 // expressões em revisão exibem o selo de rascunho.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 import { Typography } from "../theme/typography.slint";
 import { Spacing } from "../theme/spacing.slint";
 import { Card } from "card.slint";
@@ -21,23 +21,26 @@ export component ExpressionCard inherits Card {
         spacing: Spacing.spacing-sm;
 
         Text {
+            font-family: "Inter";
             text: root.expression-text;
             font-size: Typography.font-xl;
             font-weight: 600;
-            color: Colors.accent;
+            color: Theme.accent;
         }
 
         Text {
+            font-family: "Inter";
             text: root.expression-meaning;
             font-size: Typography.font-md;
-            color: Colors.text;
+            color: Theme.text-main;
             wrap: word-wrap;
         }
 
         if root.expression-example != "" : Text {
+            font-family: "Inter";
             text: "“\{root.expression-example}”";
             font-size: Typography.font-sm;
-            color: Colors.text-secondary;
+            color: Theme.text-muted;
             wrap: word-wrap;
         }
 
@@ -46,22 +49,25 @@ export component ExpressionCard inherits Card {
             alignment: start;
 
             if root.expression-region != "" : Text {
+                font-family: "Inter";
                 text: "Região: \{root.expression-region}";
                 font-size: Typography.font-xs;
-                color: Colors.text-tertiary;
+                color: Theme.text-muted;
             }
 
             if root.expression-context != "" : Text {
+                font-family: "Inter";
                 text: "Contexto: \{root.expression-context}";
                 font-size: Typography.font-xs;
-                color: Colors.text-tertiary;
+                color: Theme.text-muted;
             }
         }
 
         if root.status == "draft" : Text {
+            font-family: "Inter";
             text: "Rascunho editorial — conteúdo aguardando revisão";
             font-size: Typography.font-xs;
-            color: Colors.warning;
+            color: Theme.warning;
         }
     }
 }

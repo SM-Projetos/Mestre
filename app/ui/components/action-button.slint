@@ -1,0 +1,72 @@
+// Botão de ação padronizado (padrão Gamefic). Substitui os botões
+// padrão do std-widgets, cuja fonte é própria e fixa — aqui o rótulo
+// acompanha a escala tipográfica definida nas Configurações.
+//
+// Variantes:
+//   primary  — fundo no acento da família, texto branco
+//   danger   — fundo vermelho, para operações destrutivas
+//   padrão   — fundo discreto (surface-alt), borda fina
+// Estados: normal · hover · pressionado · desabilitado.
+
+import { Theme } from "../theme/theme.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+
+export component ActionButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> primary: false;
+    in property <bool> danger: false;
+    in property <bool> disabled: false;
+
+    callback clicked();
+
+    // Auto-dimensiona pela largura mínima do conteúdo (como os
+    // botões do std-widgets) e pode se esticar quando o chamador
+    // sobrescreve horizontal-stretch/width.
+    horizontal-stretch: 0;
+    min-width: max(96px, row.min-width);
+    preferred-width: max(96px, row.min-width);
+    height: 36px * Typography.scale;
+    border-radius: Spacing.radius-button;
+
+    private property <color> base-color: root.primary
+        ? Theme.accent
+        : (root.danger ? Theme.danger : Theme.surface-alt);
+    private property <color> hover-color: root.primary
+        ? Theme.accent-hover
+        : (root.danger ? Theme.danger.brighter(0.10) : Theme.nav-hover);
+    private property <color> pressed-color: root.primary
+        ? Theme.accent-deep
+        : (root.danger ? Theme.danger.darker(0.18) : Theme.pressed-overlay);
+
+    background: root.disabled
+        ? Theme.surface-alt
+        : (button-area.pressed
+            ? root.pressed-color
+            : (button-area.has-hover ? root.hover-color : root.base-color));
+    border-width: root.primary || root.danger ? 0px : 1px;
+    border-color: Theme.card-border;
+    opacity: root.disabled ? 0.5 : 1.0;
+    animate background, border-color, opacity { duration: 150ms; easing: ease-out; }
+
+    button-area := TouchArea {
+        enabled: !root.disabled;
+        mouse-cursor: root.disabled ? MouseCursor.default : MouseCursor.pointer;
+        clicked => { root.clicked(); }
+    }
+
+    row := HorizontalLayout {
+        padding-left: Spacing.spacing-lg;
+        padding-right: Spacing.spacing-lg;
+        alignment: center;
+
+        Text {
+            text: root.label;
+            font-family: "Inter";
+            font-size: Typography.font-md;
+            font-weight: 600;
+            color: root.primary || root.danger ? #ffffff : Theme.text-main;
+            vertical-alignment: center;
+        }
+    }
+}

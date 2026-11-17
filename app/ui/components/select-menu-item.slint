@@ -1,0 +1,50 @@
+// Item de menu de seleção única usado pelas listas suspensas do app
+// (tamanho da fonte, idioma principal etc.).
+// Rótulo + marca de seleção no item ativo.
+
+import { Theme } from "../theme/theme.slint";
+import { Typography } from "../theme/typography.slint";
+import { Spacing } from "../theme/spacing.slint";
+
+export component SelectMenuItem inherits Rectangle {
+    in property <string> label;
+    in property <bool> selected: false;
+
+    callback chosen();
+
+    height: 42px;
+    border-radius: Spacing.radius-secondary;
+    background: item-touch.has-hover ? Theme.nav-hover : transparent;
+    animate background { duration: 100ms; }
+
+    item-touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.chosen(); }
+    }
+
+    HorizontalLayout {
+        padding-left: Spacing.spacing-md;
+        padding-right: Spacing.spacing-md;
+        spacing: Spacing.spacing-md;
+
+        Text {
+            font-family: "Inter";
+            text: "✓";
+            width: 18px;
+            font-size: Typography.font-sm;
+            font-weight: 700;
+            color: Theme.accent;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            opacity: root.selected ? 1 : 0;
+        }
+
+        Text {
+            font-family: "Inter";
+            text: root.label;
+            font-size: Typography.font-md;
+            color: Theme.text-main;
+            vertical-alignment: center;
+        }
+    }
+}

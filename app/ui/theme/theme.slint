@@ -1,0 +1,174 @@
+// Tema do Mestre — identidade visual da família Gamefic.
+//
+// Cinco famílias de cor (Escura, Clara, Vinho, Verde-escura, Rosa-clara),
+// escolhidas em Configurações; a família ativa é a fonte da verdade e o modo
+// escuro é derivado dela. Superfícies de vidro (transparência real + blur de
+// fundo) usam rgba(...) com a base `alfa()`; bordas, textos e acentos seguem
+// sólidos por legibilidade. Valores e mecanismos portados de `ui/theme.slint`
+// da branch Transparencia do Gamefic (SM-Projetos/Gamefic).
+//
+// Efeito vidro: o blur NÃO é simulado — o backend Rust aplica o mecanismo do
+// ambiente (ext-background-effect-v1 no Wayland / KWin no X11) quando o
+// vidro está ligado. Desligado → superfícies opacas (alfa = 1.0).
+//
+// Decisão consciente (igual ao Gamefic): superfícies grandes usam UMA cor
+// sólida por família — gradientes translúcidos sutis mostravam faixas de
+// quantização no renderizador Slint ("listras").
+
+export enum Familia {
+    escura,       // paleta escura original (azul profundo)
+    clara,        // paleta clara original
+    vinho,        // vinho escuro (vermelhos profundos)
+    verde-escura, // verde escuro (verdes profundos)
+    rosa-clara,   // rosa claro (claro, rosados)
+}
+
+export global Theme {
+    // ---- fonte da verdade da paleta ----
+    in-out property <Familia> familia: Familia.clara;
+
+    // modo escuro efetivo: derivado da família (as claras são a clara
+    // original e a rosa-clara; as demais são escuras)
+    out property <bool> dark-mode: familia != Familia.clara && familia != Familia.rosa-clara;
+
+    // ---- vidro (blur por janela: ext-background-effect-v1 em Wayland /
+    // _KDE_NET_WM_BLUR_BEHIND_REGION em X11 — escolhido no backend Rust) ----
+    in-out property <bool> glass: false;
+    callback glass-changed(bool);
+    // nível de transparência: 0 = opaco, 1 = máximo do design ("100%")
+    in-out property <float> trans-nivel: 1.0;
+    // a família trocada pede persistência ao backend
+    callback family-changed(string);
+
+    // alfa efetivo de uma superfície com alfa-base `base`:
+    // vidro desligado ou nível 0 → 1.0 (totalmente opaco);
+    // vidro ligado → o alfa-base do design (100% de transparência)
+    public pure function alfa(base: float) -> float {
+        if (!glass || trans-nivel <= 0.0) {
+            return 1.0;
+        }
+        return base;
+    }
+
+    // cor da família ativa: argumentos na ordem (escura, clara, vinho,
+    // verde-escura, rosa-clara)
+    public pure function por-familia(
+        escura: color,
+        clara: color,
+        vinho: color,
+        verde-escura: color,
+        rosa-clara: color,
+    ) -> color {
+        if (familia == Familia.escura) { return escura; }
+        if (familia == Familia.clara) { return clara; }
+        if (familia == Familia.vinho) { return vinho; }
+        if (familia == Familia.verde-escura) { return verde-escura; }
+        return rosa-clara;
+    }
+
+    // hex opaco de origem em comentário em cada cor de vidro
+
+    // window-bg: escura #061a32 · clara #ffffff · vinho #260a13 ·
+    //            verde-escura #0a2318 · rosa-clara #fff3f7
+    out property <color> window-bg: por-familia(
+        rgba(6, 26, 50, alfa(0.68)),
+        rgba(255, 255, 255, alfa(0.68)),
+        rgba(38, 10, 19, alfa(0.68)),
+        rgba(10, 35, 24, alfa(0.68)),
+        rgba(255, 243, 247, alfa(0.68)));
+    // topbar-bg: idem window-bg
+    out property <color> topbar-bg: por-familia(
+        rgba(6, 26, 50, alfa(0.68)),
+        rgba(255, 255, 255, alfa(0.68)),
+        rgba(38, 10, 19, alfa(0.68)),
+        rgba(10, 35, 24, alfa(0.68)),
+        rgba(255, 243, 247, alfa(0.68)));
+    // sidebar-bg: escura #05162d · clara #fbfcfe · vinho #1e080f ·
+    //             verde-escura #081e14 · rosa-clara #feeff4
+    out property <color> sidebar-bg: por-familia(
+        rgba(5, 22, 45, alfa(0.68)),
+        rgba(251, 252, 254, alfa(0.68)),
+        rgba(30, 8, 15, alfa(0.68)),
+        rgba(8, 30, 20, alfa(0.68)),
+        rgba(254, 239, 244, alfa(0.68)));
+    // page-bg: escura #07203b · clara #f9fbfe · vinho #2c0d18 ·
+    //          verde-escura #0b2e1f · rosa-clara #fdeff4
+    out property <color> page-bg: por-familia(
+        rgba(7, 32, 59, alfa(0.68)),
+        rgba(249, 251, 254, alfa(0.68)),
+        rgba(44, 13, 24, alfa(0.68)),
+        rgba(11, 46, 31, alfa(0.68)),
+        rgba(253, 239, 244, alfa(0.68)));
+    // card-bg: escura #09233f · clara #e9f4fd · vinho #2d0d19 ·
+    //          verde-escura #0f3021 · rosa-clara #f8e1eb
+    out property <color> card-bg: por-familia(
+        rgba(9, 35, 63, alfa(0.68)),
+        rgba(233, 244, 253, alfa(0.68)),
+        rgba(45, 13, 25, alfa(0.68)),
+        rgba(15, 48, 33, alfa(0.68)),
+        rgba(248, 225, 235, alfa(0.68)));
+    // card-bg-highlight: escura #0c3253 · clara #d7eefc · vinho #3c1220 ·
+    //                    verde-escura #17412d · rosa-clara #f7d5e2
+    out property <color> card-bg-highlight: por-familia(
+        rgba(12, 50, 83, alfa(0.68)),
+        rgba(215, 238, 252, alfa(0.68)),
+        rgba(60, 18, 32, alfa(0.68)),
+        rgba(23, 65, 45, alfa(0.68)),
+        rgba(247, 213, 226, alfa(0.68)));
+    // nav-hover: escura #102e49 · clara #edf6fc · vinho #3f1524 ·
+    //            verde-escura #1a4430 · rosa-clara #f6dfe9
+    out property <color> nav-hover: por-familia(
+        rgba(16, 46, 73, alfa(0.68)),
+        rgba(237, 246, 252, alfa(0.68)),
+        rgba(63, 21, 36, alfa(0.68)),
+        rgba(26, 68, 48, alfa(0.68)),
+        rgba(246, 223, 233, alfa(0.68)));
+    // superfície de controles e chips sobre o fundo da página
+    out property <color> surface-alt: nav-hover;
+
+    // ---- sólidos (bordas, textos e acentos por legibilidade) ----
+    // card-border: escura #1a3e5e · clara #d5e8f5 · vinho #5e2637 ·
+    //              verde-escura #2d5f45 · rosa-clara #e9b3c8
+    out property <color> card-border: por-familia(
+        #1a3e5e, #d5e8f5, #5e2637, #2d5f45, #e9b3c8);
+    // separator: escura #193552 · clara #e7eef4 · vinho #4a1c2b ·
+    //            verde-escura #22503a · rosa-clara #eed3dd
+    out property <color> separator: por-familia(
+        #193552, #e7eef4, #4a1c2b, #22503a, #eed3dd);
+    // text-main: escura #f4f8ff · clara #09295d · vinho #ffedf3 ·
+    //            verde-escura #eefbf3 · rosa-clara #571131
+    out property <color> text-main: por-familia(
+        #f4f8ff, #09295d, #ffedf3, #eefbf3, #571131);
+    // text-muted: escura #a8c6da · clara #35658c · vinho #d9a3b4 ·
+    //             verde-escura #a4ccb2 · rosa-clara #9d5570
+    out property <color> text-muted: por-familia(
+        #a8c6da, #35658c, #d9a3b4, #a4ccb2, #9d5570);
+    // accent: escura #16d3e8 · clara #0799df · vinho #ff5d80 ·
+    //         verde-escura #2ee6a0 · rosa-clara #c93a64
+    out property <color> accent: por-familia(
+        #16d3e8, #0799df, #ff5d80, #2ee6a0, #c93a64);
+    // hover do acento: um passo mais claro (derivado da família ativa)
+    out property <color> accent-hover: accent.brighter(0.13);
+    // active-menu: escura #0796d4 · clara #0f78c0 · vinho #c2435f ·
+    //              verde-escura #0b7f4c · rosa-clara #b0305c
+    out property <color> active-menu: por-familia(
+        #0796d4, #0f78c0, #c2435f, #0b7f4c, #b0305c);
+    // accent-deep: escura #087fc7 · clara #0975c9 · vinho #cc2e55 ·
+    //              verde-escura #0a9e63 · rosa-clara #a82a50
+    out property <color> accent-deep: por-familia(
+        #087fc7, #0975c9, #cc2e55, #0a9e63, #a82a50);
+    // accent-soft: tinta do acento (chips/badges selecionados)
+    out property <color> accent-soft: accent.with-alpha(0.16);
+
+    // ---- estados e status (fora do conjunto Gamefic, por família clara/escura) ----
+    out property <color> success: por-familia(
+        #66c98a, #2e9e5b, #ff8b9e, #6fe0ab, #2c7a5b);
+    out property <color> warning: por-familia(
+        #e2b552, #c78a1e, #ffb46b, #e8d06b, #c78a1e);
+    out property <color> danger: por-familia(
+        #ef7c7c, #d04545, #ff6d86, #ff8b8b, #d04545);
+
+    // ---- interação ----
+    out property <color> hover-overlay: dark-mode ? rgba(255, 255, 255, 0.07) : rgba(15, 23, 42, 0.05);
+    out property <color> pressed-overlay: dark-mode ? rgba(255, 255, 255, 0.12) : rgba(15, 23, 42, 0.09);
+}

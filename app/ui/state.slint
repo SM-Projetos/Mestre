@@ -206,7 +206,7 @@ export global LanguagesData {
     callback select-main(string);
 
     // Define o idioma principal pelo rótulo escolhido no seletor
-    // da barra superior (o ComboBox informa o valor selecionado).
+    // da barra superior (o menu informa o valor selecionado).
     callback select-main-label(string);
 }
 
@@ -221,6 +221,9 @@ export global UserData {
 
     in-out property <[HistoryItem]> history: [];
 
+    // Tamanho da fonte escolhido (pequeno | medio | grande | muito-grande).
+    in-out property <string> font-size: "medio";
+
     // Favorita ou remove o verbete aberto no momento.
     callback toggle-favorite();
 
@@ -230,6 +233,7 @@ export global UserData {
     // Limpa todo o histórico.
     callback clear-history();
 
-    // Persiste a preferência de tema quando alternada nas configurações.
-    callback theme-changed(bool);
+    // Persiste o tamanho da fonte escolhido nas configurações.
+    // A escala é aplicada imediatamente pelo Slint; o backend persiste.
+    callback font-size-changed(string);
 }

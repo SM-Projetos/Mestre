@@ -2,7 +2,7 @@
 // Desenhados com Path (viewBox 24×24, traço 1.8px, sem preenchimento),
 // herdam a cor de `stroke` do contexto em que são usados.
 
-import { Colors } from "../theme/colors.slint";
+import { Theme } from "../theme/theme.slint";
 
 component IconBase inherits Path {
     width: 20px;
@@ -10,7 +10,7 @@ component IconBase inherits Path {
     viewbox-width: 24;
     viewbox-height: 24;
     stroke-width: 1.8px;
-    stroke: Colors.text-secondary;
+    stroke: Theme.text-muted;
 }
 
 export component IconHome inherits IconBase {
