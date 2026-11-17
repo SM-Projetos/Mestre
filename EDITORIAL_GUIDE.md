@@ -28,8 +28,6 @@ A prioridade é, nesta ordem: correção linguística, precisão dos significado
 
 **Separação silábica:** [divisão silábica]
 
-**Pronúncia:** [transcrição fonética em IPA]
-
 **Definição:** [definição clara, precisa e original do significado da palavra]
 
 **Exemplos:**
@@ -87,13 +85,6 @@ Os exemplos devem demonstrar os sentidos apresentados. Incluir exemplos adiciona
 - Seguir as regras ortográficas e de divisão silábica do português.
 - Não deduzir a divisão apenas pela pronúncia.
 - Conferir casos de dígrafos, encontros vocálicos, hiatos, ditongos e grupos consonantais quando necessário.
-
-### Pronúncia
-- Utilizar o Alfabeto Fonético Internacional (IPA).
-- Considerar prioritariamente a pronúncia do português brasileiro.
-- Representar corretamente a sílaba tônica e os sons relevantes.
-- Não apresentar transcrição fonética como confirmada quando houver dúvida.
-- Quando existirem variantes regionais relevantes, registrá-las em Observações ou conforme o modelo de dados do projeto.
 
 ### Definição
 - Redigir sempre com palavras e construção próprias.
@@ -155,7 +146,6 @@ Consultar fontes adequadas à dúvida:
 - VOLP e fontes institucionais para grafia;
 - dicionários reconhecidos para acepções e usos;
 - gramáticas e obras de linguística para classificação e questões gramaticais;
-- materiais fonéticos e fontes de pronúncia para IPA;
 - obras etimológicas especializadas para origem histórica;
 - fontes técnicas confiáveis para terminologia de áreas específicas.
 
@@ -188,7 +178,6 @@ Antes de entregar cada lote, realizar uma única revisão integrada, objetiva e 
 - grafia e acentuação;
 - classe gramatical e gênero;
 - separação silábica;
-- pronúncia IPA;
 - clareza, precisão e originalidade das definições;
 - cobertura e organização das acepções;
 - naturalidade e pertinência dos exemplos;
