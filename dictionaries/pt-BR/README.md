@@ -26,13 +26,13 @@ Cada arquivo em `entries/` contém verbetes cuja forma de entrada começa pela l
 
 ## Estado editorial
 
-O acervo contém sete verbetes de semeadura originais, o lote inicial de 100 verbetes e mais dez verbetes do Lote 002, totalizando 117 entradas. Os registros dos lotes permanecem em `draft`: a divisão silábica é preliminar e a revisão lexicográfica completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
+O acervo contém sete verbetes de semeadura originais, o lote inicial de 100 verbetes, dez verbetes adicionais incorporados anteriormente e mais nove verbetes das posições 11 a 20 da seleção de 50 (com uma palavra já existente), totalizando 126 entradas. Os registros dos lotes permanecem em `draft`: a divisão silábica é preliminar e a revisão lexicográfica completa, incluindo a pronúncia fonética em português brasileiro, exige validação individual.
 
 As fontes devem ser registradas por verbete em `sources`, com nome e referência consultável. Não se deve inferir pronúncia, etimologia, regência ou antônimos sem apoio lexicográfico. Quando a informação não estiver confirmada, o campo deve ser omitido e a pendência documentada em `notes`.
 
 ## Auditoria editorial
 
-O estado das consultas de fontes e das pendências está registrado em [SOURCE_AUDIT_LOTE-001.md](SOURCE_AUDIT_LOTE-001.md) e [SOURCE_AUDIT_LOTE-002.md](SOURCE_AUDIT_LOTE-002.md). No lote inicial, 21 das 100 entradas têm consulta lexicográfica registrada; as demais continuam pendentes. As dez entradas do Lote 002 têm referências próprias documentadas, mas continuam em revisão editorial.
+O estado das consultas de fontes e das pendências está registrado em [SOURCE_AUDIT_LOTE-001.md](SOURCE_AUDIT_LOTE-001.md) e [SOURCE_AUDIT_LOTE-002.md](SOURCE_AUDIT_LOTE-002.md). No lote inicial, 21 das 100 entradas têm consulta lexicográfica registrada; as demais continuam pendentes. As dez entradas incorporadas anteriormente e os nove novos registros desta etapa têm referências próprias documentadas, mas continuam em revisão editorial.
 
 ## Formato
 
