@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 019: etimologias fundadas, 5ª leva)
+- Preenchida a etimologia de mais **25 verbetes** (177 → **202** com etimologia documentada): `fanatismo` (fanum, "templo"), `fauna` (Fauna, deusa romana), `filantropia`, `finitude`, `forjar`, `glosa`, `glutão`, `grafismo`, `gastronomia`, `genealogia`, entre outras derivações gregas e latinas de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-019.md`.
+
 ### Modificado — acervo pt-BR (lote 018: etimologias fundadas, 4ª leva)
 - Preenchida a etimologia de mais **25 verbetes** (152 → **177** com etimologia documentada): `fortuito` (fors, fortis, "sorte"), `frugalidade`, `fúnebre`, `mansidão`, `negligente`, `veredicto`, `vetusto`, entre outras derivações gregas e latinas de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
