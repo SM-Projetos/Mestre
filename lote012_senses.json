@@ -1,0 +1,214 @@
+{
+  "pt-BR-beatitude": {
+    "sense2": {
+      "definition": "Cada uma das bem-aventuranças proferidas por Jesus no Sermão da Montanha.",
+      "examples": [
+        "A homilia comentou as oito beatitudes do evangelho.",
+        "A terceira beatitude promete a herança da terra aos mansos."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-canonico": {
+    "sense1": {
+      "definition": "Relativo ao cânon da Igreja; conforme as normas eclesiásticas.",
+      "examples": [
+        "O concílio definiu os livros canônicos da Escritura.",
+        "A paróquia mantém a liturgia canônica."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Que serve de padrão ou modelo reconhecido em um campo do conhecimento ou da arte.",
+      "examples": [
+        "O estudo apresenta a forma canônica do argumento.",
+        "A obra ocupa lugar importante no repertório canônico da literatura."
+      ],
+      "synonyms": ["padrão", "clássico"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-capitular": {
+    "sense2": {
+      "definition": "Redigir ou dividir em capítulos.",
+      "examples": [
+        "Os editores capitularam o tratado em doze partes.",
+        "Ficou a cargo do autor capitular o romance antes da revisão."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-comensal": {
+    "sense1": {
+      "definition": "Pessoa que come à mesma mesa que outra ou em companhia de outras.",
+      "examples": [
+        "Cada comensal recebeu um prato antes do início do jantar.",
+        "Os comensais conversavam animadamente durante a refeição."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Em biologia, organismo que vive em associação com outro, dele se beneficiando sem causar-lhe prejuízo significativo.",
+      "examples": [
+        "A relação entre os organismos foi descrita como comensalismo.",
+        "O peixe-piloto é um comensal dos tubarões."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-designio": {
+    "sense2": {
+      "definition": "Propósito atribuído a uma vontade superior ou à providência.",
+      "examples": [
+        "Confiava nos desígnios da providência mesmo diante da perda.",
+        "Dizia que os desígnios divinos são insondáveis para o homem."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-endossar": {
+    "sense2": {
+      "definition": "Transmitir a terceiros a propriedade de um título de crédito por meio de endosso.",
+      "examples": [
+        "Endossou o cheque ao favor do sócio.",
+        "O título foi endossado duas vezes antes do pagamento."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-lacre": {
+    "sense2": {
+      "definition": "Cor vermelho-escura semelhante à do lacre.",
+      "examples": [
+        "O véu de seda era de um tom lacre profundo.",
+        "As lacas da parede lembravam a cor do lacre."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-lapso": {
+    "sense1": {
+      "definition": "Intervalo de tempo decorrido entre dois acontecimentos.",
+      "examples": [
+        "Houve um longo lapso entre as duas visitas.",
+        "Depois de um breve lapso, retomou o discurso."
+      ],
+      "synonyms": ["intervalo"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Erro breve e involuntário, especialmente de memória ou de linguagem.",
+      "examples": [
+        "Foi um lapso de memória, não uma tentativa de enganar.",
+        "Um lapso na fala arrancou risadas da plateia."
+      ],
+      "synonyms": ["deslize", "falha"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-pagao": {
+    "sense2": {
+      "definition": "Inculto, rústico, grosseiro (figurado).",
+      "examples": [
+        "Para os elegantes da capital, o primo do interior era um pagão.",
+        "Tratou como pagão quem não conhecia os clássicos."
+      ],
+      "synonyms": ["rústico", "inculto"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-paliativo": {
+    "sense1": {
+      "definition": "Que alivia sintomas ou desconforto sem eliminar a causa.",
+      "examples": [
+        "O tratamento paliativo visa o conforto do paciente.",
+        "A medida paliativa reduziu o desconforto, mas não resolveu a falha."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Aquilo que alivia temporariamente um problema sem resolvê-lo.",
+      "examples": [
+        "O adiantamento foi só um paliativo para a crise.",
+        "Desculpas não são paliativo para a desconfiança."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-quartel": {
+    "sense2": {
+      "definition": "Quarta parte de alguma coisa (antigo).",
+      "examples": [
+        "O arrendamento pagava um quartel da colheita ao senhorio.",
+        "Recebeu um quartel da herança do avô."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-rasteiro": {
+    "sense2": {
+      "definition": "Que revela baixeza ou aviltamento; vil (figurado).",
+      "examples": [
+        "Respondeu com ironias rasteiras na assembleia.",
+        "A campanha desceu a ataques rasteiros."
+      ],
+      "synonyms": ["vil", "baixo"],
+      "antonyms": ["nobre"]
+    }
+  },
+  "pt-BR-ungir": {
+    "sense2": {
+      "definition": "Designar ou escolher alguém para cargo ou missão elevada.",
+      "examples": [
+        "A cúpula ungiu o sucessor do senador.",
+        "A crítica ungiu o filme como o melhor do ano."
+      ],
+      "synonyms": ["designar", "escolher"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-vacilar": {
+    "sense2": {
+      "definition": "Errar, cometer uma gafe (informal).",
+      "examples": [
+        "Vacilei no nome do cliente e corri para corrigir.",
+        "O apresentador vacilou na fala e a plateia riu."
+      ],
+      "synonyms": ["errar", "gafear"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-valencia": {
+    "sense2": {
+      "definition": "Em linguística, conjunto de relações que um verbo ou predicador exige para completar seu sentido.",
+      "examples": [
+        "O verbo 'doar' tem valência tripla.",
+        "A valência verbal distingue 'comer' de 'depender'."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-vertigem": {
+    "sense2": {
+      "definition": "Atordoamento ou deslumbramento diante de profusão, velocidade ou mudança intensa (figurado).",
+      "examples": [
+        "A vertigem das grandes cidades desorienta os recém-chegados.",
+        "A série de vitórias causou vertigem na torcida."
+      ],
+      "synonyms": ["atordoamento", "deslumbramento"],
+      "antonyms": []
+    }
+  }
+}
