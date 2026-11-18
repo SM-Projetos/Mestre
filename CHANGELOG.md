@@ -6,6 +6,12 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 007: divisões silábicas K–Z)
+- Preenchida a divisão silábica de **208 verbetes** (letras K, L, W, X, Y, Z inteiras sem o campo; antes: 208 verbetes sem sílabas → agora **0**). Casos especiais tratados: dígrafos (`ketchup`, `xisto`, `zurrar`), hiatos (`zoologia`, `lúteo`), estrangeirismos (`web-site`, `walk-man`) e compostos com hífen (`xe-que-ma-te`, `watt-ho-ra`).
+- Nenhum conteúdo semântico alterado; apenas o campo `syllables`.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-007.md`.
+
 ### Modificado — acervo pt-BR (lote 006: divisão de acepções escondidas, E–Z)
 - Enriquecidos **41 verbetes** com **43 acepções** (1.674 → **1.717** no acervo), concluindo a varredura de definições amassadas iniciada no lote 005. Ex.: `unção` (ato de ungir × rito religioso × eloquência), `lavra` (atividade × registro × resultado), `homizio` (ato × lugar), `quimera` (mitologia × fantasia irrealizável), `zurzir` (açoitar × censurar).
 - Correção de qualidade: exemplos-placeholder de `ludíbrio`, `meandro`, `noviço`, `pleito` e `quilate` substituídos por exemplos reais.
