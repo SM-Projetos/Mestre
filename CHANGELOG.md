@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 025: quarta leva de segundas acepções)
+- Enriquecidos **7 verbetes** com **7 acepções** (1.760 → **1.767** no acervo): divisões amassadas em `quarteto`, `retificar`, `sanitário` e `secular`; acepções novas atestadas em `pagode` (informal: festa), `vagar` (culto: ócio) e `zunir` (figurado: persistir). `sanção` já possuía 2 acepções (confirmado); `vedete` descartado por tratar de forma homógrafa distinta (`vedeta`).
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-025.md`.
+
 ### Modificado — acervo pt-BR (lote 024: etimologias fundadas, 10ª leva)
 - Preenchida a etimologia de mais **25 verbetes** (301 → **326** com etimologia documentada): `silogismo` (sýn + lógos), `semiótica` (sēmeîon), `segregar` (se- + grex), `unânime` (unus + animus), `universal` (universus), `zodíaco` (zōidiakós), `zoologia` (zôion + lógos), `tabagismo`, entre outras derivações gregas e latinas de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).

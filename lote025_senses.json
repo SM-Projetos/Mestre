@@ -1,0 +1,115 @@
+{
+  "pt-BR-pagode": {
+    "sense2": {
+      "definition": "Festa, farra ou folia (informal).",
+      "examples": [
+        "Fez um pagode no quintal no domingo.",
+        "O pagode improvisado atravessou a madrugada."
+      ],
+      "synonyms": ["farra", "folia"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-quarteto": {
+    "sense1": {
+      "definition": "Grupo de quatro músicos, cantores ou intérpretes que se apresentam juntos.",
+      "examples": [
+        "O quarteto de cordas abriu o concerto.",
+        "O quarteto de vozes ensaiava todas as tardes."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Composição escrita para quatro vozes ou quatro instrumentos.",
+      "examples": [
+        "O compositor dedicou seus últimos anos ao quarteto de cordas número três.",
+        "O quarteto exige afinação perfeita dos quatro executantes."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-retificar": {
+    "sense1": {
+      "definition": "Corrigir algo que estava incorreto; emendar.",
+      "examples": [
+        "O jornal precisou retificar a informação publicada.",
+        "Ao notar o erro, retificou o endereço no cadastro."
+      ],
+      "synonyms": ["corrigir", "emendar"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Tornar reto, alinhar ou dar forma retilínea a algo.",
+      "examples": [
+        "A engenharia retificou o traçado do rio para conter enchentes.",
+        "A placa foi retificada para ficar perfeitamente nivelada."
+      ],
+      "synonyms": ["alinhar"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-sanitario": {
+    "sense1": {
+      "definition": "Relativo à saúde pública ou à higiene.",
+      "examples": [
+        "A equipe adotou medidas sanitárias preventivas.",
+        "A inspeção sanitária interditou o restaurante."
+      ],
+      "synonyms": ["higiênico"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Instalação ou cômodo destinado às necessidades fisiológicas; banheiro.",
+      "examples": [
+        "O sanitário do restaurante fica no fundo do corredor.",
+        "A escola passou por reforma completa nos sanitários."
+      ],
+      "synonyms": ["banheiro"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-secular": {
+    "sense1": {
+      "definition": "Relativo a um século ou que atravessa séculos; de longa duração.",
+      "examples": [
+        "A tradição secular continua presente na região.",
+        "O casarão tem laje secular e paredes de pedra."
+      ],
+      "synonyms": ["centenário"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Que não pertence a uma instituição religiosa; leigo.",
+      "examples": [
+        "A escola secular recebe alunos de todas as crenças.",
+        "O estado secular não adota religião oficial."
+      ],
+      "synonyms": ["leigo"],
+      "antonyms": ["religioso"]
+    }
+  },
+  "pt-BR-vagar": {
+    "sense2": {
+      "definition": "Ócio, tempo livre; falta de ocupação (uso literário ou culto).",
+      "examples": [
+        "Não tenho vagar para leitura hoje.",
+        "Por falta de vagar, adiou a reunião de sábado."
+      ],
+      "synonyms": ["ócio", "tempo livre"],
+      "antonyms": ["ocupação"]
+    }
+  },
+  "pt-BR-zunir": {
+    "sense2": {
+      "definition": "Persistir ou martelar na mente ou nos ouvidos (figurado).",
+      "examples": [
+        "A melodia zunia em sua cabeça noite afora.",
+        "As palavras severas do chefe passavam a zumbir em seus ouvidos."
+      ],
+      "synonyms": ["martelar"],
+      "antonyms": []
+    }
+  }
+}
