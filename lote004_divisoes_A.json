@@ -1,0 +1,203 @@
+{
+  "pt-BR-abrigar": {
+    "sense1": {
+      "definition": "Oferecer abrigo ou proteção a alguém; resguardar de condições adversas.",
+      "examples": [
+        "A associação decidiu abrigar temporariamente as famílias desalojadas.",
+        "O albergue abrigou os desabrigados durante a noite mais fria do mês."
+      ]
+    },
+    "sense2": {
+      "definition": "Conter ou comportar algo; guardar ou reunir em si.",
+      "examples": [
+        "O relatório abriga informações de diferentes períodos.",
+        "A biblioteca abriga um acervo raro de manuscritos."
+      ],
+      "synonyms": ["conter", "comportar", "guardar"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-abstracao": {
+    "sense1": {
+      "definition": "Operação mental pela qual se consideram certos aspectos de algo separadamente de suas características particulares.",
+      "examples": [
+        "A abstração permite estudar uma propriedade sem considerar todos os detalhes do objeto.",
+        "O estudo partiu da abstração das cores para classificar as formas."
+      ]
+    },
+    "sense2": {
+      "definition": "Ideia ou conceito que não corresponde a um objeto ou situação concreta.",
+      "examples": [
+        "Para quem precisava de exemplos, aquela explicação parecia uma abstração distante.",
+        "Sem verba, o projeto virou pura abstração no papel."
+      ],
+      "synonyms": ["conceito", "generalidade"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-benigno": {
+    "sense1": {
+      "definition": "Que demonstra bondade ou brandura; ameno.",
+      "examples": [
+        "O clima benigno permitiu a realização da atividade ao ar livre.",
+        "Foi um verão benigno, sem ondas de calor intensas."
+      ]
+    },
+    "sense2": {
+      "definition": "(Medicina) Que não é agressivo; que não apresenta gravidade nem tendência a se agravar.",
+      "examples": [
+        "O exame indicou uma alteração de aspecto benigno.",
+        "A biópsia confirmou que o nódulo era benigno."
+      ],
+      "synonyms": ["inofensivo"],
+      "antonyms": ["maligno", "agressivo"]
+    }
+  },
+  "pt-BR-brando": {
+    "sense1": {
+      "definition": "Que é suave ao toque, pouco intenso ou pouco severo.",
+      "examples": [
+        "Uma brisa branda atravessava o jardim.",
+        "O tempero brando da sopa agradou às crianças."
+      ]
+    },
+    "sense2": {
+      "definition": "Que demonstra delicadeza, moderação ou mansidão.",
+      "examples": [
+        "O juiz adotou uma medida mais branda diante das circunstâncias.",
+        "O professor, homem brando, raramente elevava a voz."
+      ],
+      "synonyms": ["manso", "moderado", "apaziguador"],
+      "antonyms": ["severo", "rígido"]
+    }
+  },
+  "pt-BR-caduco": {
+    "sense1": {
+      "definition": "Que perdeu a validade, a força ou a vigência; vencido, obsoleto.",
+      "examples": [
+        "O contrato tornou-se caduco após a mudança da legislação.",
+        "A licença expirou e o registro ficou caduco."
+      ],
+      "synonyms": ["obsoleto", "decaído", "vencido"],
+      "antonyms": ["vigente", "atual"]
+    },
+    "sense2": {
+      "definition": "Que apresenta declínio acentuado das faculdades mentais; uso que pode ser ofensivo.",
+      "examples": [
+        "A expressão foi evitada por poder soar ofensiva ao se referir a uma pessoa idosa.",
+        "No uso comum, chamar uma pessoa idosa de caduco é considerado desrespeitoso."
+      ],
+      "synonyms": ["senil"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-candente": {
+    "sense1": {
+      "definition": "Que está incandescente ou muito quente.",
+      "examples": [
+        "O metal candente foi retirado cuidadosamente do forno.",
+        "A chapa candente chiou ao contato com a água."
+      ],
+      "synonyms": ["incandescente", "abrasador", "queimante"],
+      "antonyms": ["frio", "gelado"]
+    },
+    "sense2": {
+      "definition": "Intenso ou ardente; que provoca discussão acalorada.",
+      "examples": [
+        "O debate tratou de um tema candente na sociedade.",
+        "A questão dos impostos voltou a ser um assunto candente."
+      ],
+      "synonyms": ["ardente", "polêmico", "quente"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-cataclismo": {
+    "sense1": {
+      "definition": "Desastre natural de grande poder destrutivo.",
+      "examples": [
+        "O terremoto foi descrito como um cataclismo para a região.",
+        "A enchente histórica foi tratada como um cataclismo regional."
+      ],
+      "synonyms": ["catástrofe", "desastre", "hecatombe"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Convulsão social ou política de grande impacto.",
+      "examples": [
+        "A guerra provocou um cataclismo político e econômico.",
+        "A ruptura institucional desencadeou um cataclismo sem precedentes no país."
+      ],
+      "synonyms": ["convulsão", "abalo", "ruptura"],
+      "antonyms": ["estabilidade", "normalidade"]
+    }
+  },
+  "pt-BR-catarse": {
+    "sense1": {
+      "definition": "Processo de liberação ou purificação emocional pela expressão de sentimentos.",
+      "examples": [
+        "A escrita funcionou como catarse depois de um período difícil.",
+        "Narrar o trauma serviu como catarse para os participantes do grupo."
+      ],
+      "synonyms": ["purgação", "descarga emocional"],
+      "antonyms": ["repressão"]
+    },
+    "sense2": {
+      "definition": "(Filosofia e artes) Efeito emocional purificador ou libertador de uma obra sobre o público.",
+      "examples": [
+        "A tragédia grega foi associada à catarse do público.",
+        "Segundo Aristóteles, a tragédia produz catarse em quem a assiste."
+      ],
+      "synonyms": ["purgação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-defesa": {
+    "sense1": {
+      "definition": "Ação de proteger alguém ou algo contra ataque, ameaça ou dano.",
+      "examples": [
+        "A defesa da área verde mobilizou os moradores do bairro.",
+        "O forte foi erguido para a defesa da cidade."
+      ],
+      "synonyms": ["proteção", "amparo"],
+      "antonyms": ["ataque", "agressão"]
+    },
+    "sense2": {
+      "definition": "(Direito) Alegação, tese ou conjunto de razões que sustentam o acusado em juízo.",
+      "examples": [
+        "A advogada preparou a defesa do acusado com base nos documentos do processo.",
+        "A última peça de defesa foi juntada aos autos."
+      ],
+      "synonyms": ["alegação", "contestação"],
+      "antonyms": ["acusação", "incriminação"]
+    }
+  },
+  "pt-BR-definicao": {
+    "sense1": {
+      "definition": "Explicação que estabelece o significado, os limites ou as características essenciais de uma palavra, ideia ou objeto.",
+      "examples": [
+        "O glossário apresenta uma definição para cada termo técnico.",
+        "O bom verbete traz uma definição precisa para cada acepção."
+      ],
+      "synonyms": ["conceituação", "explicação", "delimitação"],
+      "antonyms": ["indefinição", "imprecisão"]
+    },
+    "sense2": {
+      "definition": "Ato de decidir, resolver ou concluir algo.",
+      "examples": [
+        "A definição do problema ajudou a equipe a escolher uma solução adequada.",
+        "A definição do campeonato saiu nos acréscimos."
+      ],
+      "synonyms": ["solução", "conclusão", "desfecho"],
+      "antonyms": ["indecisão"]
+    },
+    "sense3": {
+      "definition": "Nitidez ou grau de detalhe de uma imagem, som ou registro.",
+      "examples": [
+        "A tela tem alta definição, com imagem nítida.",
+        "A gravação preserva cada nuance da voz em alta definição."
+      ],
+      "synonyms": ["nitidez", "clareza", "detalhamento"],
+      "antonyms": ["imprecisão"]
+    }
+  }
+}

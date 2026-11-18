@@ -1,0 +1,182 @@
+{
+  "pt-BR-antitese": {
+    "sense2": {
+      "definition": "Oposição ou contraste entre ideias, situações ou coisas em geral.",
+      "examples": [
+        "A proposta era a antítese do que se esperava.",
+        "Sua calma é a antítese da agitação do irmão."
+      ],
+      "synonyms": ["oposição", "contraste"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-brio": {
+    "sense2": {
+      "definition": "Entusiasmo ou vigor com que se realiza algo; empenho.",
+      "examples": [
+        "Ele executou a tarefa com brio.",
+        "A banda tocou com o brio de sempre."
+      ],
+      "synonyms": ["empenho", "vigor", "entusiasmo"],
+      "antonyms": ["desânimo", "indolência"]
+    }
+  },
+  "pt-BR-candor": {
+    "sense2": {
+      "definition": "(Literário) Alvura ou brilho branco.",
+      "examples": [
+        "O poeta descreveu o candor das neves.",
+        "A lua espalhava candor sobre o vale."
+      ],
+      "synonyms": ["alvura", "brancura"],
+      "antonyms": ["escuridão"]
+    }
+  },
+  "pt-BR-deducao": {
+    "sense2": {
+      "definition": "(Contabilidade e direito) Abatimento ou desconto de valor.",
+      "examples": [
+        "A dedução fiscal diminuiu o imposto devido.",
+        "O cálculo prevê dedução das despesas operacionais."
+      ],
+      "synonyms": ["abatimento", "desconto"],
+      "antonyms": ["acréscimo"]
+    }
+  },
+  "pt-BR-democracia": {
+    "sense2": {
+      "definition": "Modo de organização em que as decisões são tomadas coletivamente, com participação dos membros.",
+      "examples": [
+        "A escola adotou a democracia na gestão dos projetos.",
+        "O sindicato funciona pela democracia interna das assembleias."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-dependencia": {
+    "sense2": {
+      "definition": "Cômodo ou anexo agregado a uma edificação.",
+      "examples": [
+        "As dependências de serviço ficam nos fundos da casa.",
+        "O apartamento tem dependências amplas e claras."
+      ],
+      "synonyms": ["anexo", "cômodo"],
+      "antonyms": []
+    },
+    "sense3": {
+      "definition": "Sujeição do organismo a uma substância, com necessidade compulsiva de consumo.",
+      "examples": [
+        "O tratamento aborda a dependência de substâncias psicoativas.",
+        "A dependência química exige acompanhamento especializado."
+      ],
+      "synonyms": ["vício"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-deslumbrar": {
+    "sense2": {
+      "definition": "Ofuscar; tirar a vista pela intensidade da luz.",
+      "examples": [
+        "O clarão deslumbrou os espectadores por instantes.",
+        "A neve deslumbrava quem olhava para o alto pico."
+      ],
+      "synonyms": ["ofuscar", "cegar"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-estigma": {
+    "sense2": {
+      "definition": "(Botânica) Parte do pistilo que recebe o pólen.",
+      "examples": [
+        "O pólen germina sobre o estigma da flor.",
+        "A ilustração aponta o estigma no centro da flor."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-imergir": {
+    "sense2": {
+      "definition": "Envolver-se profundamente em uma atividade, assunto ou emoção.",
+      "examples": [
+        "Imergiu-se no estudo do tema durante o verão.",
+        "A equipe se imergiu nos preparativos da exposição."
+      ],
+      "synonyms": ["mergulhar", "envolver-se"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-litigio": {
+    "sense1": {
+      "examples": [
+        "A disputa virou litígio judicial entre as empresas.",
+        "O caso se arrastou anos como litígio no tribunal."
+      ]
+    },
+    "sense2": {
+      "definition": "Disputa ou contenda em geral (uso figurado).",
+      "examples": [
+        "O litígio entre as diretorias paralisou a empresa.",
+        "A rivalidade virou litígio dentro da equipe."
+      ],
+      "synonyms": ["disputa", "contenda"],
+      "antonyms": ["harmonia", "concórdia"]
+    }
+  },
+  "pt-BR-metamorfose": {
+    "sense2": {
+      "definition": "(Biologia) Transformação no desenvolvimento de certos animais, como insetos e anfíbios.",
+      "examples": [
+        "A metamorfose da lagarta em borboleta leva semanas.",
+        "Os girinos passam por metamorfose até virarem sapos."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-olfato": {
+    "sense2": {
+      "definition": "Poder de percepção ou intuição para notar o que passa despercebido.",
+      "examples": [
+        "O repórter tem olfato para notícias boas.",
+        "Com olfato comercial, ele antecipou a demanda."
+      ],
+      "synonyms": ["intuição", "faro"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-palato": {
+    "sense2": {
+      "definition": "Paladar; sentido do gosto (uso literário).",
+      "examples": [
+        "O prato encantou o palato dos presentes.",
+        "O vinho agradou ao palato exigente do sommelier."
+      ],
+      "synonyms": ["paladar", "gosto"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-paradigma": {
+    "sense2": {
+      "definition": "(Gramática) Conjunto de formas de uma palavra que partilham o mesmo radical, como as de uma conjugação ou declinação.",
+      "examples": [
+        "O paradigma dos verbos em -ar reúne formas regulares.",
+        "O aluno decorou o paradigma completo do verbo."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-testamento": {
+    "sense2": {
+      "definition": "(Figurado) Obra ou declaração que transmite o legado ou as convicções finais de alguém.",
+      "examples": [
+        "O livro é o testamento literário do autor.",
+        "O discurso de despedida virou o testamento político do deputado."
+      ],
+      "synonyms": ["legado", "herança"],
+      "antonyms": []
+    }
+  }
+}

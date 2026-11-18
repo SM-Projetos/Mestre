@@ -6,6 +6,15 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 004: acepções escondidas + acepções novas)
+- Enriquecidos **47 verbetes** com **49 acepções** (1.578 → **1.627** no acervo), em dois tipos de edição:
+  - **Divisão de acepções escondidas** (32 verbetes): definições que amassavam dois sentidos numa única acepção ("também pode significar…", "por extensão…", "em sentido figurado…") foram separadas em acepções numeradas, cada uma com definição, exemplos, sinônimos e antônimos próprios. Ex.: `abrigar`, `benigno` (geral × medicina), `definição` (conceituação × conclusão × nitidez), `flagelo` (calamidade × instrumento de punição), `patrimônio` (bens × legado cultural), `trágico` (funesto × relativo à tragédia).
+  - **Acepções novas atestadas** (15 verbetes): ex. `dedução` (abatimento fiscal), `dependência` (cômodo anexo; sujeição a substância), `estigma` (botânica), `paradigma` (gramática), `olfato` (intuição), `metamorfose` (biologia).
+- Correção de qualidade: exemplos-placeholder de `litígio` substituídos por exemplos reais.
+- Acepção 1, IDs, sílabas, notas e etimologias preservados; status `draft`; nenhum verbete apagado.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-004.md`.
+
 ### Modificado — acervo pt-BR (lote 003: revisão de acepções)
 - Enriquecidos 10 verbetes com apenas uma acepção, acrescentando uma **segunda acepção** original a cada um, redigida conforme as regras editoriais do projeto (definição clara, 2 exemplos naturais, sinônimos e antônimos por acepção).
 - Verbetes revisados: `lacuna` (L), `acalentar` (A), `aclimatar` (A), `adágio` (A), `aguilhão` (A), `alicerce` (A), `balbuciar` (B), `baldio` (B), `baluarte` (B), `cátedra` (C).

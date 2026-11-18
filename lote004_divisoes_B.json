@@ -1,0 +1,195 @@
+{
+  "pt-BR-desabrochar": {
+    "sense1": {
+      "definition": "Abrir-se, especialmente uma flor.",
+      "examples": [
+        "As flores começaram a desabrochar com a chegada da primavera.",
+        "As rosas desabrocharam ao sol da manhã."
+      ]
+    },
+    "sense2": {
+      "definition": "Desenvolver-se e manifestar qualidades, capacidades ou sentimentos.",
+      "examples": [
+        "Com incentivo e prática, o talento da jovem pôde desabrochar.",
+        "O interesse pelo desenho desabrochou cedo nela."
+      ],
+      "synonyms": ["florescer", "despontar", "desenvolver-se"],
+      "antonyms": ["atrofiar-se", "murchar"]
+    }
+  },
+  "pt-BR-elidir": {
+    "sense1": {
+      "definition": "(Gramática) Omitir um som ou elemento na fala ou na escrita.",
+      "examples": [
+        "Na fala rápida, é comum elidir certos sons.",
+        "Na poesia, a vogal final pode ser elidida na escansão."
+      ],
+      "synonyms": ["omitir"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Suprimir ou eliminar algo; fazer desaparecer.",
+      "examples": [
+        "A nova regra busca elidir uma ambiguidade do texto.",
+        "A negociação elidiu as principais divergências entre as partes."
+      ],
+      "synonyms": ["suprimir", "eliminar", "excluir"],
+      "antonyms": ["acrescentar", "incluir"]
+    }
+  },
+  "pt-BR-enigma": {
+    "sense1": {
+      "definition": "Questão, situação ou mensagem de difícil compreensão ou solução; mistério.",
+      "examples": [
+        "A origem do manuscrito continua sendo um enigma para os historiadores.",
+        "O detetive encontrou uma pista que ajudou a resolver o enigma."
+      ],
+      "synonyms": ["mistério", "incógnita"],
+      "antonyms": ["evidência", "explicação"]
+    },
+    "sense2": {
+      "definition": "Charada ou adivinha; desafio de palavras a ser decifrado.",
+      "examples": [
+        "O jornal publica um enigma na seção de passatempos.",
+        "O mestre propôs um enigma de palavras aos discípulos."
+      ],
+      "synonyms": ["charada", "adivinha"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-ermo": {
+    "sense1": {
+      "synonyms": ["isolado", "desabitado"],
+      "antonyms": ["habitado", "movimentado"]
+    },
+    "sense2": {
+      "definition": "Lugar deserto ou muito isolado; deserto.",
+      "examples": [
+        "O caminhante acampou num ermo de difícil acesso.",
+        "O ermo se estendia até a linha do horizonte."
+      ],
+      "synonyms": ["deserto", "solidão"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-florescer": {
+    "sense1": {
+      "definition": "Produzir flores.",
+      "examples": [
+        "As árvores começaram a florescer no início da primavera.",
+        "As macieiras florescem ao fim do inverno."
+      ],
+      "synonyms": ["florir", "desabrochar"],
+      "antonyms": ["murchar"]
+    },
+    "sense2": {
+      "definition": "Desenvolver-se de maneira vigorosa; alcançar prosperidade.",
+      "examples": [
+        "A comunidade floresceu após a implantação da escola.",
+        "O comércio local floresceu com o novo porto."
+      ],
+      "synonyms": ["prosperar", "despontar", "desenvolver-se"],
+      "antonyms": ["murchar", "definhar", "declinar"]
+    }
+  },
+  "pt-BR-fulgor": {
+    "sense1": {
+      "definition": "Brilho intenso emitido por uma fonte de luz.",
+      "examples": [
+        "O fulgor das estrelas era visível mesmo perto da cidade.",
+        "O fulgor do farol guiava os barcos na neblina."
+      ],
+      "synonyms": ["brilho", "resplendor"],
+      "antonyms": ["opacidade", "escuridão"]
+    },
+    "sense2": {
+      "definition": "Vivacidade ou intensidade marcante; brilhantismo.",
+      "examples": [
+        "O fulgor de sua criatividade impressionou os colegas.",
+        "O fulgor da vitória inflamou a torcida."
+      ],
+      "synonyms": ["brilhantismo", "vivacidade"],
+      "antonyms": ["apatia"]
+    }
+  },
+  "pt-BR-furor": {
+    "sense1": {
+      "definition": "Ira ou agitação emocional muito intensa.",
+      "examples": [
+        "O furor da discussão impediu que os participantes se escutassem.",
+        "Ele saiu da reunião num furor, batendo a porta."
+      ],
+      "synonyms": ["fúria", "ira"],
+      "antonyms": ["calma", "serenidade"]
+    },
+    "sense2": {
+      "definition": "Enorme entusiasmo coletivo; sucesso estrondoso (fazer furor).",
+      "examples": [
+        "O novo jogo virou furor entre os adolescentes.",
+        "A cantora fez furor ao abrir o festival."
+      ],
+      "synonyms": ["entusiasmo", "alvoroço", "febre"],
+      "antonyms": ["indiferença", "apatia"]
+    }
+  },
+  "pt-BR-glosa": {
+    "sense1": {
+      "definition": "Comentário ou explicação de uma palavra, passagem ou texto.",
+      "examples": [
+        "O professor acrescentou uma glosa para esclarecer o trecho antigo.",
+        "A glosa explicava o sentido de expressões raras do texto medieval."
+      ],
+      "synonyms": ["comentário", "explicação", "anotação"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "(Contabilidade e direito) Recusa ou estorno de valor cobrado ou pedido.",
+      "examples": [
+        "A operadora glosou boa parte das despesas apresentadas pela clínica.",
+        "A glosa dos gastos foi questionada na auditoria."
+      ],
+      "synonyms": ["estorno", "ajuste"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-holofote": {
+    "sense1": {
+      "definition": "Aparelho de iluminação que projeta um feixe intenso de luz.",
+      "examples": [
+        "Um holofote iluminou o centro do palco.",
+        "Os holofotes de segurança iluminavam o estacionamento."
+      ],
+      "synonyms": ["refletor", "projetor"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Destaque ou atenção pública intensa.",
+      "examples": [
+        "A denúncia colocou o problema sob os holofotes da imprensa.",
+        "Depois do prêmio, o ator passou a viver sob os holofotes."
+      ],
+      "synonyms": ["destaque", "visibilidade", "evidência"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-hecatombe": {
+    "sense1": {
+      "definition": "Grande destruição ou mortandade de enormes proporções.",
+      "examples": [
+        "A epidemia provocou uma hecatombe na região.",
+        "A explosão foi uma hecatombe para o patrimônio histórico."
+      ],
+      "synonyms": ["catástrofe", "mortandade", "devastação"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Na Antiguidade, sacrifício ritual de muitas vítimas.",
+      "examples": [
+        "Na Grécia antiga, a hecatombe ofertava cem bois aos deuses.",
+        "O rito da hecatombe acompanhava as grandes festividades públicas."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  }
+}

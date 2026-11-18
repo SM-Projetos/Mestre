@@ -1,0 +1,238 @@
+{
+  "pt-BR-amalgama": {
+    "sense1": {
+      "definition": "Liga formada pela combinação de mercúrio com outro metal.",
+      "examples": [
+        "O dentista explicou o uso histórico do amálgama em restaurações.",
+        "O ourives aplicou o amálgama sobre a peça."
+      ],
+      "synonyms": ["liga", "fusão"]
+    },
+    "sense2": {
+      "definition": "Mistura ou combinação de elementos diferentes.",
+      "examples": [
+        "O romance cria um amálgama de memória, humor e fantasia.",
+        "A cidade é um amálgama de culturas e línguas."
+      ],
+      "synonyms": ["mistura", "combinação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-apocrifo": {
+    "sense1": {
+      "definition": "Que não tem autenticidade comprovada ou cuja autoria é atribuída indevidamente a alguém.",
+      "examples": [
+        "A carta atribuída ao poeta foi considerada apócrifa.",
+        "O pesquisador separou os documentos autênticos dos apócrifos."
+      ]
+    },
+    "sense2": {
+      "definition": "(Religião) Diz-se de texto de origem ou autoridade contestada; não canônico.",
+      "examples": [
+        "Os evangelhos apócrifos não integram o cânon aceito pelas igrejas.",
+        "O estudo reúne escritos apócrifos do período."
+      ],
+      "synonyms": [],
+      "antonyms": ["canônico"]
+    }
+  },
+  "pt-BR-bitola": {
+    "sense1": {
+      "definition": "Medida padronizada da distância entre partes de uma estrutura, especialmente entre os trilhos de uma ferrovia.",
+      "examples": [
+        "A ferrovia utiliza uma bitola diferente da linha vizinha.",
+        "A obra respeitou a bitola padrão do projeto."
+      ],
+      "synonyms": ["medida", "calibre"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Padrão ou critério usado para avaliar algo.",
+      "examples": [
+        "O processo exige profissionais de elevada bitola técnica.",
+        "O grupo atuou fora da bitola prevista no regulamento."
+      ],
+      "synonyms": ["padrão", "critério"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-crisol": {
+    "sense1": {
+      "definition": "Recipiente resistente a temperaturas elevadas, usado para fundir ou calcinar substâncias.",
+      "examples": [
+        "O metal foi aquecido em um crisol de laboratório.",
+        "O ouro foi purificado no crisol."
+      ],
+      "synonyms": ["cadinho"]
+    },
+    "sense2": {
+      "definition": "Situação que testa, purifica ou transforma alguém.",
+      "examples": [
+        "A experiência funcionou como um crisol de sua coragem.",
+        "A travessia foi um crisol para os novos marinheiros."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-depreciacao": {
+    "sense1": {
+      "definition": "Ato ou efeito de depreciar; diminuição da importância ou da consideração atribuída a algo ou alguém.",
+      "examples": [
+        "A crítica apontou a depreciação injusta do trabalho realizado pela equipe.",
+        "A depreciação reiterada minou o moral do grupo."
+      ],
+      "synonyms": ["desmerecimento", "rebaixamento"],
+      "antonyms": ["valorização", "apreciação"]
+    },
+    "sense2": {
+      "definition": "(Contabilidade) Perda de valor de um bem ao longo de sua vida útil.",
+      "examples": [
+        "A depreciação do equipamento foi considerada no cálculo patrimonial.",
+        "O contador registrou a depreciação anual da frota."
+      ],
+      "synonyms": ["desvalorização"],
+      "antonyms": ["valorização"]
+    }
+  },
+  "pt-BR-dissipar": {
+    "sense1": {
+      "definition": "Fazer desaparecer ou dispersar algo, como fumaça, dúvidas ou receios.",
+      "examples": [
+        "O vento começou a dissipar a neblina do vale.",
+        "A explicação ajudou a dissipar as dúvidas da equipe."
+      ],
+      "synonyms": ["dispersar", "desvanecer"],
+      "antonyms": ["concentrar"]
+    },
+    "sense2": {
+      "definition": "Gastar sem cuidado; esbanjar.",
+      "examples": [
+        "A herança foi dissipada em poucos anos.",
+        "Ele dissipou o patrimônio da família em jogos e festas."
+      ],
+      "synonyms": ["esbanjar", "dilapidar"],
+      "antonyms": ["economizar", "poupar"]
+    }
+  },
+  "pt-BR-flagelo": {
+    "sense1": {
+      "definition": "Sofrimento intenso ou calamidade que atinge pessoas ou comunidades.",
+      "examples": [
+        "A seca tornou-se um flagelo para os agricultores da região.",
+        "A epidemia foi um flagelo para a população local."
+      ],
+      "synonyms": ["calamidade", "praga"],
+      "antonyms": ["benefício", "alívio"]
+    },
+    "sense2": {
+      "definition": "Instrumento de punição semelhante a um chicote; açoite.",
+      "examples": [
+        "Nas punições antigas, aplicava-se o flagelo em praça pública.",
+        "O quadro representa o carrasco segurando o flagelo."
+      ],
+      "synonyms": ["açoite", "chicote"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-manancial": {
+    "sense1": {
+      "definition": "Fonte de água que brota do solo.",
+      "examples": [
+        "O manancial abastece o bairro desde a fundação.",
+        "Animais se aproximavam do manancial ao amanhecer."
+      ],
+      "synonyms": ["nascente", "fonte"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Origem abundante de algo; fonte inesgotável.",
+      "examples": [
+        "A biblioteca tornou-se um manancial de informações para os estudantes.",
+        "O arquivo é um manancial de documentos históricos."
+      ],
+      "synonyms": ["fonte"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-naufragio": {
+    "sense1": {
+      "definition": "Perda ou destruição de uma embarcação em acidente.",
+      "examples": [
+        "O naufrágio mobilizou equipes de resgate.",
+        "Os destroços confirmaram o naufrágio do cargueiro."
+      ],
+      "synonyms": ["soçobro"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Fracasso completo; ruína de planos ou projetos.",
+      "examples": [
+        "O projeto acabou em naufrágio por falta de recursos.",
+        "O acordo terminou em naufrágio depois das divergências."
+      ],
+      "synonyms": ["fracasso", "soçobro"],
+      "antonyms": ["êxito", "sucesso"]
+    }
+  },
+  "pt-BR-patrimonio": {
+    "sense1": {
+      "definition": "Conjunto de bens, direitos e valores pertencentes a uma pessoa ou entidade.",
+      "examples": [
+        "O inventário listou todo o patrimônio da família.",
+        "A empresa administrou o patrimônio com cautela."
+      ],
+      "synonyms": ["bens", "haveres"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Legado cultural ou histórico de uma comunidade.",
+      "examples": [
+        "O centro histórico faz parte do patrimônio da cidade.",
+        "As cantigas tradicionais integram o patrimônio cultural da região."
+      ],
+      "synonyms": ["legado", "acervo"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-tangivel": {
+    "sense1": {
+      "definition": "Que pode ser tocado ou percebido materialmente.",
+      "examples": [
+        "A escultura é um exemplo tangível da arte local.",
+        "O medalhão era a prova tangível da conquista."
+      ],
+      "synonyms": ["palpável"],
+      "antonyms": ["intangível"]
+    },
+    "sense2": {
+      "definition": "Concreto e claramente demonstrável.",
+      "examples": [
+        "O projeto trouxe resultados tangíveis em poucos meses.",
+        "O impacto do treinamento foi tangível na produtividade."
+      ],
+      "synonyms": ["concreto", "evidente", "mensurável"],
+      "antonyms": ["abstrato", "intangível"]
+    }
+  },
+  "pt-BR-tragico": {
+    "sense1": {
+      "definition": "Que envolve sofrimento intenso, perda ou consequências desastrosas.",
+      "examples": [
+        "O acidente teve um desfecho trágico.",
+        "A notícia trágica abalou a cidade."
+      ],
+      "synonyms": ["funesto", "catastrófico"],
+      "antonyms": ["afortunado", "feliz"]
+    },
+    "sense2": {
+      "definition": "(Literatura e artes) Relativo à tragédia como gênero dramático.",
+      "examples": [
+        "O herói trágico sucumbe ao próprio orgulho.",
+        "A encenação respeitou as convenções trágicas gregas."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  }
+}
