@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 021: etimologias fundadas, 7ª leva)
+- Preenchida a etimologia de mais **25 verbetes** (227 → **252** com etimologia documentada): `jurisdição` (ius + dicere), `jurisprudência`, `justificar`, `libelo` (libellus), `medíocre` (medius + ocris), `metrópole` (mētrópolis), `micróbio`, entre outras derivações gregas e latinas de alta confiança. Candidata `isótopo` descartada por inexistência no corpus (substituída por `larápio`).
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-021.md`.
+
 ### Modificado — acervo pt-BR (lote 020: etimologias fundadas, 6ª leva)
 - Preenchida a etimologia de mais **25 verbetes** (202 → **227** com etimologia documentada): `hierarquia` (hierós + archē), `hiato` (hiare), `higiene` (Hygieia), `ideologia` (Destutt de Tracy), `imortal`, `implacável`, `glória`, `gestão`, entre outras derivações gregas e latinas de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
