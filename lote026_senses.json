@@ -1,0 +1,759 @@
+{
+  "pt-BR-basbaque": {
+    "sense1": {
+      "definition": "Pessoa que fica espantada ou admirada com facilidade, muitas vezes de maneira ingênua."
+    },
+    "sense2": {
+      "definition": "Próprio de quem age como basbaque; admirado ou ingênuo demais.",
+      "examples": [
+        "O basbaque do bairro adorava qualquer novidade engraçada da TV.",
+        "Riram da cara basbaque dela diante do truque de mágica."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-batraquio": {
+    "sense1": {
+      "definition": "Anfíbio pertencente ao grupo dos anuros, como sapos, rãs e pererecas."
+    },
+    "sense2": {
+      "definition": "Relativo aos anfíbios anuros, como sapos, rãs e pererecas.",
+      "examples": [
+        "O canto batráquio ecoava no brejo ao entardecer.",
+        "A pele batráquia é úmida e permeável."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-beocio": {
+    "sense1": {
+      "definition": "Que demonstra ignorância, falta de discernimento ou comportamento grosseiro (termo depreciativo)."
+    },
+    "sense2": {
+      "definition": "Pessoa inculta ou de comportamento grosseiro (termo depreciativo).",
+      "examples": [
+        "Chamaram o prefeito de beócio por não conhecer a história da cidade.",
+        "Só um beócio desprezaria o mestre-de-obras a vida toda."
+      ],
+      "synonyms": ["ignorante", "grosseiro"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-bissexto": {
+    "sense1": {
+      "definition": "Diz-se do ano que possui 366 dias, em vez dos 365 habituais, por incluir um dia adicional em fevereiro."
+    },
+    "sense2": {
+      "definition": "O ano bissexto.",
+      "examples": [
+        "O bissexto de 2028 terá um 29 de fevereiro.",
+        "Quem nasceu em bissexto comemora o aniversário a cada quatro anos."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-bocal": {
+    "sense1": {
+      "definition": "Que demonstra falta de educação, sensibilidade ou refinamento.",
+      "examples": [
+        "O comentário boçal constrangeu a todos à mesa.",
+        "Boçal, interrompeu a palestra com risadas."
+      ],
+      "synonyms": ["grosseiro", "rude"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Pessoa grosseira ou de comportamento rude.",
+      "examples": [
+        "O boçal não segurava um único minuto sem ofender alguém.",
+        "Não se convida um boçal para a cerimônia."
+      ],
+      "synonyms": ["grosseiro", "rude"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-burlesco": {
+    "sense1": {
+      "definition": "Que provoca riso por meio de exagero, caricatura ou imitação cômica."
+    },
+    "sense2": {
+      "definition": "Gênero artístico ou peça que usa o exagero, a caricatura e a imitação cômica.",
+      "examples": [
+        "O teatro clássico francês cultivou o burlesco com entusiasmo.",
+        "A peça é um burlesco dedicado ao absurdo da burocracia."
+      ],
+      "synonyms": ["farsa"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-cacofonia": {
+    "sense1": {
+      "definition": "Combinação de sons que produz efeito desagradável ou ambíguo."
+    },
+    "sense2": {
+      "definition": "Conjunto de ruídos simultâneos e desordenados.",
+      "examples": [
+        "A cacofonia do mercado ensurdecia quem passava.",
+        "No pico da cacofonia, não se ouvia uma palavra sequer."
+      ],
+      "synonyms": ["ruído", "algazarra"],
+      "antonyms": ["harmonia"]
+    }
+  },
+  "pt-BR-carisma": {
+    "sense1": {
+      "definition": "Conjunto de qualidades pessoais que desperta admiração, confiança ou entusiasmo e facilita a influência sobre outras pessoas."
+    },
+    "sense2": {
+      "definition": "Em contextos religiosos, dom espiritual concedido a alguém.",
+      "examples": [
+        "A catequese fala do carisma de línguas e de sabedoria.",
+        "A irmã recebeu o carisma do discernimento."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-concupiscencia": {
+    "sense1": {
+      "definition": "Desejo intenso, especialmente de natureza sensual ou material."
+    },
+    "sense2": {
+      "definition": "Em tradições religiosas, inclinação desordenada para os prazeres.",
+      "examples": [
+        "O sermão alertava contra a concupiscência da carne.",
+        "A concupiscência é um dos pecados capitais na tradição católica."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-coruscante": {
+    "sense1": {
+      "definition": "Que brilha intensamente ou cintila."
+    },
+    "sense2": {
+      "definition": "Que impressiona pelo brilho ou vivacidade (figurado).",
+      "examples": [
+        "A coruscante defesa do advogado convenceu o júri.",
+        "Uma coruscante energia dominava o time naquela noite."
+      ],
+      "synonyms": ["fulgurante", "brilhante"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-deiscencia": {
+    "sense1": {
+      "definition": "Abertura espontânea de uma estrutura fechada quando suas bordas se separam."
+    },
+    "sense2": {
+      "definition": "Abertura espontânea de frutos ou anteras para liberar sementes ou pólen.",
+      "examples": [
+        "O algodão expulsa suas sementes pela deiscência da cápsula.",
+        "A deiscência das anteras libera o pólen no momento certo."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense3": {
+      "definition": "Separação indesejada das bordas de uma ferida ou incisão cirúrgica.",
+      "examples": [
+        "A deiscência da sutura exigiu um novo procedimento.",
+        "A diabetes favorece a deiscência de feridas."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-desopilar": {
+    "sense1": {
+      "definition": "Aliviar o ânimo ou afastar preocupações, geralmente por meio de diversão ou riso."
+    },
+    "sense2": {
+      "definition": "Aliviar a bílis ou desobstruir o fígado (uso histórico).",
+      "examples": [
+        "Nos tratados antigos, os remédios visavam desopilar o fígado.",
+        "O farmacêutico do século XVII receitava hortelã para desopilar."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-emolumento": {
+    "sense1": {
+      "definition": "Remuneração ou vantagem financeira recebida em razão de um cargo, função ou serviço."
+    },
+    "sense2": {
+      "definition": "Taxas cobradas por atos praticados por cartórios, tribunais e outras repartições (no plural).",
+      "examples": [
+        "Os emolumentos do registro de imóvel triplicaram este ano.",
+        "O tabelião informou os emolumentos antes da assinatura."
+      ],
+      "synonyms": ["taxas", "custas"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-flamejante": {
+    "sense1": {
+      "definition": "Que apresenta chamas ou parece estar em chamas."
+    },
+    "sense2": {
+      "definition": "De cor ou brilho muito intenso.",
+      "examples": [
+        "O pôr do sol flamejante incendiou o horizonte.",
+        "Uma cabeleira flamejante abria caminho na multidão."
+      ],
+      "synonyms": ["ardente", "vivo"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-hialino": {
+    "sense1": {
+      "definition": "Que é transparente ou translúcido como o vidro."
+    },
+    "sense2": {
+      "definition": "Em biologia, relativo a uma substância de aspecto vítreo.",
+      "examples": [
+        "O nó observado ao microscópio apresentava material hialino.",
+        "A degeneração hialina do músculo foi confirmada pelo laudo."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-hircino": {
+    "sense1": {
+      "definition": "Relativo ao bode ou que apresenta características próprias desse animal."
+    },
+    "sense2": {
+      "definition": "Que tem cheiro forte e penetrante, semelhante ao de bode.",
+      "examples": [
+        "O sotão exalava um odor hircino de couro velho.",
+        "A cabra derramava um perfume hircino ao passar."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-igneo": {
+    "sense1": {
+      "definition": "Relativo ao fogo ou produzido por ação do calor intenso."
+    },
+    "sense2": {
+      "definition": "Em geologia, diz-se da rocha formada pela solidificação do magma ou da lava.",
+      "examples": [
+        "O granito é um exemplo de rocha ígnea.",
+        "As rochas ígneas do altiplano têm milhões de anos."
+      ],
+      "synonyms": ["magmático"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-jubilacao": {
+    "sense1": {
+      "definition": "Aposentadoria ou afastamento definitivo de uma atividade, especialmente por idade ou jubilamento."
+    },
+    "sense2": {
+      "definition": "Em contexto acadêmico, desligamento de estudante conforme as regras institucionais.",
+      "examples": [
+        "O aluno foi desligado por jubilação ao exceder o prazo máximo do curso.",
+        "A jubilação é prevista no regimento da universidade."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-kaiser": {
+    "sense1": {
+      "definition": "Título atribuído aos imperadores do antigo Império Alemão e do Império Austro-Húngaro."
+    },
+    "sense2": {
+      "definition": "O próprio imperador que ostentava o título de kaiser.",
+      "examples": [
+        "O kaiser viajou a Viena para a conferência.",
+        "Os generais aconselharam o kaiser a abdicar."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-linhagem": {
+    "sense1": {
+      "definition": "Sequência de gerações de uma família ou grupo de seres; origem genealógica."
+    },
+    "sense2": {
+      "definition": "Em biologia, grupo de organismos descendentes de um ancestral comum.",
+      "examples": [
+        "A linhagem pura de cavalos mantém as mesmas características por gerações.",
+        "Duas linhagens do vírus circulam no país."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-luteo": {
+    "sense1": {
+      "definition": "Relativo à cor amarela ou dourada."
+    },
+    "sense2": {
+      "definition": "Em biologia, relacionado ao corpo lúteo do ovário.",
+      "examples": [
+        "A fase lútea do ciclo dura cerca de quatorze dias.",
+        "O corpo lúteo regride sem a gravidez."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-luxuria": {
+    "sense1": {
+      "definition": "Desejo sexual intenso ou comportamento marcado pela busca excessiva de prazer sensual."
+    },
+    "sense2": {
+      "definition": "Em tradições religiosas, um dos pecados capitais.",
+      "examples": [
+        "O sermão dedicou-se aos sete pecados capitais, entre eles a luxúria.",
+        "A luxúria é citada como pecado capital desde os Padres da Igreja."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-labilidade": {
+    "sense1": {
+      "definition": "Qualidade do que é instável ou sujeito a mudanças."
+    },
+    "sense2": {
+      "definition": "Em psicologia, facilidade de alteração de estados emocionais.",
+      "examples": [
+        "A labilidade emocional prejudicava sua permanência no emprego.",
+        "O laudo descreve labilidade afetiva com choro fácil."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-magnitude": {
+    "sense1": {
+      "definition": "Grandeza, dimensão ou importância de algo."
+    },
+    "sense2": {
+      "definition": "Em ciências, medida quantitativa de uma propriedade.",
+      "examples": [
+        "O terremoto atingiu magnitude 6,8 na escala Richter.",
+        "A magnitude da estrela indica seu brilho aparente."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-marginal": {
+    "sense1": {
+      "definition": "Que está à margem ou fora do centro; relativo à margem."
+    },
+    "sense2": {
+      "definition": "Em certos usos, pessoa envolvida em atividades criminosas.",
+      "examples": [
+        "A apreensão de armas aponta para a ação de um marginal.",
+        "O delegado procura o marginal que fugiu do hospital."
+      ],
+      "synonyms": ["bandido", "criminoso"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-narcotico": {
+    "sense1": {
+      "definition": "Que provoca entorpecimento ou sonolência."
+    },
+    "sense2": {
+      "definition": "Substância que produz entorpecimento ou sonolência no organismo.",
+      "examples": [
+        "A polícia apreendeu um narcótico sintético no aeroporto.",
+        "O narcótico foi dosado pelo médico antes da cirurgia."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-nascente": {
+    "sense1": {
+      "definition": "Lugar onde um curso de água começa."
+    },
+    "sense2": {
+      "definition": "Que está surgindo ou se desenvolvendo.",
+      "examples": [
+        "A nascente indústria de software enfrenta muitos desafios.",
+        "O nascente artista expôs na galeria do centro."
+      ],
+      "synonyms": ["emergente", "incipiente"],
+      "antonyms": ["declinante"]
+    }
+  },
+  "pt-BR-natalicio": {
+    "sense1": {
+      "definition": "Relativo ao nascimento."
+    },
+    "sense2": {
+      "definition": "Dia ou celebração do aniversário de alguém.",
+      "examples": [
+        "O natalício do escritor é comemorado com um grande festival.",
+        "A prefeitura organizou um natalício cívico na praça."
+      ],
+      "synonyms": ["aniversário"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-nativo": {
+    "sense1": {
+      "definition": "Que nasceu em determinado lugar ou é próprio de uma região."
+    },
+    "sense2": {
+      "definition": "Pessoa originária de determinado lugar.",
+      "examples": [
+        "Os nativos da costa pescavam de canoas a vela.",
+        "Chegou como turista e fez amizade com os nativos."
+      ],
+      "synonyms": ["natural", "indígena"],
+      "antonyms": ["estrangeiro"]
+    }
+  },
+  "pt-BR-nervura": {
+    "sense1": {
+      "definition": "Estrutura alongada que reforça ou divide uma superfície."
+    },
+    "sense2": {
+      "definition": "Em botânica, linha saliente de uma folha que conduz seiva.",
+      "examples": [
+        "A folha de banana tem nervura central bem marcada.",
+        "As nervuras paralelas caracterizam as monocotiledôneas."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-nimbo": {
+    "sense1": {
+      "definition": "Nuvem espessa associada à precipitação."
+    },
+    "sense2": {
+      "definition": "Em representações artísticas, círculo luminoso ao redor da cabeça de uma figura sagrada.",
+      "examples": [
+        "O mosaico bizantino mostrou o santo com nimbo dourado.",
+        "A auréola e o nimbo indicam a santidade da figura."
+      ],
+      "synonyms": ["auréola"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-nobre": {
+    "sense1": {
+      "definition": "Que demonstra dignidade, generosidade ou caráter elevado."
+    },
+    "sense2": {
+      "definition": "Pessoa pertencente à nobreza.",
+      "examples": [
+        "Os nobres locais resistiram à centralização do rei.",
+        "A festa recebeu nobres de todo o ducado."
+      ],
+      "synonyms": ["aristocrata"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-nodoa": {
+    "sense1": {
+      "definition": "Mancha que suja uma superfície ou tecido."
+    },
+    "sense2": {
+      "definition": "Desonra ou mácula na reputação (figurado).",
+      "examples": [
+        "O escândalo lançou uma nódoa em sua trajetória.",
+        "Nenhuma nódoa jamais maculou sua biografia."
+      ],
+      "synonyms": ["mácula", "desonra"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-notavel": {
+    "sense1": {
+      "definition": "Que merece atenção ou reconhecimento por sua importância, qualidade ou destaque."
+    },
+    "sense2": {
+      "definition": "Pessoa de grande prestígio ou destaque.",
+      "examples": [
+        "A inauguração contou com os notáveis da terra.",
+        "Um notável do partido representou a região na convenção."
+      ],
+      "synonyms": ["ilustre", "destaque"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-objetivo": {
+    "sense1": {
+      "definition": "Que se baseia em fatos e evita opiniões pessoais."
+    },
+    "sense2": {
+      "definition": "Finalidade ou resultado que se pretende alcançar.",
+      "examples": [
+        "O objetivo do projeto é reduzir a fila do SUS.",
+        "Qual é o objetivo dessa reunião?"
+      ],
+      "synonyms": ["meta", "escopo"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-odisseia": {
+    "sense1": {
+      "definition": "Viagem longa e cheia de aventuras ou dificuldades."
+    },
+    "sense2": {
+      "definition": "Sequência de experiências complicadas ou trabalhosas (por extensão).",
+      "examples": [
+        "A reforma da casa virou uma odisseia de oito meses.",
+        "Conseguir a vaga foi uma odisseia burocrática."
+      ],
+      "synonyms": ["saga", "peregrinação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-onipresente": {
+    "sense1": {
+      "definition": "Que parece estar presente em todos os lugares ao mesmo tempo."
+    },
+    "sense2": {
+      "definition": "Em sentido religioso, atributo da divindade que está presente em toda parte.",
+      "examples": [
+        "O corpo do santo é descrito como onipresente no livro.",
+        "Para o crente, Deus é onipresente e onisciente."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-patetico": {
+    "sense1": {
+      "definition": "Que provoca emoção intensa ou compaixão."
+    },
+    "sense2": {
+      "definition": "Ridículo ou constrangedor, em uso corrente.",
+      "examples": [
+        "O argumento era tão frágil que soava patético.",
+        "A cena patética arrancou risos na plateia."
+      ],
+      "synonyms": ["ridículo", "constrangedor"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-quadrupede": {
+    "sense1": {
+      "definition": "Que tem quatro pés ou patas."
+    },
+    "sense2": {
+      "definition": "Animal que se locomove apoiado em quatro membros.",
+      "examples": [
+        "Os quadrúpedes dominam o recinto da fazenda.",
+        "O cavalo é um quadrúpede de grande porte."
+      ],
+      "synonyms": [],
+      "antonyms": ["bípede"]
+    }
+  },
+  "pt-BR-qualificativo": {
+    "sense1": {
+      "definition": "Que caracteriza ou atribui qualidade."
+    },
+    "sense2": {
+      "definition": "Palavra ou expressão que indica uma característica.",
+      "examples": [
+        "O dicionário lista os qualificativos mais usados.",
+        "‘Sofisticado’ é um qualificativo bastante comum."
+      ],
+      "synonyms": ["adjetivo"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-quebranto": {
+    "sense1": {
+      "definition": "Enfraquecimento ou abatimento."
+    },
+    "sense2": {
+      "definition": "Em crenças populares, suposto mal causado pela influência ou pelo olhar de outra pessoa.",
+      "examples": [
+        "A avó disse que o bebê tinha quebranto e recomendou a benzedeira.",
+        "Muitos pais atribuem ao quebranto o choro persistente da criança."
+      ],
+      "synonyms": ["mau-olhado"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-querencia": {
+    "sense1": {
+      "definition": "Lugar ao qual alguém se sente ligado por afeto ou hábito."
+    },
+    "sense2": {
+      "definition": "Em certos usos regionais, local de origem ou morada preferida de um animal.",
+      "examples": [
+        "O touro voltou para a querência depois da fuga do pasto.",
+        "Os tropeiros identificavam a querência do gado pelas marcas."
+      ],
+      "synonyms": ["rancho"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-radical": {
+    "sense1": {
+      "definition": "Que vai à raiz de uma questão ou propõe mudanças profundas."
+    },
+    "sense2": {
+      "definition": "Relativo à raiz de uma palavra ou estrutura; elemento irredutível de uma formação.",
+      "examples": [
+        "A radical ‘cantar’ dá origem a inúmeras palavras.",
+        "Na matemática, radical é o sinal de raiz."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-sobranceiro": {
+    "sense1": {
+      "definition": "Que está situado em posição elevada ou acima de algo."
+    },
+    "sense2": {
+      "definition": "Que demonstra superioridade ou altivez (figurado).",
+      "examples": [
+        "Seu tom sobranceiro irritava os colegas.",
+        "Nadou sobranceiro diante dos adversários, sem baixar a cabeça."
+      ],
+      "synonyms": ["altivo", "arrogante"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-tatico": {
+    "sense1": {
+      "definition": "Relativo à escolha e à execução de ações específicas para alcançar um objetivo."
+    },
+    "sense2": {
+      "definition": "Pessoa especializada em planejar ou aplicar tais ações.",
+      "examples": [
+        "O comandante chamou os táticos para avaliar o plano.",
+        "Como tático de futebol, renovou completamente o time."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-tecido": {
+    "sense1": {
+      "definition": "Material formado pelo entrelaçamento de fios, fibras ou filamentos."
+    },
+    "sense2": {
+      "definition": "Que foi produzido pelo entrelaçamento de partes articuladas (adjetivo).",
+      "examples": [
+        "O tapete tecido à mão custava uma fortuna.",
+        "A malha tecida da cortina deixava a luz entrar suavemente."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-ultramar": {
+    "sense1": {
+      "definition": "Região situada além-mar em relação ao território de referência."
+    },
+    "sense2": {
+      "definition": "Em contextos históricos, conjunto de territórios separados pelo oceano.",
+      "examples": [
+        "Portugal perdeu suas possessões ultramarinas no século XX.",
+        "O comércio ultramarino transformou a economia europeia."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-umbral": {
+    "sense1": {
+      "definition": "Entrada ou parte inferior de uma porta."
+    },
+    "sense2": {
+      "definition": "Limiar que separa duas condições ou etapas (figurado).",
+      "examples": [
+        "Está no umbral de uma grande conquista.",
+        "O país chegou ao umbral da democracia."
+      ],
+      "synonyms": ["limiar"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-umectante": {
+    "sense1": {
+      "definition": "Que umedece ou ajuda a conservar a umidade."
+    },
+    "sense2": {
+      "definition": "Substância empregada para reduzir a perda de água de um material ou tecido.",
+      "examples": [
+        "A indústria cosmética usa glicerina como umectante.",
+        "O umectante da argamassa evita rachaduras."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-ungulado": {
+    "sense1": {
+      "definition": "Que possui casco ou unha córnea desenvolvida."
+    },
+    "sense2": {
+      "definition": "Animal que apresenta essa característica.",
+      "examples": [
+        "O cavalo é um ungulado típico das planícies.",
+        "Muitos ungulados vivem em manadas."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-unissono": {
+    "sense1": {
+      "definition": "Que apresenta o mesmo som ou a mesma entonação."
+    },
+    "sense2": {
+      "definition": "Manifestação simultânea e concordante de várias vozes ou pessoas.",
+      "examples": [
+        "A multidão respondeu em uníssono.",
+        "As horas badalaram em uníssono com os sinos da igreja."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-vegetal": {
+    "sense1": {
+      "definition": "Relativo às plantas."
+    },
+    "sense2": {
+      "definition": "Organismo pertencente ao reino das plantas.",
+      "examples": [
+        "O biólogo catalogou vários vegetais da restinga.",
+        "A dieta inclui vegetais de todas as cores."
+      ],
+      "synonyms": [],
+      "antonyms": ["animal"]
+    }
+  },
+  "pt-BR-vegetativo": {
+    "sense1": {
+      "definition": "Relativo ao crescimento e às funções básicas de um organismo."
+    },
+    "sense2": {
+      "definition": "Em biologia, referente à reprodução ou multiplicação sem sementes ou gametas.",
+      "examples": [
+        "A bananeira se reproduz vegetativamente por brotações.",
+        "O cultivo vegetativo dispensa sementes."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  }
+}
