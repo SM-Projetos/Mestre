@@ -6,6 +6,12 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 006: divisão de acepções escondidas, E–Z)
+- Enriquecidos **41 verbetes** com **43 acepções** (1.674 → **1.717** no acervo), concluindo a varredura de definições amassadas iniciada no lote 005. Ex.: `unção` (ato de ungir × rito religioso × eloquência), `lavra` (atividade × registro × resultado), `homizio` (ato × lugar), `quimera` (mitologia × fantasia irrealizável), `zurzir` (açoitar × censurar).
+- Correção de qualidade: exemplos-placeholder de `ludíbrio`, `meandro`, `noviço`, `pleito` e `quilate` substituídos por exemplos reais.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-006.md`.
+
 ### Modificado — acervo pt-BR (lote 005: divisão de acepções escondidas)
 - Enriquecidos **45 verbetes** com **47 acepções** (1.627 → **1.674** no acervo), dividindo definições que amassavam dois ou três sentidos numa única acepção. Ex.: `sanção` (punição × aprovação formal de norma), `limiar` (soleira × começo × patamar), `paralelo` (adjetivo × paralelo geográfico × comparação), `segregar` (isolar × secretar, biologia), `tempestade` (atmosférica × figurada).
 - Exemplos e sinônimos redistribuídos entre as acepções; novas acepções com 2 exemplos próprios; `part_of_speech` corrigido em `caudal` e `paralelo`.

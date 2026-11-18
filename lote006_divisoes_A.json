@@ -1,0 +1,431 @@
+{
+  "pt-BR-garrulo": {
+    "sense1": {
+      "definition": "Que fala muito e continuamente, muitas vezes sem necessidade.",
+      "examples": [
+        "O visitante gárrulo monopolizou a conversa.",
+        "A testemunha gárrula demorou a chegar ao ponto."
+      ],
+      "synonyms": ["tagarela", "falador"],
+      "antonyms": ["calado", "silencioso"]
+    },
+    "sense2": {
+      "definition": "Diz-se de sons repetidos e estridentes de aves.",
+      "examples": [
+        "O canto gárrulo das aves vinha das árvores próximas.",
+        "Os louros gárrulos enchiam o quintal ao amanhecer."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-hagiografia": {
+    "sense1": {
+      "definition": "Relato da vida de santos ou pessoas consideradas exemplares por uma tradição religiosa.",
+      "examples": [
+        "A hagiografia descreve episódios da vida do santo.",
+        "Os monges copiavam a hagiografia à mão no scriptório."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Biografia excessivamente elogiosa, que omite defeitos e contradições.",
+      "examples": [
+        "O livro evita transformar a biografia em hagiografia.",
+        "O texto do jornalista nada tem de hagiografia."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-hermetico": {
+    "sense1": {
+      "definition": "Que é completamente fechado ou vedado.",
+      "examples": [
+        "O recipiente hermético impediu a entrada de umidade.",
+        "Feche bem a tampa para manter o pote hermético."
+      ],
+      "synonyms": ["selado", "vedado"],
+      "antonyms": ["aberto"]
+    },
+    "sense2": {
+      "definition": "Difícil de compreender por ser obscuro ou excessivamente complexo.",
+      "examples": [
+        "O poema hermético exigiu várias leituras.",
+        "O filósofo escrevia em estilo hermético."
+      ],
+      "synonyms": ["obscuro", "impenetrável"],
+      "antonyms": ["claro", "acessível"]
+    }
+  },
+  "pt-BR-histrionico": {
+    "sense1": {
+      "definition": "Que é próprio de ator ou de representação teatral.",
+      "examples": [
+        "O ator demonstrou talento histriônico desde a estreia.",
+        "A escola de teatro explora o lado histriônico dos alunos."
+      ],
+      "synonyms": ["teatral"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Exagerado, afetado ou excessivamente dramático.",
+      "examples": [
+        "O discurso histriônico desviou a atenção dos fatos.",
+        "A reação histriônica surpreendeu os presentes."
+      ],
+      "synonyms": ["exagerado", "afetado", "farsante"],
+      "antonyms": ["natural", "discreto"]
+    }
+  },
+  "pt-BR-homizio": {
+    "sense1": {
+      "definition": "Ato de esconder ou abrigar alguém que procura escapar da justiça.",
+      "examples": [
+        "A investigação apurou quem ofereceu homizio ao fugitivo.",
+        "Foi condenado por dar homizio ao foragido."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Lugar onde a pessoa procurada pela justiça se oculta.",
+      "examples": [
+        "O acusado encontrou homizio em uma propriedade distante.",
+        "A polícia cercou o homizio na zona rural."
+      ],
+      "synonyms": ["esconderijo", "abrigo"],
+      "antonyms": ["exposição"]
+    }
+  },
+  "pt-BR-jogral": {
+    "sense1": {
+      "definition": "Artista ou intérprete medieval que percorria diferentes lugares apresentando poemas, músicas e outras formas de entretenimento.",
+      "examples": [
+        "O jogral medieval apresentava poemas nas praças.",
+        "Os jograis circulavam de corte em corte."
+      ],
+      "synonyms": ["menestrel"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Apresentação coletiva em que vozes recitam ou cantam partes alternadas.",
+      "examples": [
+        "Os alunos prepararam um jogral para a comemoração da escola.",
+        "A turma ensaiou um jogral de cordel para o festival."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-kamikaze": {
+    "sense1": {
+      "definition": "Piloto de unidade japonesa da Segunda Guerra Mundial que realizava ataques suicidas contra alvos inimigos.",
+      "examples": [
+        "O documentário abordou os pilotos kamikazes da guerra.",
+        "Os kamikazes decolavam em missões sem retorno."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Pessoa que assume riscos extremos ou age de modo temerário.",
+      "examples": [
+        "Ele fez uma ultrapassagem kamikaze em plena chuva.",
+        "Só um ciclista kamikaze pedalaria nessa pista sem proteção."
+      ],
+      "synonyms": ["temerário"],
+      "antonyms": ["cauteloso"]
+    }
+  },
+  "pt-BR-laborioso": {
+    "sense1": {
+      "definition": "Que exige muito trabalho ou esforço.",
+      "examples": [
+        "A restauração foi um processo laborioso.",
+        "A escavação do túnel foi obra laboriosa."
+      ],
+      "synonyms": ["árduo", "penoso"],
+      "antonyms": ["fácil", "leve"]
+    },
+    "sense2": {
+      "definition": "Que é dedicado e cuidadoso no trabalho; aplicado.",
+      "examples": [
+        "O artesão é conhecido por seu trabalho laborioso.",
+        "A laboriosa equipe entregou a obra antes do prazo."
+      ],
+      "synonyms": ["aplicado", "cuidadoso", "incansável"],
+      "antonyms": ["desidioso", "preguiçoso"]
+    }
+  },
+  "pt-BR-lavra": {
+    "sense1": {
+      "definition": "Ação ou atividade de lavrar a terra ou explorar uma mina.",
+      "examples": [
+        "A lavra do terreno começou no início da estação.",
+        "A lavra da mina gerava emprego para a vila inteira."
+      ],
+      "synonyms": ["mineração", "cultivo"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Ato de redigir ou registrar um documento.",
+      "examples": [
+        "O documento foi registrado após a lavra em cartório.",
+        "O tabelião respondeu pela lavra da escritura."
+      ],
+      "synonyms": ["registro", "escritura"],
+      "antonyms": []
+    },
+    "sense3": {
+      "definition": "Aquilo que foi lavrado; resultado do lavrar.",
+      "examples": [
+        "A lavra antiga ainda se lê na pedra do arco.",
+        "Examinei a lavra do ourives na lâmina."
+      ],
+      "synonyms": ["inscrição", "gravação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-letargia": {
+    "sense1": {
+      "definition": "Estado de sonolência profunda, lentidão ou redução acentuada da atividade física e mental.",
+      "examples": [
+        "O medicamento pode causar letargia.",
+        "O doente permanecia em letargia profunda."
+      ],
+      "synonyms": ["torpor", "sonolência"],
+      "antonyms": ["vigília"]
+    },
+    "sense2": {
+      "definition": "Inércia ou apatia (sentido figurado).",
+      "examples": [
+        "A equipe saiu da letargia e retomou o projeto.",
+        "A economia do país arrastava-se em letargia."
+      ],
+      "synonyms": ["inércia", "apatia", "estagnação"],
+      "antonyms": ["dinamismo", "atividade"]
+    }
+  },
+  "pt-BR-luxurioso": {
+    "sense1": {
+      "definition": "Que manifesta luxúria ou é marcado por sensualidade excessiva.",
+      "examples": [
+        "O poema luxurioso escandalizou os críticos da época.",
+        "A pintura foi condenada por luxuriosa pela censura."
+      ],
+      "synonyms": ["voluptuoso", "libidinoso"],
+      "antonyms": ["casto", "modesto"]
+    },
+    "sense2": {
+      "definition": "Exuberante ou muito abundante em certos usos literários.",
+      "examples": [
+        "O romance descreve um ambiente luxurioso.",
+        "A paisagem luxuriosa impressionava pela abundância de formas e cores."
+      ],
+      "synonyms": ["exuberante", "opulento", "frondoso"],
+      "antonyms": ["esparso", "seco"]
+    }
+  },
+  "pt-BR-laborar": {
+    "sense1": {
+      "definition": "Trabalhar ou exercer uma atividade; empenhar-se em uma tarefa.",
+      "examples": [
+        "A comissão laborou durante meses na elaboração do relatório.",
+        "Os estivadores laboravam desde o amanhecer."
+      ],
+      "synonyms": ["trabalhar", "operar"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Incorrer em erro ou equívoco (uso formal).",
+      "examples": [
+        "O argumento laborava em evidente contradição.",
+        "O relatório labora em pressupostos falsos."
+      ],
+      "synonyms": ["errar", "equivocar-se"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-ludibrio": {
+    "sense1": {
+      "definition": "Engano ou fraude praticada para iludir alguém.",
+      "examples": [
+        "O contrato escondia um ludíbrio contra os sócios minoritários.",
+        "Descobriram o ludíbrio apenas na auditoria."
+      ],
+      "synonyms": ["fraude", "logro", "embuste"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Zombaria ou escárnio; objeto de zombaria.",
+      "examples": [
+        "Tomou a piedade alheia por ludíbrio.",
+        "Foi posto a ludíbrio diante de toda a corte."
+      ],
+      "synonyms": ["zombaria", "escárnio"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-malabarismo": {
+    "sense1": {
+      "definition": "Habilidade de manter e movimentar objetos no ar.",
+      "examples": [
+        "O malabarismo com maçãs encantou as crianças.",
+        "O artista abriu o espetáculo com um malabarismo impecável."
+      ],
+      "synonyms": ["acrobacia"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Manobra engenhosa para lidar com situações difíceis.",
+      "examples": [
+        "Conciliar os dois empregos exigia um malabarismo de horários.",
+        "O malabarismo financeiro do clube não durou muito."
+      ],
+      "synonyms": ["manobra", "proeza"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-malicia": {
+    "sense1": {
+      "definition": "Inclinação para agir com intenção de prejudicar ou enganar.",
+      "examples": [
+        "Agiu sem malícia, apenas por descuido.",
+        "Não havia malícia em sua brincadeira."
+      ],
+      "synonyms": ["má-fé", "malevolência"],
+      "antonyms": ["ingenuidade", "boa-fé"]
+    },
+    "sense2": {
+      "definition": "Esperteza ou interpretação insinuante.",
+      "examples": [
+        "Ele percebeu a malícia escondida na pergunta.",
+        "A piada era carregada de malícia."
+      ],
+      "synonyms": ["astúcia", "insinuação"],
+      "antonyms": ["ingenuidade"]
+    }
+  },
+  "pt-BR-matiz": {
+    "sense1": {
+      "definition": "Variação sutil de cor.",
+      "examples": [
+        "O tecido exibia matizes azuis entre o claro e o escuro.",
+        "O pintor alcançou um matiz difícil de reproduzir."
+      ],
+      "synonyms": ["tonalidade"],
+      "antonyms": ["uniformidade"]
+    },
+    "sense2": {
+      "definition": "Nuance ou diferença delicada de significado.",
+      "examples": [
+        "O texto apresenta matizes de opinião que merecem atenção.",
+        "Cada resposta trazia um matiz diferente da anterior."
+      ],
+      "synonyms": ["nuance", "gradação"],
+      "antonyms": ["uniformidade"]
+    }
+  },
+  "pt-BR-mesquinho": {
+    "sense1": {
+      "definition": "Que demonstra avareza ou falta de generosidade.",
+      "examples": [
+        "Foi mesquinho negar ajuda diante de uma necessidade tão simples.",
+        "O anfitrião mesquinho serviu porções mínimas aos convidados."
+      ],
+      "synonyms": ["avarento", "sovina", "pão-duro"],
+      "antonyms": ["generoso", "magnânimo"]
+    },
+    "sense2": {
+      "definition": "Insignificante ou de pouca importância.",
+      "examples": [
+        "Recebeu uma mesquinha pensão ao aposentar-se.",
+        "Somente uma mesquinha soma sobrou do patrimônio."
+      ],
+      "synonyms": ["insignificante", "ínfimo", "mínimo"],
+      "antonyms": ["considerável", "expressivo"]
+    }
+  },
+  "pt-BR-meandro": {
+    "sense1": {
+      "definition": "Curva sinuosa de um rio ou caminho.",
+      "examples": [
+        "Os meandros do rio serpenteavam pela planície.",
+        "A trilha se perdia nos meandros da mata."
+      ],
+      "synonyms": ["sinuosidade", "curva"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Percurso cheio de desvios ou complicações (sentido figurado).",
+      "examples": [
+        "O relatório segue os meandros de uma negociação intricada.",
+        "Perdemos-nos nos meandros da burocracia."
+      ],
+      "synonyms": ["labirinto"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-nausea": {
+    "sense1": {
+      "definition": "Sensação de enjoo ou vontade de vomitar.",
+      "examples": [
+        "A fumaça provocou náusea nos passageiros.",
+        "O cheiro do produto químico causou náusea a todos."
+      ],
+      "synonyms": ["enjoo", "ânsia"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Repugnância intensa (sentido figurado).",
+      "examples": [
+        "A cena do espetáculo provocou náusea em parte do público.",
+        "A traição inspirou-lhe náusea profunda."
+      ],
+      "synonyms": ["repulsa", "aversão"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-novico": {
+    "sense1": {
+      "definition": "Pessoa que está no período inicial de formação em uma ordem religiosa.",
+      "examples": [
+        "O noviço tomou as refeições em silêncio no refeitório.",
+        "O mestre orientava o noviço nas regras da ordem."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Principiante em qualquer atividade.",
+      "examples": [
+        "Na redação, ainda era um noviço entre os veteranos.",
+        "O noviço da carpintaria errava até nos cortes simples."
+      ],
+      "synonyms": ["iniciante", "novato", "aprendiz"],
+      "antonyms": ["veterano", "experimentado"]
+    }
+  },
+  "pt-BR-obtuso": {
+    "sense1": {
+      "definition": "Que tem ângulo maior que 90 e menor que 180 graus.",
+      "examples": [
+        "O estudante identificou corretamente o triângulo obtuso.",
+        "O goniômetro mediu o ângulo obtuso do telhado."
+      ],
+      "synonyms": [],
+      "antonyms": ["agudo"]
+    },
+    "sense2": {
+      "definition": "Pouco perspicaz ou difícil de compreender.",
+      "examples": [
+        "A direção foi obtusa diante das queixas evidentes.",
+        "A alusão obtusa do texto escapou a quase todos."
+      ],
+      "synonyms": ["embotado", "lerdo", "insensível"],
+      "antonyms": ["agudo", "perspicaz"]
+    }
+  }
+}

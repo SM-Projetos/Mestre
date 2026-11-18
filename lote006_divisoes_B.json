@@ -1,0 +1,411 @@
+{
+  "pt-BR-ocaso": {
+    "sense1": {
+      "definition": "Desaparecimento de um astro abaixo do horizonte; pôr do sol.",
+      "examples": [
+        "O ocaso do sol coloriu o horizonte.",
+        "O fotógrafo esperou o ocaso para captar a silhueta da ilha."
+      ],
+      "synonyms": ["poente", "pôr do sol"],
+      "antonyms": ["nascente", "aurora"]
+    },
+    "sense2": {
+      "definition": "Declínio ou fim de algo (sentido figurado).",
+      "examples": [
+        "O tratado marcou o ocaso do império colonial.",
+        "A crise anunciava o ocaso daquela indústria."
+      ],
+      "synonyms": ["declínio", "decadência", "fim"],
+      "antonyms": ["auge", "ascensão"]
+    }
+  },
+  "pt-BR-palatavel": {
+    "sense1": {
+      "definition": "Que tem sabor agradável.",
+      "examples": [
+        "O caldo ficou palatável depois do ajuste de sal.",
+        "O prato era palatável, sem deslumbrar."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Que pode ser aceito ou compreendido sem grande resistência.",
+      "examples": [
+        "A proposta tornou-se mais palatável depois das mudanças.",
+        "O acordo tornou-se palatável para ambas as partes."
+      ],
+      "synonyms": ["aceitável"],
+      "antonyms": ["inaceitável"]
+    }
+  },
+  "pt-BR-pleito": {
+    "sense1": {
+      "definition": "Disputa ou controvérsia entre partes.",
+      "examples": [
+        "A herança virou pleito entre os irmãos.",
+        "O pleito arrastou-se por anos nos tribunais."
+      ],
+      "synonyms": ["contenda", "disputa", "litígio"],
+      "antonyms": ["acordo"]
+    },
+    "sense2": {
+      "definition": "Eleição ou processo de escolha por votação.",
+      "examples": [
+        "O pleito municipal registrou comparecimento recorde.",
+        "Os candidatos intensificaram a campanha às vésperas do pleito."
+      ],
+      "synonyms": ["eleição", "votação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-quadrilha": {
+    "sense1": {
+      "definition": "Grupo organizado para cometer crimes.",
+      "examples": [
+        "A quadrilha desviava cargas de caminhões na rodovia.",
+        "A polícia desmantelou a quadrilha em operação conjunta."
+      ],
+      "synonyms": ["bando", "gangue"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Dança coletiva tradicional de festas juninas.",
+      "examples": [
+        "A quadrilha junina ensaiou a apresentação durante semanas.",
+        "A quadrilha da escola abriu a festa de São João."
+      ],
+      "synonyms": ["dança"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-queixada": {
+    "sense1": {
+      "definition": "Mandíbula ou parte lateral do rosto.",
+      "examples": [
+        "A queixada do animal é forte e robusta.",
+        "O golpe acertou a queixada do boxeador."
+      ],
+      "synonyms": ["mandíbula"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Mamífero selvagem da família dos porcos-do-mato.",
+      "examples": [
+        "A queixada correu pela estrada ao amanhecer.",
+        "Caçadores avistaram um bando de queixadas na reserva."
+      ],
+      "synonyms": ["porco-do-mato"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-quimera": {
+    "sense1": {
+      "definition": "Ser fabuloso da mitologia descrito como combinação de partes de diferentes animais.",
+      "examples": [
+        "Nas gravuras, a quimera aparece com cabeça de leão e cauda de serpente.",
+        "O friso do templo reproduz a quimera do mito."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Fantasia ou projeto irrealizável.",
+      "examples": [
+        "A promessa de riqueza instantânea revelou-se uma quimera.",
+        "Perseguir esse título era quimera para um time tão pequeno."
+      ],
+      "synonyms": ["ilusão", "fantasia", "devaneio"],
+      "antonyms": ["realidade"]
+    }
+  },
+  "pt-BR-quilate": {
+    "sense1": {
+      "definition": "Unidade usada para expressar a pureza de metais preciosos, especialmente do ouro.",
+      "examples": [
+        "O anel era de ouro de 18 quilates.",
+        "A joia certificada indicava 24 quilates de pureza."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Medida de massa de pedras preciosas.",
+      "examples": [
+        "O diamante pesava dois quilates.",
+        "A esmeralda de cinco quilates foi leiloada em Genebra."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-tipografia": {
+    "sense1": {
+      "definition": "Conjunto de técnicas e processos de composição e impressão de textos.",
+      "examples": [
+        "A tipografia com tipos móveis revolucionou a difusão do livro.",
+        "O museu expõe prensas de tipografia do século XIX."
+      ],
+      "synonyms": ["impressão"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Estudo e escolha das formas visuais das letras.",
+      "examples": [
+        "A tipografia do cartaz facilita a leitura mesmo à distância.",
+        "A tipografia do livro usa caixa alta nos títulos."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-transparencia": {
+    "sense1": {
+      "definition": "Qualidade do que permite ver através de si.",
+      "examples": [
+        "O cristal tem transparência quase total.",
+        "A transparência da água do lago revelava os seixos do fundo."
+      ],
+      "synonyms": [],
+      "antonyms": ["opacidade"]
+    },
+    "sense2": {
+      "definition": "Condição de clareza e abertura na divulgação de informações ou na condução de ações.",
+      "examples": [
+        "A transparência na prestação de contas fortaleceu a confiança dos moradores.",
+        "O portal institucional ampliou a transparência dos gastos públicos."
+      ],
+      "synonyms": ["clareza", "franqueza", "abertura"],
+      "antonyms": ["opacidade", "ocultação"]
+    }
+  },
+  "pt-BR-ultrassom": {
+    "sense1": {
+      "definition": "Som cuja frequência está acima do limite normalmente audível pelo ouvido humano.",
+      "examples": [
+        "Os morcegos orientam-se pelo ultrassom que emitem.",
+        "O aparelho limpa as lentes por ultrassom."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Exame de imagem que utiliza ondas ultrassônicas.",
+      "examples": [
+        "O médico solicitou um ultrassom para observar a região abdominal.",
+        "O ultrassom mostrou o desenvolvimento do bebê."
+      ],
+      "synonyms": ["sonografia", "ecografia"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-umbigo": {
+    "sense1": {
+      "definition": "Cicatriz localizada no abdômen, formada após a queda do cordão umbilical.",
+      "examples": [
+        "A criança apontou o umbigo e perguntou como ele se formava.",
+        "O cordão caiu e o umbigo do recém-nascido cicatrizou."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Ponto central ou núcleo de algo (sentido figurado).",
+      "examples": [
+        "A capital concentrava o umbigo da vida cultural.",
+        "O teatro é o umbigo do bairro nos fins de semana."
+      ],
+      "synonyms": ["centro", "núcleo", "eixo"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-uncao": {
+    "sense1": {
+      "definition": "Ato de ungir com óleo ou outra substância.",
+      "examples": [
+        "A unção do couro com óleo evitava o ressecamento.",
+        "A enfermeira fez a unção da pele do paciente com loção."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Em contextos religiosos, rito simbólico de consagração.",
+      "examples": [
+        "A unção foi realizada durante a cerimônia religiosa.",
+        "A unção com óleo sagrado integra os sacramentos da igreja."
+      ],
+      "synonyms": ["consagração"],
+      "antonyms": []
+    },
+    "sense3": {
+      "definition": "Eloquência ou fervor comovente.",
+      "examples": [
+        "O orador falava com a unção dos antigos profetas.",
+        "A preleção tinha uma unção que arrepiava os ouvintes."
+      ],
+      "synonyms": ["eloquência", "fervor"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-vendaval": {
+    "sense1": {
+      "definition": "Vento muito forte, geralmente associado a tempestades.",
+      "examples": [
+        "Um vendaval derrubou árvores durante a madrugada.",
+        "Os toldos cederam sob o vendaval da tarde."
+      ],
+      "synonyms": ["temporal", "ventania"],
+      "antonyms": ["brisa", "calmaria"]
+    },
+    "sense2": {
+      "definition": "Acontecimento intenso e perturbador (sentido figurado).",
+      "examples": [
+        "O escândalo desencadeou um vendaval na imprensa.",
+        "A demissão em massa foi um vendaval para a categoria."
+      ],
+      "synonyms": ["convulsão", "turbulência"],
+      "antonyms": ["calmaria"]
+    }
+  },
+  "pt-BR-vertiginoso": {
+    "sense1": {
+      "definition": "Que provoca ou envolve vertigem.",
+      "examples": [
+        "A subida espiral provocou sensação vertiginosa.",
+        "A altura vertiginosa da torre assustava os visitantes."
+      ],
+      "synonyms": ["vertiginante"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Muito rápido, intenso ou surpreendente (sentido figurado).",
+      "examples": [
+        "A cidade passou por um crescimento vertiginoso em poucos anos.",
+        "O mercado viveu uma alta vertiginosa em questão de dias."
+      ],
+      "synonyms": ["acelerado", "fulminante"],
+      "antonyms": ["lento", "gradual"]
+    }
+  },
+  "pt-BR-xucro": {
+    "sense1": {
+      "definition": "Que não foi domesticado ou amansado.",
+      "examples": [
+        "O cavalo xucro ainda não aceitava a sela.",
+        "O boi xucro recusava-se a entrar no curral."
+      ],
+      "synonyms": ["bravio", "arisco"],
+      "antonyms": ["manso", "dócil"]
+    },
+    "sense2": {
+      "definition": "Pessoa de modos rudes ou pouco sociáveis.",
+      "examples": [
+        "O vaqueiro xucro mal cumprimentava os forasteiros.",
+        "Vindo do interior, parecia xucro diante das regras da cidade."
+      ],
+      "synonyms": ["rústico", "bruto"],
+      "antonyms": ["cortês", "urbano"]
+    }
+  },
+  "pt-BR-zarpar": {
+    "sense1": {
+      "definition": "Partir uma embarcação do lugar em que estava ancorada.",
+      "examples": [
+        "O navio zarpou antes do amanhecer.",
+        "As escunas zarpam do porto ao meio-dia."
+      ],
+      "synonyms": ["desatracar"],
+      "antonyms": ["atracar", "ancorar"]
+    },
+    "sense2": {
+      "definition": "Partir ou ir embora (sentido figurado).",
+      "examples": [
+        "Zarpou do emprego sem dizer uma palavra.",
+        "Com a herança recebida, zarparam para o exterior."
+      ],
+      "synonyms": ["partir", "ir embora"],
+      "antonyms": ["permanecer"]
+    }
+  },
+  "pt-BR-zen": {
+    "sense1": {
+      "definition": "Relativo a uma tradição do budismo que enfatiza a meditação e a experiência direta.",
+      "examples": [
+        "O monge estudou zen em um mosteiro do Japão.",
+        "A caligrafia zen valoriza o traço espontâneo."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Aquilo que transmite serenidade.",
+      "examples": [
+        "O jardim foi planejado para criar um ambiente zen.",
+        "A playlist zen ajudou a sala a relaxar."
+      ],
+      "synonyms": ["sereno", "calmo"],
+      "antonyms": ["agitado", "inquieto"]
+    }
+  },
+  "pt-BR-zoar": {
+    "sense1": {
+      "definition": "Fazer barulho ou algazarra.",
+      "examples": [
+        "Os meninos começaram a zoar no pátio.",
+        "A festa zoou até de madrugada."
+      ],
+      "synonyms": ["fazer algazarra"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Brincar com alguém ou ridicularizá-lo (linguagem informal).",
+      "examples": [
+        "Os torcedores começaram a zoar depois do gol.",
+        "Pararam de zoar o colega quando ele se magoou."
+      ],
+      "synonyms": ["zombar", "caçoar"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-zoeira": {
+    "sense1": {
+      "definition": "Barulho ou confusão provocados por várias pessoas.",
+      "examples": [
+        "A zoeira da arquibancada podia-se ouvir da esquina.",
+        "A zoeira do refeitório incomodava os professores."
+      ],
+      "synonyms": ["algazarra", "bagunça"],
+      "antonyms": ["silêncio"]
+    },
+    "sense2": {
+      "definition": "Brincadeira ou provocação, geralmente em tom informal.",
+      "examples": [
+        "A turma fez zoeira no corredor durante o intervalo.",
+        "A zoeira entre amigos nunca passa do limite."
+      ],
+      "synonyms": ["brincadeira", "zoação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-zurzir": {
+    "sense1": {
+      "definition": "Açoitar ou golpear repetidamente.",
+      "examples": [
+        "O vaqueiro zurzia o animal para conduzi-lo ao curral.",
+        "O rapaz zurzia o jumento teimoso no caminho."
+      ],
+      "synonyms": ["açoitar", "chicotear"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Censurar ou atacar alguém com palavras.",
+      "examples": [
+        "O crítico passou a zurzir as decisões da diretoria.",
+        "O articulista zurziu a oposição em tom contundente."
+      ],
+      "synonyms": ["fustigar", "censurar", "vapulear"],
+      "antonyms": []
+    }
+  }
+}
