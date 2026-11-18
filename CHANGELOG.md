@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 024: etimologias fundadas, 10ª leva)
+- Preenchida a etimologia de mais **25 verbetes** (301 → **326** com etimologia documentada): `silogismo` (sýn + lógos), `semiótica` (sēmeîon), `segregar` (se- + grex), `unânime` (unus + animus), `universal` (universus), `zodíaco` (zōidiakós), `zoologia` (zôion + lógos), `tabagismo`, entre outras derivações gregas e latinas de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-024.md`.
+
 ### Modificado — acervo pt-BR (lote 023: etimologias fundadas, 9ª leva)
 - Preenchida a etimologia de mais **25 verbetes** (276 → **301** com etimologia documentada): `pandemônio` (cunhado por Milton em 1667: pan- + daímon), `palimpsesto` (pálin + psáein), `pária` (tâmil paraiyar), `pantomima`, `patente`, `patético`, `quórum`, `querela`, `redimir`, `reificar`, entre outras derivações gregas e latinas de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
