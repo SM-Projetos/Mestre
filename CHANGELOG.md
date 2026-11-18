@@ -6,6 +6,13 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 003: revisão de acepções)
+- Enriquecidos 10 verbetes com apenas uma acepção, acrescentando uma **segunda acepção** original a cada um, redigida conforme as regras editoriais do projeto (definição clara, 2 exemplos naturais, sinônimos e antônimos por acepção).
+- Verbetes revisados: `lacuna` (L), `acalentar` (A), `aclimatar` (A), `adágio` (A), `aguilhão` (A), `alicerce` (A), `balbuciar` (B), `baldio` (B), `baluarte` (B), `cátedra` (C).
+- Acervo mantém **1.403 verbetes, 2 expressões** em `draft`; IDs originais preservados; total de acepções por verbete passa de 1.568 para **1.578**.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco reconstruído) e `cargo test` (42 testes verdes: 37 unitários + 5 de integração).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-003.md`.
+
 ### Adicionado — Identidade visual Gamefic (etapas 1 a 4)
 Aparência portada do Gamefic (branch `Transparencia`), mantendo todas as funcionalidades do dicionário:
 
