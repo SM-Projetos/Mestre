@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 023: etimologias fundadas, 9ª leva)
+- Preenchida a etimologia de mais **25 verbetes** (276 → **301** com etimologia documentada): `pandemônio` (cunhado por Milton em 1667: pan- + daímon), `palimpsesto` (pálin + psáein), `pária` (tâmil paraiyar), `pantomima`, `patente`, `patético`, `quórum`, `querela`, `redimir`, `reificar`, entre outras derivações gregas e latinas de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-023.md`.
+
 ### Modificado — acervo pt-BR (lote 022: etimologias fundadas, 8ª leva)
 - Preenchida a etimologia de mais **24 verbetes** (252 → **276** com etimologia documentada): `oxímoro` (oxýs + mōrós), `onírico`, `onipresente`, `onipotência` (omnis + potens), `necrópole` (nekrópolis), `neologismo`, `nepotismo` (nepos), `nicho` (nidus), `naturalidade`, `ovacionar` (ovare), `ofício` (officium), `ofuscar` (offuscare), `odorífero`, `oleaginoso`, `oligarca`, `ocaso`, `ociosidade`, `obediência`, `obediente`, `nocividade`, `navegabilidade`, `náutico`, `nervura`.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
