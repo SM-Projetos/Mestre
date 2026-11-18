@@ -1,0 +1,76 @@
+{
+  "palavra_do_dia_elegivel": [
+    "abrigar", "abstração", "abstrato", "acalentar", "acendrado", "acerbo", "acicate", "acídia", "aclimatar", "acólito", "adágio", "adusto", "aguilhão", "alento", "alicerce", "amálgama", "anátema", "antítese", "apócrifo",
+    "báculo", "balbuciar", "baldio", "baliza", "baluarte", "beldade", "beligerante", "benigno", "bitola", "brando", "bravio", "bruma", "brio",
+    "cabalístico", "caduco", "candente", "candor", "cataclismo", "catarse", "caudal", "cizânia", "crisol", "caligrafia",
+    "dedução", "defenestração", "defenestrar", "defesa", "definição", "delicadeza", "deliquescente", "democracia", "dependência", "depreciação", "desabrochar", "deslumbrar", "dissipar", "dissonância",
+    "edificar", "eclosão", "efervescência", "eflúvio", "elidir", "enigma", "ermo", "escandir", "escrutínio", "essência", "estigma", "estoico", "evocação", "exaltar", "exaurir", "expedição", "evidência",
+    "fábula", "faceta", "falência", "fardo", "fatalidade", "fátuo", "feição", "feitio", "fenda", "fenecer", "ferir", "ficção", "fidelidade", "filigrana", "fissura", "flagelo", "flanco", "florescer", "fluidez", "fluir", "forjar", "formalidade", "frequência", "fulgor", "fundamento", "furor", "fustigar",
+    "gama", "gambiarra", "garimpar", "garimpo", "garra", "gárrulo", "gastronomia", "gelidez", "geminação", "genealogia", "generalidade", "genérico", "genialidade", "geografia", "geologia", "geometria", "gerência", "germe", "germinação", "germinar", "gestão", "gestual", "gibão", "gíria", "glacial", "gleba", "glifo", "glória", "glosa", "glutão", "governança", "gradação", "grafia", "grafismo",
+    "hagiografia", "harmonia", "haste", "herança", "herdar", "herdeiro", "heresia", "herético", "hermético", "herói", "heurística", "hiato", "híbrido", "histriônico", "holofote", "homizio", "homônimo", "hostil", "hostilidade", "humanidade", "humanizar", "humor",
+    "ideal", "idealismo", "idealizar", "identidade", "identificar", "identificação", "idolatria", "ignorância", "ignorar", "igualdade", "ilícito", "ilusão", "ilustrar", "ilustração", "imagem", "imaginar", "imaturo", "imediato", "imersão", "imergir", "imobilizar", "imortal",
+    "jogada", "jogador", "jogar", "jogo", "janela", "jejum", "jeito", "jornada", "jornal", "judiciário", "juiz", "juízo", "julgar", "julgamento", "júnior", "jurar", "justiça", "justificar", "justo", "juventude", "jogral", "kamikaze",
+    "laborioso", "lacuna", "lapidar", "lavra", "letargia", "limiar", "litígio", "ludíbrio", "luxurioso", "laborar",
+    "malabarismo", "malícia", "manancial", "matiz", "mesquinho", "metamorfose", "meandro",
+    "náusea", "naufrágio", "noviço",
+    "obtuso", "ocaso", "olfato",
+    "palatável", "palato", "paradigma", "paralelo", "patrimônio", "pleito",
+    "quadrilha", "queixada", "quimera", "quilate",
+    "sanção", "segregar",
+    "tangível", "tempestade", "testamento", "tipografia", "transparência", "trágico",
+    "ultrassom", "umbigo", "unção",
+    "vendaval", "vertiginoso",
+    "xucro",
+    "zarpar", "zen", "zoar", "zoeira", "zurzir", "zebra"
+  ],
+  "pouco_conhecida": [
+    "abscôndito", "absconso", "apedeuta", "apedeutismo", "aporia", "asseidade", "astenia", "acinte", "adrede", "alhures", "anfractuoso", "abúlico",
+    "balbúrdia", "basbaque", "batráquio", "benfazejo", "bestunto", "bilro", "blandícia", "boçal", "bulício", "beócio", "bisonho", "bramir",
+    "canícula", "caterva", "cediço", "circunspecto", "concupiscência", "contumélia", "coruscante", "cavilação", "cominação", "comiserar", "candura", "cabedal",
+    "deiscência", "desopilar", "dessorar",
+    "entreato", "escarcéu", "esgar", "egrégio", "exordial",
+    "feraz", "fementido", "filáucia", "fímbria", "fúlgido",
+    "galhardia", "garbo", "garrir", "grangear", "garrulice",
+    "hebetude", "hircino", "hodierno", "húbris", "hialino", "hastio", "hégira",
+    "ilação", "imbróglio",
+    "jaez", "jucundo",
+    "lóbrego", "lúmen", "lupanar", "ledo", "lindeiro", "languidez", "lídimo", "lúmpen", "lúteo",
+    "melífluo", "mendaz", "matreiro", "munificência", "modorrento", "malogro",
+    "nimiedade", "néscio", "níveo", "numinoso", "nacarado", "nababesco", "nauseabundo", "nupérrimo",
+    "obnóxio", "obtemperar", "oclocracia",
+    "palinódia", "palustre", "paroxismo", "pérfido",
+    "quidam", "quiescente", "quinhão", "quietação",
+    "recôndito", "refulgente", "renitente", "rubicundo", "reificar",
+    "sibilo", "sôfrego", "sorumbático", "sobranceiro", "sisudo",
+    "tergiversação", "tergiversar", "taciturno",
+    "ulterioridade", "umbroso", "unguento",
+    "veleidade", "velhacaria", "verborragia", "vetusto", "vaticinar", "velhaco",
+    "zagaia", "zinabre", "zoolatria"
+  ],
+  "vocabulário_especializado": [
+    "abscisão", "bioma", "catálise", "catártico", "comorbidade", "decúbito", "desinência", "entropia", "fleumático",
+    "heliófilo", "hialino", "kimberlito",
+    "lúmen",
+    "nefrologia", "nefrologista", "neonatal", "neonatologia", "neoplasia",
+    "oxímoro", "paralelepípedo", "paralelogramo", "quadrante", "quadrilátero", "quadrúpede", "quelônio", "quark", "quasar", "quântico", "quietação",
+    "radioatividade", "radioativo", "radiografia", "radiológico", "radiologia", "radiografar",
+    "sarcopenia", "semântica", "semântico", "semiótica", "semiótico", "silogismo",
+    "tectônico", "telúrico", "teratologia", "tetraedro", "tétano", "toxina", "toxicidade",
+    "ulceração", "ungulado",
+    "watt", "watt-hora", "watt-segundo", "wattímetro",
+    "xenólito", "xenotransplante", "xerocópia", "xerofilia", "xerografia", "xerófilo", "xerófito", "xerostomia", "xilema", "xilofone", "xilografia", "xilogravura",
+    "zigoto", "zootecnia", "zootécnico", "lupanar", "xenógeno"
+  ],
+  "curiosa": [
+    "oxímoro", "palíndromo", "quiproquó", "galimatias", "kamikaze", "kitsch", "zigue-zague", "xifópago", "quimera", "odisseia", "batráquio", "kafkiano", "serendipidade"
+  ],
+  "etimologia_interessante": [
+    "abstração", "balbuciar", "benigno", "bissexto", "calúnia", "carisma", "cátedra", "catarse", "kaiser", "kamikaze", "karaokê"
+  ],
+  "regionalismo": [
+    "gambiarra", "xodó", "xaxado", "xaxim", "zabumba", "xote", "guapo", "janota", "maroto", "pândego", "bestunto", "cafua", "zonzo", "zarolho", "xilindró", "quermesse", "jabuticaba"
+  ],
+  "arcaísmo": [
+    "alvíssaras", "benquisto", "debalde", "galhardia", "garrir", "guisa", "jaez", "jogral", "jucundo", "ledo", "lindeiro", "lupanar", "malquerença", "vetusto", "bramir", "candura"
+  ]
+}
