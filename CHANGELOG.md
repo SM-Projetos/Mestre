@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 011: segundas e terceiras acepções)
+- Enriquecidos **18 verbetes** com **20 acepções** (1.717 → **1.737** no acervo): acepções atestadas em verbetes com uma só acepção (`carência` previdenciária, `ensejo` náutico, `escrúpulo` farmacêutico, `xeque` como título árabe, `xícara` como medida culinária, `metrópole` colonial) e divisão de acepções amassadas (`patente`: adjetivo × documento de invenção × posto militar; `sancionar`: aprovar lei × punir; `terminal` e `uniforme`). Exemplos-placeholder de `refratário` corrigidos.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-011.md`.
+
 ### Modificado — acervo pt-BR (lote 010: ampliação de tags de descoberta)
 - Segunda rodada de marcações `discovery`: **167 verbetes** a mais (646 de 1.403, 46% do acervo, antes 479/34%) — 126 pouco conhecidas, 21 de vocabulário especializado, 17 elegíveis a palavra do dia, 5 com etimologia interessante, 4 curiosas e 3 arcaísmos. Mesmos critérios editoriais do lote 008; palavras comuns permanecem sem tag por propósito.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).

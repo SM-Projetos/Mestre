@@ -1,0 +1,272 @@
+{
+  "pt-BR-calafrio": {
+    "sense1": {
+      "definition": "Sensação súbita de frio acompanhada de tremor.",
+      "examples": [
+        "Um calafrio percorreu seu corpo quando a brisa gelada entrou.",
+        "A febre alta veio acompanhada de calafrios."
+      ],
+      "synonyms": ["tremor"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Reação de arrepiamento provocada por medo, emoção forte ou repulsa.",
+      "examples": [
+        "A notícia do assalto me deu calafrios.",
+        "A cena final do filme provocou calafrios na plateia."
+      ],
+      "synonyms": ["arrepiamento"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-carencia": {
+    "sense2": {
+      "definition": "Prazo inicial, previsto em contrato ou em lei, durante o qual não se tem ainda direito a determinado benefício ou cobertura.",
+      "examples": [
+        "O plano de saúde tem carência de 180 dias para cirurgias.",
+        "Ainda está no período de carência do seguro."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-ensejo": {
+    "sense2": {
+      "definition": "Porção de mar resguardada do vento, que serve de abrigo a embarcações; pequena baía.",
+      "examples": [
+        "As embarcações se abrigaram no ensejo durante a tempestade.",
+        "A vila pescadora cresceu junto ao ensejo."
+      ],
+      "synonyms": ["ancoradouro", "baía"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-escrupulo": {
+    "sense2": {
+      "definition": "Antiga unidade de massa usada em farmácia, equivalente a cerca de 1,296 grama.",
+      "examples": [
+        "A antiga farmacopeia indicava dois escrúpolos da substância.",
+        "O boticário pesava os componentes por escrúpolos."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-exilio": {
+    "sense2": {
+      "definition": "Lugar ou país onde vive quem foi exilado.",
+      "examples": [
+        "Passou os últimos anos do exílio em Lisboa.",
+        "Morreu no exílio, longe da terra natal."
+      ],
+      "synonyms": ["desterro"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-iconoclasta": {
+    "sense2": {
+      "definition": "Partidário da destruição de imagens e símbolos religiosos; membro do movimento iconoclasta.",
+      "examples": [
+        "Os iconoclastas bizantinos destruíram imagens sagradas nos séculos VIII e IX.",
+        "O imperador iconoclasta mandou remover os ícones das igrejas."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-jurisdicao": {
+    "sense2": {
+      "definition": "Território ou âmbito sobre o qual se exerce uma autoridade ou competência.",
+      "examples": [
+        "A região está fora da jurisdição daquele tribunal.",
+        "A escola atende alunos de toda a sua jurisdição."
+      ],
+      "synonyms": ["competência", "âmbito"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-lisonja": {
+    "sense2": {
+      "definition": "Aquilo que dá prazer, satisfação ou honra a alguém.",
+      "examples": [
+        "O convite foi uma lisonja para o professor.",
+        "Ver o trabalho reconhecido é uma lisonja."
+      ],
+      "synonyms": ["honraria", "satisfação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-malicioso": {
+    "sense2": {
+      "definition": "Que contém insinuação obscena ou sugestiva.",
+      "examples": [
+        "A piada tinha tom malicioso e constrangeu a plateia.",
+        "Releu a mensagem e notou o duplo sentido malicioso."
+      ],
+      "synonyms": ["obsceno", "sugestivo"],
+      "antonyms": ["inocente"]
+    }
+  },
+  "pt-BR-metropole": {
+    "sense2": {
+      "definition": "Na relação colonial, país ou cidade dominante em relação às suas colônias.",
+      "examples": [
+        "Portugal era a metrópole do Brasil colônia.",
+        "As colônias forneciam matéria-prima à metrópole."
+      ],
+      "synonyms": [],
+      "antonyms": ["colônia"]
+    }
+  },
+  "pt-BR-patente": {
+    "part_of_speech": ["adjetivo", "substantivo feminino"],
+    "sense1": {
+      "definition": "Evidente, manifesto, que não se pode negar.",
+      "examples": [
+        "A melhora do paciente era patente.",
+        "Ficou patente o interesse dos moradores."
+      ],
+      "synonyms": ["evidente", "manifesto"],
+      "antonyms": ["disfarçado"]
+    },
+    "sense2": {
+      "definition": "Documento que concede a alguém o direito exclusivo de explorar uma invenção durante um período determinado.",
+      "examples": [
+        "A empresa registrou a patente do dispositivo.",
+        "A patente vence depois de vinte anos."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense3": {
+      "definition": "Grau ou posto na hierarquia militar ou policial.",
+      "examples": [
+        "Alcançou a patente de coronel após trinta anos de serviço.",
+        "As insígnias indicavam a patente do oficial."
+      ],
+      "synonyms": ["posto", "grau"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-refratario": {
+    "sense1": {
+      "examples": [
+        "O comitê permaneceu refratário às propostas de mudança.",
+        "A bactéria mostrou-se refratária ao antibiótico."
+      ]
+    },
+    "sense2": {
+      "definition": "Que resiste a altas temperaturas ou a ações químicas; diz-se de material com essa propriedade.",
+      "examples": [
+        "O forno é forrado de tijolos refratários.",
+        "A indústria produz crucíbulos de material refratário."
+      ],
+      "synonyms": ["resistente"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-sancionar": {
+    "sense1": {
+      "definition": "Aprovar formalmente uma lei, um projeto ou uma medida.",
+      "examples": [
+        "O presidente sancionou a nova lei do transporte.",
+        "O decreto foi sancionado após a aprovação no legislativo."
+      ],
+      "synonyms": ["ratificar", "homologar"],
+      "antonyms": ["vetar"]
+    },
+    "sense2": {
+      "definition": "Aplicar sanção ou punição a quem descumpre uma norma.",
+      "examples": [
+        "O regulamento sanciona quem não cumprir o prazo.",
+        "A federação sancionou o clube por irregularidades."
+      ],
+      "synonyms": ["punir", "penalizar"],
+      "antonyms": ["premiar"]
+    }
+  },
+  "pt-BR-terminal": {
+    "part_of_speech": ["adjetivo", "substantivo masculino"],
+    "sense1": {
+      "definition": "Que está no fim ou constitui a etapa final de algo.",
+      "examples": [
+        "A estação terminal da linha fica no centro.",
+        "A doença estava em fase terminal."
+      ],
+      "synonyms": ["final"],
+      "antonyms": ["inicial"]
+    },
+    "sense2": {
+      "definition": "Estação ou ponto final de linha de transporte de passageiros ou cargas.",
+      "examples": [
+        "O ônibus parte do terminal rodoviário às seis horas.",
+        "O terminal de contêineres operava a plena carga."
+      ],
+      "synonyms": ["estação"],
+      "antonyms": []
+    },
+    "sense3": {
+      "definition": "Equipamento que dá acesso a um sistema, serviço ou rede.",
+      "examples": [
+        "Os passageiros usam o terminal de autoatendimento no aeroporto.",
+        "O banco instalou um novo terminal no balcão."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-transacao": {
+    "sense2": {
+      "definition": "Acordo em que cada parte faz concessões para encerrar uma disputa ou divergência.",
+      "examples": [
+        "A briga terminou em transação entre as famílias.",
+        "O acordo foi fruto de transação entre as partes."
+      ],
+      "synonyms": ["acordo", "concessão"],
+      "antonyms": ["rompimento"]
+    }
+  },
+  "pt-BR-uniforme": {
+    "part_of_speech": ["adjetivo", "substantivo masculino"],
+    "sense1": {
+      "definition": "Que apresenta a mesma forma, padrão ou característica em toda a sua extensão.",
+      "examples": [
+        "A tinta ficou com aspecto uniforme na parede.",
+        "O ritmo do trecho é uniforme do começo ao fim."
+      ],
+      "synonyms": ["homogêneo", "constante"],
+      "antonyms": ["variável"]
+    },
+    "sense2": {
+      "definition": "Vestimenta padronizada usada pelos integrantes de uma instituição, empresa ou equipe.",
+      "examples": [
+        "Os estudantes chegaram à escola usando o uniforme.",
+        "O uniforme da equipe é azul-marinho."
+      ],
+      "synonyms": ["farda"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-xeque": {
+    "sense2": {
+      "definition": "Título de dignidade religiosa ou política entre povos árabes e muçulmanos.",
+      "examples": [
+        "O xeque financiou a construção do hospital.",
+        "O xeque da tribo reuniu os chefes de família."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-xicara": {
+    "sense2": {
+      "definition": "Quantidade que cabe em uma xícara, usada como medida caseira, especialmente em receitas.",
+      "examples": [
+        "A receita pede meia xícara de açúcar.",
+        "Adicione uma xícara de farinha à massa."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  }
+}
