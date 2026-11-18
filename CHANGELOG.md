@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 018: etimologias fundadas, 4ª leva)
+- Preenchida a etimologia de mais **25 verbetes** (152 → **177** com etimologia documentada): `fortuito` (fors, fortis, "sorte"), `frugalidade`, `fúnebre`, `mansidão`, `negligente`, `veredicto`, `vetusto`, entre outras derivações gregas e latinas de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-018.md`.
+
 ### Modificado — acervo pt-BR (lote 017: conformidade com as novas regras editoriais)
 - **EDITORIAL_GUIDE.md**: três camadas de apresentação explicitadas (autoria em texto × JSONL × exibição no app); ausência de informação representada por marcador no texto, por omissão no JSONL e por seção oculta no app; nota identificando `Observações`/`Categoria` como campos de autoria inexistentes no esquema (classificação real em `tags`/`discovery`); nova subseção §2.4 (contrato de exibição: sem rótulos, divisão silábica sob o lema, tônica destacada, seções vazias ocultas, busca por forma normalizada × exibição pela forma acentuada).
 - **90 verbetes** corrigidos: exemplos-placeholder da acepção 1 ("O uso de 'X' ficou claro no contexto apresentado.") substituídos por **180 frases originais**. Zero placeholders restantes no acervo.
