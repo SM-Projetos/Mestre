@@ -20,7 +20,13 @@ A prioridade é, nesta ordem: correção linguística, precisão dos significado
 
 ## 2. Modelo obrigatório de apresentação
 
-**Todos os verbetes devem seguir exatamente o modelo abaixo**, mantendo os mesmos rótulos, a mesma ordem e a mesma organização visual. Não criar, renomear, abreviar, reordenar ou remover campos por iniciativa própria.
+A apresentação de um verbete tem **três camadas distintas**, que não devem ser confundidas:
+
+1. **Autoria em texto** — o modelo abaixo, usado pelo editor ao criar e revisar. Mantém os rótulos, a ordem e a organização visual definidos aqui; não criar, renomear, abreviar, reordenar ou remover campos desse modelo por iniciativa própria.
+2. **Armazenamento (JSONL + SQLite)** — conforme o esquema real do projeto (§8), não conforme este exemplo.
+3. **Exibição no aplicativo** — conforme o contrato do §2.4, **sem** os rótulos de autoria.
+
+**Todos os verbetes devem seguir exatamente o modelo abaixo** em sua forma de autoria. O modelo de autoria é um padrão de trabalho, não um espelho literal da tela do app nem do JSONL:
 
 **Palavra:** [palavra de entrada]
 
@@ -44,17 +50,19 @@ A prioridade é, nesta ordem: correção linguística, precisão dos significado
 
 **Categoria:** [área de conhecimento ou classificação temática]
 
+**Nota:** os campos **Observações** e **Categoria** fazem parte do modelo de autoria, mas não existem como campos no esquema JSONL atual (o acervo usa `tags` e `discovery` para classificação, e a etimologia/observações têm representação própria). No JSONL, omitir quando não houver conteúdo; no texto de autoria, usar os marcadores do §2.1; na tela do app, as seções correspondentes só aparecem quando há conteúdo real (§2.4).
+
 ### 2.1. Campos sem informação aplicável ou confirmada
 
-A estrutura deve permanecer padronizada, mas não se deve inventar conteúdo para preencher campos.
+A ausência de uma informação nunca justifica invenção. A forma de representar a ausência **depende do contexto**:
 
-- Se o campo não se aplicar à palavra, usar **“Não se aplica.”**
-- Se a informação não puder ser confirmada com segurança ou não estiver disponível, usar **“Não disponível.”**
-- Para sinônimos ou antônimos, se não houver equivalentes adequados, usar **“Não possui sinônimos exatos.”** ou **“Não possui antônimos.”**, conforme o caso.
-- Não confundir ausência de informação com inexistência do fenômeno.
-- Se uma informação for incerta, não apresentá-la como fato.
+- **Texto de autoria** (o modelo acima): se o campo não se aplicar à palavra, usar **“Não se aplica.”**; se a informação não puder ser confirmada com segurança, usar **“Não disponível.”**; para sinônimos ou antônimos inexistentes, usar **“Não possui sinônimos exatos.”** ou **“Não possui antônimos.”**
+- **JSONL**: nunca incluir marcadores como valores. Representar a ausência conforme o contrato de dados já adotado — campo omitido, `null`, string vazia ou lista vazia, exatamente como o esquema real define (ver §8). Na dúvida, inspecionar um registro existente antes de gravar.
+- **Exibição no app**: ocultar a seção sem conteúdo (§2.4); não exibir nem “—” nem repetição literal do marcador de autoria.
 
-No JSONL, manter a estrutura de campos definida pelo esquema de dados do projeto. Representar ausências conforme o contrato de dados já adotado pelo projeto; não introduzir valores ou formatos novos sem verificar primeiro o esquema, o construtor e os validadores.
+Não confundir ausência de informação com inexistência do fenômeno; e quando a informação for incerta, não apresentá-la como fato.
+
+Não introduzir valores ou formatos novos sem verificar primeiro o esquema, o construtor e os validadores.
 
 ### 2.2. Múltiplas acepções
 
@@ -67,6 +75,44 @@ Quando a palavra tiver mais de um significado relevante, manter um único verbet
 Não misturar sentidos diferentes em uma definição única. Ordenar as acepções de maneira lógica, começando normalmente pelo sentido mais comum ou central. Distinguir, quando pertinente, usos literais, figurados, técnicos, regionais e especializados.
 
 Os exemplos devem demonstrar os sentidos apresentados. Incluir exemplos adicionais quando necessário para representar adequadamente as acepções; não limitar artificialmente a dois exemplos quando isso prejudicar a compreensão.
+
+### 2.3. Suficiência editorial: a régua de “pronto”, não a de “perfeito”
+
+O Mestre não exige verbetes perfeitos; exige verbetes **bons o suficiente** e corretos. O verbete está pronto quando responde às dúvidas reais de quem consulta, não quando atinge um ideal abstrato de completude.
+
+Dúvidas reais do leitor (e o que o verbete precisa entregar para respondê-las):
+
+1. **“O que é?”** — definição curta, direta e precisa, sem circularidade.
+2. **“Como se usa?”** — ao menos 2 exemplos naturais por acepção.
+3. **“Com o que posso confundir isto?”** — sinônimos/antônimos reais (ou a afirmação honesta de que não há), classe gramatical, e acepção vizinha separada quando existir.
+
+Regras de suficiência:
+
+- Correção linguística e clareza valem mais que completude: um verbete de 1 acepção correto e claro é melhor que 3 acepções forçadas.
+- Omitir informação não confirmada é **regra**, não lacuna: campo sem conteúdo seguro simplesmente não aparece (etimologia incerta, pronúncia sem referência, sinônimo sem equivalência real).
+- Sinônimo ou antônimo só entra quando há equivalência justificável; na dúvida, lista vazia.
+- Nenhum campo é preenchido “porque existe”; cada campo existe porque ajuda o leitor.
+- Não buscar perfeição nem adiar entrega por detalhes de baixo impacto: verificação integrada do §6 é o critério de entrega, não a ausência absoluta de melhorias possíveis.
+- Teste prático: se 8 de cada 10 leitores que consultarem saem satisfeitos e sem dúvida residual, o verbete entregou o que precisava — está pronto.
+- Etimologia entra apenas com fundamento confiável (ver §3); onde não há, o verbete é igualmente válido sem ela.
+- Status honesto: verbetes em produção editorial ficam como `draft` até a revisão integrada confirmar `reviewed`; não é obrigatório que `draft` seja completo, é obrigatório que seja correto.
+
+### 2.4. Contrato de exibição no aplicativo (renderização, não armazenamento)
+
+Este contrato rege como o app apresenta o verbete na tela. O armazenamento permanece conforme o §8 (JSONL + esquema). A interface **não** reproduz os rótulos do modelo de autoria: ela renderiza os campos indexados, um por linha, por contexto.
+
+Regras de exibição:
+
+- **Sem rótulos** nos cabeçalhos: a palavra de entrada aparece como lema, na grafia oficial, sem o prefixo “Palavra:”.
+- **Linha da divisão silábica** imediatamente abaixo do lema, apenas com a palavra dividida por hífen (`syllables` unidos por hífen), sem o rótulo “Divisão silábica:”. A **sílaba tônica** é destacada visualmente nessa mesma linha (negrito ou cor de destaque).
+- **Classe gramatical** em linha própria, logo abaixo da divisão silábica, sem rótulo (“substantivo masculino”, não “Classe gramatical: substantivo masculino”).
+- **Acepções numeradas**, cada uma em bloco próprio, nesta ordem: definição → Exemplos (uma por linha, com lista) → Sinônimos (uma linha) → Antônimos (uma linha).
+- **Exemplos** são lista de frases, nunca dentro do parágrafo da definição; a etimologia, as observações, a tonicidade e a classe gramatical **nunca** aparecem dentro da seção de exemplos nem compartilham parágrafo com ela.
+- **Seções vazias são ocultas**: se não há sinônimos, antônimos ou etimologia, o app não exibe a seção (nem traço, nem “—” como conteúdo salvo). A ausência é ruído de interface eliminado.
+- **Busca e índice** usam a forma normalizada (sem acento, minúsculas); a exibição usa a forma acentuada original. São duas representações distintas, usadas conforme o contexto — a indexação não altera a grafia visível ao leitor.
+- Todas as informações são indexadas por campo (`word`, `syllables`, `part_of_speech`, `senses[]` com ids estáveis, `etymology`, `discovery`) e aparecem conforme o contexto da tela (verbete, painel, busca, palavra do dia), nunca como texto corrido único.
+
+Relação com o §2: o modelo de autoria (§2) define o que o editor preenche e como revisa; o contrato acima define o que o leitor vê. Os dois devem permanecer coerentes com o esquema real (§8).
 
 ## 3. Regras para cada campo
 
@@ -119,7 +165,7 @@ Os exemplos devem demonstrar os sentidos apresentados. Incluir exemplos adiciona
 - Distinguir origem comprovada, hipótese etimológica e explicação popular.
 - Não inventar raízes, traduções ou caminhos históricos.
 - Não apresentar etimologias controversas como certezas.
-- Se não houver informação segura, usar “Não disponível.”
+- Se não houver informação segura, usar “Não disponível.” no texto de autoria; no JSONL, omitir ou gravar conforme o esquema (ver §2.1).
 
 ### Observações
 Usar somente para informações complementares úteis, como:
@@ -136,7 +182,8 @@ Evitar repetir a definição ou inserir curiosidades sem relevância lexicográf
 - Indicar uma área de conhecimento ou domínio de uso quando isso ajudar a organizar o acervo.
 - Preferir categorias consistentes e reutilizáveis, como Botânica, Zoologia, Linguística, Medicina, Física, Química, Direito, Informática e outras áreas pertinentes.
 - Não criar categorias excessivamente específicas ou diferentes apenas para uma palavra, sem necessidade.
-- Quando não houver categoria temática útil, usar “Não se aplica.”
+- Quando não houver categoria temática útil, usar “Não se aplica.” no texto de autoria; no JSONL, a classificação real vive em `tags`/`discovery`, não em um campo de categoria (ver §2.1 e §8).
+- No acervo atual, o papel de “categoria/área” é desempenhado por `discovery` (classificações de descoberta) e por `tags`.
 
 ## 4. Pesquisa, fontes e verificação
 
@@ -300,7 +347,7 @@ Sempre que uma tarefa envolver conteúdo lexicográfico do Mestre — criação,
 
 Em toda entrega:
 1. preservar o conteúdo existente;
-2. manter o modelo obrigatório e a consistência editorial;
+2. manter a coerência entre o modelo de autoria (§2), o esquema de armazenamento (§8) e o contrato de exibição (§2.4);
 3. verificar os dados de acordo com o esquema real do projeto;
 4. não inventar informações nem declarar verificações não realizadas;
 5. priorizar uma revisão integrada e produtividade sustentável.
