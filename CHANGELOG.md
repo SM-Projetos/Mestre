@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 013: terceira leva de segundas acepções)
+- Enriquecidos **7 verbetes** com **7 acepções** (1.753 → **1.760** no acervo): `abóbada` celeste, `imaterial` (irrelevante), `maciço` (massa rochosa, com `part_of_speech` corrigido); divisões amassadas em `lastro`, `libelo`, `nicho` e `ofício`. Exemplos-placeholder de `ortodoxia` corrigidos.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-013.md`.
+
 ### Modificado — acervo pt-BR (lote 012: segunda leva de segundas acepções)
 - Enriquecidos **16 verbetes** com **16 acepções** (1.737 → **1.753** no acervo): `endossar` (título de crédito), `beatitude` (bem-aventuranças), `capitular` (dividir em capítulos), `ungir` (designar para cargo), `valência` (linguística), `vertigem` (figurado), `vacilar` (informal: errar), entre outras; divisões amassadas em `canônico`, `comensal`, `lapso` e `paliativo`.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).

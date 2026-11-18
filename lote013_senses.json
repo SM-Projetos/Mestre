@@ -1,0 +1,124 @@
+{
+  "pt-BR-abobada": {
+    "sense2": {
+      "definition": "Céu visto como uma cúpula que cobre a terra.",
+      "examples": [
+        "A abóbada celeste já estava povoada de estrelas.",
+        "Do alto do morro, a abóbada do céu parecia se apoiar no mar."
+      ],
+      "synonyms": ["firmamento"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-imaterial": {
+    "sense2": {
+      "definition": "Sem relevância para o caso; irrelevante.",
+      "examples": [
+        "A dúvida é imaterial para o resultado da apuração.",
+        "O comentário foi imaterial e não alterou a decisão."
+      ],
+      "synonyms": ["irrelevante"],
+      "antonyms": ["relevante", "decisivo"]
+    }
+  },
+  "pt-BR-lastro": {
+    "sense1": {
+      "definition": "Peso ou material colocado para dar estabilidade a uma embarcação, veículo ou estrutura.",
+      "examples": [
+        "O navio recebeu lastro antes de zarpar.",
+        "A catraca recebeu lastro para não tombar com o vento."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Base material ou moral que sustenta, dá credibilidade ou fundamenta algo.",
+      "examples": [
+        "A experiência profissional deu lastro às decisões da equipe.",
+        "Sem dados para dar lastro à tese, o artigo foi recusado."
+      ],
+      "synonyms": ["fundamento", "sustentação"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-libelo": {
+    "sense1": {
+      "definition": "Texto em que se acusa ou critica veementemente alguém ou alguma situação.",
+      "examples": [
+        "O jornalista publicou um libelo contra a corrupção.",
+        "O ensaio virou um libelo contra os oportunistas."
+      ],
+      "synonyms": ["panfleto"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Peça formal de acusação em procedimento judicial.",
+      "examples": [
+        "O libelo acusatório foi protocolado no cartório da vara.",
+        "O réu ficou ciente do teor do libelo."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-macico": {
+    "part_of_speech": ["adjetivo", "substantivo masculino"],
+    "sense2": {
+      "definition": "Massa compacta e contínua, especialmente de rocha ou montanha.",
+      "examples": [
+        "Os alpinistas escalaram o maciço montanhoso ao amanhecer.",
+        "O maciço rochoso forma uma muralha natural do vale."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-nicho": {
+    "sense1": {
+      "definition": "Reentrância em parede ou peça de mobiliário, destinada a abrigar objeto ou imagem.",
+      "examples": [
+        "A estatueta ocupou o nicho recém-pintado.",
+        "Um nicho na parede guarda as imagens do oratório."
+      ],
+      "synonyms": ["recesso"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Segmento específico de mercado ou área de atuação.",
+      "examples": [
+        "A empresa encontrou um nicho pouco explorado no mercado local.",
+        "A confeitaria atende um nicho de clientes com restrição alimentar."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-oficio": {
+    "sense1": {
+      "definition": "Trabalho ou atividade profissional; habilidade adquirida pela prática.",
+      "examples": [
+        "Aprendeu o ofício de marceneiro com o avô.",
+        "Domina o ofício de alfaiate desde os dezessete anos."
+      ],
+      "synonyms": ["profissão"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Comunicação formal, geralmente em papel timbrado, entre instituições, órgãos ou autoridades.",
+      "examples": [
+        "O ofício foi protocolado na prefeitura nesta manhã.",
+        "A repartição respondeu ao ofício do deputado em cinco dias."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-ortodoxia": {
+    "sense1": {
+      "examples": [
+        "A doutrina exige ortodoxia em seus princípios fundamentais.",
+        "A ortodoxia econômica orientou as reformas do período."
+      ]
+    }
+  }
+}
