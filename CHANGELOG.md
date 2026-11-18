@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 016: etimologias fundadas, 3ª leva)
+- Preenchida a etimologia de mais **25 verbetes** (127 → **152** com etimologia documentada): `licencioso`, `maleável` (de malleus, "martelo"), `magnânimo`, `moribundo`, `nefasto`, `neófito`, `oblíquo`, `opulência`, `paradoxo`, `perene`, `póstumo`, `simulacro`, `subterfúgio`, `sucinto`, `supérfluo`, `tenacidade`, `translúcido`, entre outras derivações gregas e latinas de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-016.md`.
+
 ### Modificado — acervo pt-BR (lote 015: etimologias fundadas, 2ª leva)
 - Preenchida a etimologia de mais **25 verbetes** (102 → **127** com etimologia documentada): `júbilo`, `jovial` (de Jove/Júpiter), `lacônico` (Lacônia/Esparta), `melancolia` ("bile negra"), `oligarquia`, `pletora`, `quintessência`, `exegese`, `inexorável`, entre outras derivações gregas e latinas de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
