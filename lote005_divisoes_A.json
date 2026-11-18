@@ -1,0 +1,284 @@
+{
+  "pt-BR-abstrato": {
+    "sense1": {
+      "definition": "Que existe como ideia, conceito ou qualidade, sem corresponder diretamente a um objeto material.",
+      "examples": [
+        "Liberdade é um conceito abstrato que admite diferentes interpretações.",
+        "A justiça é um valor abstrato discutido desde a Antiguidade."
+      ]
+    },
+    "sense2": {
+      "definition": "Pouco concreto ou de compreensão difícil.",
+      "examples": [
+        "O texto apresentou argumentos abstratos, sem exemplos práticos.",
+        "A aula ficou abstrata demais para os iniciantes."
+      ],
+      "synonyms": ["difuso", "indefinido"],
+      "antonyms": ["palpável"]
+    }
+  },
+  "pt-BR-acendrado": {
+    "sense1": {
+      "definition": "Que é puro, genuíno ou livre de elementos considerados inferiores.",
+      "examples": [
+        "O ourives separou o ouro acendrado das impurezas.",
+        "A comunidade preservava costumes acendrados das gerações anteriores."
+      ],
+      "synonyms": ["puro", "genuíno"],
+      "antonyms": ["impuro", "falso"]
+    },
+    "sense2": {
+      "definition": "Diz-se de sentimento intenso e sincero.",
+      "examples": [
+        "Ela demonstrava uma amizade acendrada pelos colegas.",
+        "O discurso expressava um patriotismo acendrado."
+      ],
+      "synonyms": ["profundo", "sincero", "ardente"],
+      "antonyms": ["fingido", "superficial"]
+    }
+  },
+  "pt-BR-acerbo": {
+    "sense1": {
+      "definition": "Que apresenta sabor áspero ou muito ácido.",
+      "examples": [
+        "O fruto ainda verde tinha gosto acerbo.",
+        "O suco acerbo fez todos franzir a boca."
+      ],
+      "synonyms": ["áspero", "amargo"],
+      "antonyms": ["suave", "doce"]
+    },
+    "sense2": {
+      "definition": "Severo, mordaz ou doloroso (sentido figurado).",
+      "examples": [
+        "A crítica acerba provocou desconforto entre os participantes.",
+        "Suas palavras acerbas feriram os colegas."
+      ],
+      "synonyms": ["mordaz", "severo"],
+      "antonyms": ["afável", "benigno"]
+    }
+  },
+  "pt-BR-acicate": {
+    "sense1": {
+      "definition": "Instrumento pontiagudo usado para estimular ou incitar um animal.",
+      "examples": [
+        "O condutor manejava o acicate com cuidado.",
+        "O acicate incentivou o animal a seguir pela trilha."
+      ],
+      "synonyms": ["aguilhão", "espora"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Estímulo que impulsiona alguém a agir ou a superar dificuldades (sentido figurado).",
+      "examples": [
+        "O desejo de melhorar serviu de acicate para seus estudos.",
+        "A competição funcionou como acicate para a equipe."
+      ],
+      "synonyms": ["estímulo", "incentivo"],
+      "antonyms": ["desestímulo"]
+    }
+  },
+  "pt-BR-acidia": {
+    "sense1": {
+      "definition": "Estado de abatimento, desânimo ou indiferença que reduz a disposição para agir.",
+      "examples": [
+        "A acídia tomou conta dele durante o longo período de isolamento.",
+        "A acídia o mantinha indiferente até aos próprios interesses."
+      ],
+      "synonyms": ["apatia", "desânimo"],
+      "antonyms": ["ânimo", "diligência"]
+    },
+    "sense2": {
+      "definition": "(Religião) Negligência espiritual, típica da vida monástica.",
+      "examples": [
+        "O autor medieval descreveu a acídia como um obstáculo à vida contemplativa.",
+        "Os monges viam na acídia uma tentação contra a oração."
+      ],
+      "synonyms": [],
+      "antonyms": ["devoção", "diligência"]
+    }
+  },
+  "pt-BR-acolito": {
+    "sense1": {
+      "definition": "Pessoa que auxilia em cerimônias religiosas.",
+      "examples": [
+        "O acólito preparou os objetos usados na celebração.",
+        "O acólito conduziu os fiéis ao altar."
+      ]
+    },
+    "sense2": {
+      "definition": "Seguidor ou auxiliar muito próximo de alguém.",
+      "examples": [
+        "O político chegou acompanhado de seus acólitos.",
+        "Os acólitos do orador defendiam cada frase dele."
+      ],
+      "synonyms": ["seguidor", "sequaz"],
+      "antonyms": ["adversário"]
+    }
+  },
+  "pt-BR-adusto": {
+    "sense1": {
+      "definition": "Que tem aparência ressecada, áspera ou queimada.",
+      "examples": [
+        "A vegetação adusta resistia ao calor do sertão.",
+        "O rosto adusto do camponês denunciava anos de sol."
+      ],
+      "synonyms": ["ressequido", "áspero"],
+      "antonyms": ["viçoso"]
+    },
+    "sense2": {
+      "definition": "Severo ou pouco afável (sentido figurado).",
+      "examples": [
+        "O crítico adotou um tom adusto ao comentar a obra.",
+        "O professor adusto raramente sorria."
+      ],
+      "synonyms": ["severo", "sobrio"],
+      "antonyms": ["afável", "sorridente"]
+    }
+  },
+  "pt-BR-alento": {
+    "sense1": {
+      "definition": "Força, ânimo ou esperança que ajuda alguém a enfrentar uma dificuldade.",
+      "examples": [
+        "A notícia trouxe alento à família preocupada.",
+        "O apoio dos colegas foi seu único alento naqueles meses difíceis."
+      ],
+      "synonyms": ["ânimo", "encorajamento", "consolação"],
+      "antonyms": ["desânimo"]
+    },
+    "sense2": {
+      "definition": "Respiração; fôlego.",
+      "examples": [
+        "Depois da subida, ele recuperou o alento antes de continuar.",
+        "O corredor parou no meio da pista para retomar o alento."
+      ],
+      "synonyms": ["fôlego", "respiração"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-anatema": {
+    "sense1": {
+      "definition": "Condenação ou rejeição solene de uma pessoa, ideia ou prática.",
+      "synonyms": ["condenação", "maldição"],
+      "antonyms": ["aprovação"]
+    },
+    "sense2": {
+      "definition": "(Religião) Excomunhão; condenação solene pronunciada pela Igreja.",
+      "examples": [
+        "O concílio pronunciou o anátema contra os hereges.",
+        "Sob o anátema, o pregador foi afastado da comunidade."
+      ],
+      "synonyms": ["excomunhão"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-baculo": {
+    "sense1": {
+      "definition": "Bastão usado como insígnia de autoridade por bispos e outros dignitários religiosos.",
+      "examples": [
+        "O bispo segurava o báculo durante a procissão.",
+        "O báculo do abade repousava sobre a pedra do altar."
+      ]
+    },
+    "sense2": {
+      "definition": "Apoio ou amparo (sentido figurado).",
+      "examples": [
+        "A experiência do mentor serviu de báculo ao jovem pesquisador.",
+        "Na velhice, a poesia serviu-lhe de báculo."
+      ],
+      "synonyms": ["apoio", "amparo", "arrimo"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-baliza": {
+    "sense1": {
+      "definition": "Marco ou sinal usado para indicar limites, posições ou direção.",
+      "examples": [
+        "As balizas delimitavam a área de treinamento.",
+        "O piloto manobrou entre as balizas do circuito."
+      ],
+      "synonyms": ["marco", "sinal", "limite"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Referência que orienta uma ação (sentido figurado).",
+      "examples": [
+        "A pesquisa estabeleceu balizas claras para a análise.",
+        "Os resultados anteriores serviram de baliza para a nova pesquisa."
+      ],
+      "synonyms": ["referência", "parâmetro"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-beldade": {
+    "sense1": {
+      "definition": "Grande beleza, especialmente a de uma pessoa.",
+      "synonyms": ["beleza", "formosura"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Pessoa considerada muito bela.",
+      "examples": [
+        "A beldade desfilou no salão do palácio.",
+        "A jovem era reconhecida como a beldade da vila."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  },
+  "pt-BR-beligerante": {
+    "sense1": {
+      "definition": "Que participa de uma guerra ou conflito armado.",
+      "examples": [
+        "Os países beligerantes aceitaram discutir um cessar-fogo.",
+        "O tratado foi assinado pelos dois estados beligerantes."
+      ],
+      "synonyms": ["combatente"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Que demonstra disposição agressiva para confrontar.",
+      "examples": [
+        "O tom beligerante da entrevista surpreendeu os participantes.",
+        "Ele tornou-se beligerante assim que o assunto da reforma surgiu."
+      ],
+      "synonyms": ["hostil", "agressivo", "belicoso"],
+      "antonyms": ["pacífico", "conciliador"]
+    }
+  },
+  "pt-BR-bravio": {
+    "sense1": {
+      "definition": "Que é selvagem, indomado ou pouco habituado à presença humana.",
+      "synonyms": ["selvagem", "indômito"],
+      "antonyms": ["manso", "domesticado"]
+    },
+    "sense2": {
+      "definition": "Que revela coragem ou impetuosidade.",
+      "examples": [
+        "O jovem bravio enfrentou os desordeiros sozinho.",
+        "Guardava um temperamento bravio, pronto para revidar qualquer afronta."
+      ],
+      "synonyms": ["impetuoso", "valoroso"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-bruma": {
+    "sense1": {
+      "definition": "Névoa fina que reduz a visibilidade.",
+      "examples": [
+        "A bruma cobria os morros no começo da manhã.",
+        "A bruma da madrugada sumiu com o sol nascente."
+      ],
+      "synonyms": ["névoa", "neblina"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Falta de clareza ou indefinição (sentido figurado).",
+      "examples": [
+        "As lembranças daquele período permaneciam envoltas em bruma.",
+        "Uma bruma de mistério envolvia o caso."
+      ],
+      "synonyms": ["indeterminação", "opacidade"],
+      "antonyms": ["nitidez", "clareza"]
+    }
+  }
+}

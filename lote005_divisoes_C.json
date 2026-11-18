@@ -1,0 +1,317 @@
+{
+  "pt-BR-escandir": {
+    "sense1": {
+      "definition": "Separar e contar as sílabas de um verso para analisar sua métrica.",
+      "examples": [
+        "A professora ensinou a escandir os versos do poema.",
+        "Escandir o verso exige atenção à posição das sílabas tônicas."
+      ],
+      "synonyms": ["metrificar"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Pronunciar pausadamente cada sílaba.",
+      "examples": [
+        "O ator escandiu as palavras para dar ênfase ao texto.",
+        "O locutor escandiu o nome do vencedor, sílaba por sílaba."
+      ],
+      "synonyms": ["silabar"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-escrutinio": {
+    "sense1": {
+      "definition": "Exame minucioso de algo.",
+      "examples": [
+        "O relatório passou pelo escrutínio de especialistas independentes.",
+        "A tese sobreviveu ao escrutínio da banca examinadora."
+      ],
+      "synonyms": ["análise", "averiguação", "exame"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Processo de contagem e verificação de votos em uma eleição.",
+      "examples": [
+        "O escrutínio confirmou o resultado da votação.",
+        "O escrutínio das urnas durou até a madrugada."
+      ],
+      "synonyms": ["apuração"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-fatalidade": {
+    "sense1": {
+      "definition": "Acontecimento grave e geralmente inesperado, que provoca dano ou morte.",
+      "synonyms": ["desgraça", "acidente", "infortúnio"],
+      "antonyms": ["ventura", "felicidade"]
+    },
+    "sense2": {
+      "definition": "Caráter daquilo que parece inevitável.",
+      "examples": [
+        "Ele aceitou a separação com a resignação de quem crê na fatalidade.",
+        "A fatalidade do destino atravessa toda a tragédia grega."
+      ],
+      "synonyms": ["inexorabilidade", "destino"],
+      "antonyms": ["contingência"]
+    }
+  },
+  "pt-BR-fatuo": {
+    "sense1": {
+      "definition": "Que revela vaidade vazia, presunção ou falta de conteúdo.",
+      "examples": [
+        "O discurso fátuo impressionou apenas os mais desatentos.",
+        "O fátuo gabava-se de méritos alheios."
+      ],
+      "synonyms": ["presunçoso", "vaidoso"],
+      "antonyms": ["modesto"]
+    },
+    "sense2": {
+      "definition": "Que é passageiro ou ilusório.",
+      "examples": [
+        "A fama fátua desapareceu em pouco tempo.",
+        "A promessa fátua evaporou na primeira crise."
+      ],
+      "synonyms": ["vão", "ilusório", "efêmero"],
+      "antonyms": ["sólido", "duradouro"]
+    }
+  },
+  "pt-BR-feitio": {
+    "sense1": {
+      "definition": "Forma ou configuração de um objeto.",
+      "examples": [
+        "O artesão reproduziu o feitio tradicional do cesto.",
+        "O feitio da moringa variava de aldeia para aldeia."
+      ],
+      "synonyms": ["forma", "formato", "configuração"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Modo de ser ou temperamento de uma pessoa.",
+      "examples": [
+        "Ela tem um feitio tranquilo e raramente perde a paciência.",
+        "Tem feitio bravo, mas é bonachão no fundo."
+      ],
+      "synonyms": ["temperamento", "gênio", "índole"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-fenecer": {
+    "sense1": {
+      "definition": "Morrer, extinguir-se ou chegar ao fim.",
+      "examples": [
+        "O velho patriarca feneceu ao entardecer.",
+        "A colônia feneceu antes de chegar o inverno."
+      ],
+      "synonyms": ["perecer", "morrer", "extinguir-se"],
+      "antonyms": ["nascer"]
+    },
+    "sense2": {
+      "definition": "Perder gradualmente o vigor.",
+      "examples": [
+        "A planta começou a fenecer durante a estiagem.",
+        "A tradição parecia fenecer, mas foi retomada por novos grupos."
+      ],
+      "synonyms": ["murchar", "definhar"],
+      "antonyms": ["revigorar", "florescer"]
+    }
+  },
+  "pt-BR-ferir": {
+    "sense1": {
+      "definition": "Causar lesão física.",
+      "examples": [
+        "A queda feriu o braço do ciclista.",
+        "O estilhaço feriu o antebraço do vidraceiro."
+      ],
+      "synonyms": ["machucar", "lesionar"],
+      "antonyms": ["curar", "sarar"]
+    },
+    "sense2": {
+      "definition": "Ofender ou provocar sofrimento emocional ou moral.",
+      "examples": [
+        "A observação feriu os sentimentos da colega.",
+        "A ironia feriu o orgulho do anfitrião."
+      ],
+      "synonyms": ["ofender", "magoar", "afrontar"],
+      "antonyms": ["consolar", "reconfortar"]
+    }
+  },
+  "pt-BR-filigrana": {
+    "sense1": {
+      "definition": "Trabalho ornamental delicado feito com fios finos de metal.",
+      "examples": [
+        "A joia foi decorada com filigrana de ouro.",
+        "A bracelete exibia filigrana de prata entrelaçada."
+      ],
+      "synonyms": ["ornamento", "arabesco"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Detalhe ou elemento de grande minúcia.",
+      "examples": [
+        "O restaurador examinou cada filigrana do ornamento.",
+        "O orador enfeitava o discurso com filigranas retóricas."
+      ],
+      "synonyms": ["minúcia", "detalhe"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-flanco": {
+    "sense1": {
+      "definition": "Parte lateral do corpo.",
+      "examples": [
+        "A dor no flanco levou o paciente a procurar atendimento.",
+        "A cota defendia o flanco do guerreiro."
+      ],
+      "synonyms": ["lado", "costado"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Lado de uma formação, grupo, construção ou posição estratégica.",
+      "examples": [
+        "A equipe avançou pelo flanco direito da defesa adversária.",
+        "Os atacantes surpreenderam o inimigo pelo flanco norte."
+      ],
+      "synonyms": ["lateral", "ala"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-fustigar": {
+    "sense1": {
+      "definition": "Golpear repetidamente com vara ou chicote.",
+      "examples": [
+        "A chuva forte fustigava as janelas durante a tempestade.",
+        "O vento fustigava as velas rasgadas."
+      ],
+      "synonyms": ["açoitar", "chicotear", "golpear"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Atacar, criticar ou atormentar insistentemente.",
+      "examples": [
+        "O colunista passou a fustigar a administração em seus artigos.",
+        "A imprensa fustigou o governo durante todo o escândalo."
+      ],
+      "synonyms": ["criticar", "hostilizar", "atormentar"],
+      "antonyms": ["poupar", "lisonjear"]
+    }
+  },
+  "pt-BR-limiar": {
+    "sense1": {
+      "definition": "Parte inferior de uma porta ou entrada.",
+      "examples": [
+        "Ela parou no limiar da sala.",
+        "O gato dormia sobre o limiar da cozinha."
+      ],
+      "synonyms": ["soleira", "umbral"],
+      "antonyms": []
+    },
+    "sense2": {
+      "definition": "Começo ou ponto inicial de algo.",
+      "examples": [
+        "O país estava no limiar de uma transformação política.",
+        "A jovem empresa estava no limiar de sua primeira expansão."
+      ],
+      "synonyms": ["início", "princípio", "despertar"],
+      "antonyms": ["fim", "termo"]
+    },
+    "sense3": {
+      "definition": "Limite a partir do qual ocorre uma mudança; patamar.",
+      "examples": [
+        "A dor superou o limiar suportável.",
+        "O exame mediu o limiar de audição dos participantes."
+      ],
+      "synonyms": ["patamar", "ponto crítico"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-paralelo": {
+    "part_of_speech": ["adjetivo", "substantivo masculino"],
+    "sense1": {
+      "definition": "Que segue direção equidistante de outra linha ou superfície.",
+      "examples": [
+        "As duas avenidas seguem trajetos paralelos.",
+        "Os trilhos são traçados em linhas paralelas."
+      ],
+      "synonyms": ["equidistante"],
+      "antonyms": ["convergente"]
+    },
+    "sense2": {
+      "definition": "Cada uma das linhas imaginárias que cercam a Terra no sentido leste-oeste; paralelo geográfico.",
+      "examples": [
+        "O mapa marca os paralelos a cada dez graus.",
+        "O avião cruzou o paralelo 10 sul ao amanhecer."
+      ],
+      "synonyms": ["latitude"],
+      "antonyms": []
+    },
+    "sense3": {
+      "definition": "Comparação ou semelhança entre elementos.",
+      "examples": [
+        "O artigo traça um paralelo entre os dois poetas.",
+        "Não há paralelo possível entre os casos."
+      ],
+      "synonyms": ["comparação", "similitude"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-sancao": {
+    "sense1": {
+      "definition": "Medida aplicada para punir uma infração ou assegurar o cumprimento de uma regra.",
+      "examples": [
+        "O regulamento prevê sanção para quem descumprir a regra.",
+        "A nova lei fixa sanções para o desmatamento ilegal."
+      ],
+      "synonyms": ["punição", "penalidade"],
+      "antonyms": ["recompensa"]
+    },
+    "sense2": {
+      "definition": "Aprovação formal de uma norma pelo poder competente.",
+      "examples": [
+        "A sanção do projeto ocorreu em cerimônia no palácio.",
+        "Sem sanção do chefe do Executivo, a lei não entra em vigor."
+      ],
+      "synonyms": ["aprovação", "ratificação", "homologação"],
+      "antonyms": ["veto"]
+    }
+  },
+  "pt-BR-segregar": {
+    "sense1": {
+      "definition": "Separar ou isolar pessoas, grupos ou elementos.",
+      "examples": [
+        "A política não deve segregar estudantes por sua origem.",
+        "A lei pôs fim às escolas que segregavam alunos por raça."
+      ],
+      "synonyms": ["isolar", "separar", "apartar"],
+      "antonyms": ["integrar", "misturar"]
+    },
+    "sense2": {
+      "definition": "(Biologia) Produzir e liberar uma substância; secretar.",
+      "examples": [
+        "As glândulas segregam suor para regular a temperatura.",
+        "A planta segrega resina para cicatrizar o ferimento."
+      ],
+      "synonyms": ["secretar", "excretar"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-tempestade": {
+    "sense1": {
+      "definition": "Perturbação atmosférica intensa, geralmente acompanhada de chuva forte, ventos e, às vezes, raios e trovões.",
+      "examples": [
+        "A tempestade interrompeu o fornecimento de energia no bairro.",
+        "A tempestade arrancou telhas do telhado da capela."
+      ],
+      "synonyms": ["temporal", "tormenta", "vendaval"],
+      "antonyms": ["calmaria"]
+    },
+    "sense2": {
+      "definition": "Situação de grande agitação ou conflito (sentido figurado).",
+      "examples": [
+        "A denúncia provocou uma tempestade política no parlamento.",
+        "O anúncio desatou uma tempestade de críticas nas redes."
+      ],
+      "synonyms": ["alvoroço", "convulsão"],
+      "antonyms": ["serenidade", "paz"]
+    }
+  }
+}

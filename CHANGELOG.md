@@ -6,6 +6,13 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 005: divisão de acepções escondidas)
+- Enriquecidos **45 verbetes** com **47 acepções** (1.627 → **1.674** no acervo), dividindo definições que amassavam dois ou três sentidos numa única acepção. Ex.: `sanção` (punição × aprovação formal de norma), `limiar` (soleira × começo × patamar), `paralelo` (adjetivo × paralelo geográfico × comparação), `segregar` (isolar × secretar, biologia), `tempestade` (atmosférica × figurada).
+- Exemplos e sinônimos redistribuídos entre as acepções; novas acepções com 2 exemplos próprios; `part_of_speech` corrigido em `caudal` e `paralelo`.
+- Varredura sistemática identificou 104 candidatos de definição amassada; 45 passaram no critério editorial, dezenas ficam mapeados para os próximos lotes.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-005.md`.
+
 ### Modificado — acervo pt-BR (lote 004: acepções escondidas + acepções novas)
 - Enriquecidos **47 verbetes** com **49 acepções** (1.578 → **1.627** no acervo), em dois tipos de edição:
   - **Divisão de acepções escondidas** (32 verbetes): definições que amassavam dois sentidos numa única acepção ("também pode significar…", "por extensão…", "em sentido figurado…") foram separadas em acepções numeradas, cada uma com definição, exemplos, sinônimos e antônimos próprios. Ex.: `abrigar`, `benigno` (geral × medicina), `definição` (conceituação × conclusão × nitidez), `flagelo` (calamidade × instrumento de punição), `patrimônio` (bens × legado cultural), `trágico` (funesto × relativo à tragédia).
