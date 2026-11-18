@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 015: etimologias fundadas, 2ª leva)
+- Preenchida a etimologia de mais **25 verbetes** (102 → **127** com etimologia documentada): `júbilo`, `jovial` (de Jove/Júpiter), `lacônico` (Lacônia/Esparta), `melancolia` ("bile negra"), `oligarquia`, `pletora`, `quintessência`, `exegese`, `inexorável`, entre outras derivações gregas e latinas de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-015.md`.
+
 ### Modificado — acervo pt-BR (lote 014: etimologias fundadas, 1ª leva)
 - Preenchida a etimologia de **30 verbetes** (72 → **102** verbetes com etimologia documentada), com derivações gregas e latinas de alta confiança: `afável`, `aforismo`, `anátema`, `astenia`, `bucólico`, `cacofonia`, `clemência`, `demagogia`, `efêmero`, `eufemismo`, `fascínio`, `gregário`, `hegemonia`, `idiossincrasia`, entre outras. Verbetes de origem incerta permanecem sem etimologia de propósito.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
