@@ -6,6 +6,12 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — acervo pt-BR (lote 009: expressões populares)
+- Acervo de expressões idiomáticas ampliado de 2 (dados de semeadura) para **33 expressões brasileiras atestadas** e de uso corrente, cada uma com significado, 2 exemplos, região ("Brasil") e contexto ("coloquial"). Ex.: `engolir sapo`, `cair a ficha`, `pisar em ovos`, `santo do pau oco`, `tempestade em copo d'água`, `botar a boca no trombone`.
+- Os registros de semeadura (`quebrar um galho`, `pé de meia`) foram substituídos; poderão reingressar em lote futuro com edição completa.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado com 33 expressões) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-009.md`.
+
 ### Modificado — acervo pt-BR (lote 008: tags de descoberta)
 - Preenchido o campo `discovery` de **479 verbetes** (antes: 0), ativando o conteúdo das seções da tela inicial ("Palavras pouco conhecidas", "Palavras curiosas", "Palavra do dia" e "Explorar palavras"): 253 elegíveis a palavra do dia (critério estrutural: 2+ acepções revisadas), 124 pouco conhecidas, 71 de vocabulário especializado, 17 regionalismos, 16 arcaísmos, 13 curiosas e 11 com etimologia interessante documentada.
 - Classificação manual e justificada, conforme o EDITORIAL_GUIDE.md (§10.1); nenhuma marcação automática.
