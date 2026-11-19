@@ -35,3 +35,6 @@ rustc-ice-*.txt
 # Python
 __pycache__/
 *.pyc
+
+# Scripts temporarios de auditoria/revisao (nao versionar)
+_*.py
