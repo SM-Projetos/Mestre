@@ -4,11 +4,11 @@
   "variant": "Português brasileiro",
   "package_version": "0.1.0",
   "entry_count": 1403,
-  "expression_count": 58,
+  "expression_count": 60,
   "schema_version": 2,
-  "updated_at": "2026-11-19T01:51:54Z",
+  "updated_at": "2026-11-19T16:47:33Z",
   "integrity": {
     "algorithm": "sha256",
-    "database": "7497d84fea132108e63f80fd1bdde3566f1d2d3f48f514c7c7c9aaa9ead95f75"
+    "database": "6ca48793991411de1ccaf339fe8ca5f069b6e8e92c2ad21b80ac95ba941f64bf"
   }
 }

@@ -6,6 +6,16 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Adicionado — acervo pt-BR (lote 035: reingresso das expressões de semeadura)
+- As duas expressões removidas do acervo de semeadura no lote 009 (`quebrar um galho`, `pé de meia`) reingressam com edição completa (significado objetivo, 2 exemplos próprios, região "Brasil", contexto "coloquial"). Total de expressões: 58 → **60**.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-035-036.md`.
+
+### Modificado — acervo pt-BR (lote 036: quarta rodada de tags de descoberta)
+- **20 verbetes** receberam tags acrescentadas (de 31 localizadas; 11 já cobertas): 21 marcações `pouco_conhecida` (ex.: `canícula`, `facínora`, `enlevo`, `loquaz`), 8 `vocabulário_especializado` (ex.: `cabotagem`, `equidade`, `exegese`, `falácia`, `necrópole`), 2 `curiosa` (`imbróglio`, `nimbo`). Candidata `pleonasmo` descartada por inexistência. Cobertura de `discovery`: 718 → **755 verbetes**. Marcação apenas aditiva; nada removido.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-035-036.md`.
+
 ### Modificado — acervo pt-BR (lote 034: etimologias fundadas, 14ª leva)
 - Preenchida a etimologia de mais **18 verbetes** (394 → **412** com etimologia documentada): `filigrana` (filum + granum), `manifesto` (manus + festus), `lapso` (labi), `fátuo` (lat. fatuus), `ficção`, `efervescência`, `quimera/quimérico` (Chímaira, "cabra"), `harmonia`, `xote` (Schottisch), `lacuna`, `ludíbrio`, `imaginar`, entre outras de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
