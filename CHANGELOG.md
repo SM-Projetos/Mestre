@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 028: tag estrutural `palavra_do_dia_elegivel`)
+- 103 verbetes marcados com `palavra_do_dia_elegivel` (270 → **373 elegíveis**, todos os verbetes com ≥2 acepções revisadas). Cobertura de `discovery`: 646 → **718 verbetes** com ≥1 tag. Marcação apenas aditiva; tags existentes preservadas.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-028.md`.
+
 ### Adicionado — acervo pt-BR (lote 027: expressões populares, 2ª leva)
 - Acervo de expressões idiomáticas ampliado de 33 para **58**: `colocar a mão no fogo`, `chutar o balde`, `fazer cera`, `bater as botas` (informal), `cuca fresca`, `dor de cotovelo`, `quebrar a cara`, `cair no conto do vigário`, `virar o jogo`, `sair pela tangente`, `fazer ouvidos de mercador`, `tomar vergonha na cara`, `dar a mão à palmatória`, `fazer figa`, `deitar e rolar`, entre outras de uso corrente.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado com 58 expressões) e `cargo test` (42 testes verdes).
