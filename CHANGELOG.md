@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 030: etimologias fundadas, 11ª leva)
+- Preenchida a etimologia de mais **27 verbetes** (326 → **353** com etimologia documentada): `xampu` (hindi, pelo inglês), `xale` (persa), `zumbi` (quimbundo), `zero` (árabe ṣifr), `zircão` (persa/árabe), `zepelim` (Zeppelin), `xenófobo`/`xenofilia` (xénos), `xilofone`, `xisto`, `zéfiro`, `vertiginoso` (vertigo), entre outras de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-030.md`.
+
 ### Modificado — acervo pt-BR (lote 029: terceira rodada de tags de descoberta)
 - **29 verbetes** receberam tags acrescentadas (de 36 palavras no plano, todas localizadas; 7 já possuíam a tag): 17 marcações `pouco_conhecida` (ex.: `grácil`, `judicioso`, `nobilitar`, `ofuscamento`), 15 `vocabulário_especializado` (ex.: `desídia` jurídico, `acuidade` oftalmológica, `holístico` medicina, `quórum` jurídico), 4 `curiosa` (`oxímoro`, `paradoxo`, `caricato`, `sortilégio`). Marcação apenas aditiva; nada removido.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
