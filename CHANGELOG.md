@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 029: terceira rodada de tags de descoberta)
+- **29 verbetes** receberam tags acrescentadas (de 36 palavras no plano, todas localizadas; 7 já possuíam a tag): 17 marcações `pouco_conhecida` (ex.: `grácil`, `judicioso`, `nobilitar`, `ofuscamento`), 15 `vocabulário_especializado` (ex.: `desídia` jurídico, `acuidade` oftalmológica, `holístico` medicina, `quórum` jurídico), 4 `curiosa` (`oxímoro`, `paradoxo`, `caricato`, `sortilégio`). Marcação apenas aditiva; nada removido.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-029.md`.
+
 ### Modificado — acervo pt-BR (lote 028: tag estrutural `palavra_do_dia_elegivel`)
 - 103 verbetes marcados com `palavra_do_dia_elegivel` (270 → **373 elegíveis**, todos os verbetes com ≥2 acepções revisadas). Cobertura de `discovery`: 646 → **718 verbetes** com ≥1 tag. Marcação apenas aditiva; tags existentes preservadas.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
