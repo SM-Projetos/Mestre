@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 034: etimologias fundadas, 14ª leva)
+- Preenchida a etimologia de mais **18 verbetes** (394 → **412** com etimologia documentada): `filigrana` (filum + granum), `manifesto` (manus + festus), `lapso` (labi), `fátuo` (lat. fatuus), `ficção`, `efervescência`, `quimera/quimérico` (Chímaira, "cabra"), `harmonia`, `xote` (Schottisch), `lacuna`, `ludíbrio`, `imaginar`, entre outras de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-034.md`.
+
 ### Modificado — acervo pt-BR (lote 033: etimologias fundadas, 13ª leva)
 - Preenchida a etimologia de mais **17 verbetes** (377 → **394** com etimologia documentada): `escrúpulo` (scrupulus, "pedrinha"), `hagiografia` (hágios + gráphein), `holofote` (hólos + phōs), `florescer` (flos), `flagelo` (flagrum), `fissura`, `elucubração` (elucubrare), `endossar`, `sarcófago` (sarkophágus), `laborioso`, `legítimo`, entre outras derivações de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
