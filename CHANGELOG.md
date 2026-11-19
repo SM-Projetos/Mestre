@@ -6,6 +6,12 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 037: Portões A e B da revisão; 589 segundos exemplos)
+- **Portão A** (auditoria mecânica do §6) encontrou 598 falhas e as corrigiu: 6 sílabas divergentes corrigidas (ex.: `estigma` → es-tig-ma), 3 etimologias-marcador removidas por omissão (`acicate`, `bitola`, `cabal`), e **589 segundos exemplos escritos à mão** para acepções que tinham apenas 1 (letras M→Z; 45 + 185 + 94 + 134 + 131 = 589). Portão final: **1.403 verbetes auditados, 0 falhas**. `aguilhão-1`: exemplo figurado indevido na acepção literal, substituído por literal.
+- **Portão B** (revisão integrada por leitura) aplicado na **letra A**: 55 verbetes lidos na íntegra; 1 ajuste (`aguilhão-1`); **55 verbetes promovidos para `reviewed`**. As demais letras seguem `draft` até seus Portões B.
+- Validações executadas: `python3 _gate_a.py` (0 falhas), `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-037.md`.
+
 ### Adicionado — acervo pt-BR (lote 035: reingresso das expressões de semeadura)
 - As duas expressões removidas do acervo de semeadura no lote 009 (`quebrar um galho`, `pé de meia`) reingressam com edição completa (significado objetivo, 2 exemplos próprios, região "Brasil", contexto "coloquial"). Total de expressões: 58 → **60**.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
