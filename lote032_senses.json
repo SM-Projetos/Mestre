@@ -1,0 +1,94 @@
+{
+  "pt-BR-aguilhao": {
+    "sense1": {
+      "definition": "Ponta rígida e geralmente perfurante de certos animais ou plantas."
+    }
+  },
+  "pt-BR-alicerce": {
+    "sense1": {
+      "definition": "Base estrutural que sustenta uma construção."
+    }
+  },
+  "pt-BR-baluarte": {
+    "sense1": {
+      "definition": "Estrutura defensiva saliente de uma fortificação."
+    }
+  },
+  "pt-BR-valencia": {
+    "sense1": {
+      "definition": "Capacidade de combinação de um átomo ou grupo químico, expressa pelo número de ligações que pode estabelecer."
+    }
+  },
+  "pt-BR-macico": {
+    "sense1": {
+      "definition": "Que é compacto, denso ou formado por uma massa sólida."
+    }
+  },
+  "pt-BR-tecelagem": {
+    "sense1": {
+      "definition": "Processo ou atividade de entrelaçar fios para formar tecidos."
+    }
+  },
+  "pt-BR-cedico": {
+    "sense1": {
+      "definition": "Que está muito repetido, gasto pelo uso ou já não apresenta novidade."
+    }
+  },
+  "pt-BR-fervor": {
+    "sense1": {
+      "definition": "Entusiasmo intenso e dedicação ardorosa."
+    }
+  },
+  "pt-BR-microbio": {
+    "sense1": {
+      "definition": "Organismo microscópico, como uma bactéria ou um protozoário."
+    }
+  },
+  "pt-BR-obnoxio": {
+    "sense1": {
+      "definition": "Que está sujeito a algo ou dele depende."
+    }
+  },
+  "pt-BR-lacuna": {
+    "sense1": {
+      "definition": "Espaço vazio ou falta de algo que deveria estar presente."
+    },
+    "sense3": {
+      "definition": "Em um texto ou conhecimento, omissão ou insuficiência.",
+      "examples": [
+        "Há uma lacuna entre o capítulo dois e o três do relatório.",
+        "O texto revela lacunas graves na formação do autor."
+      ],
+      "synonyms": ["omissão"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-lapidar": {
+    "sense2": {
+      "definition": "Relativo a inscrição gravada em pedra."
+    },
+    "sense3": {
+      "definition": "Conciso, preciso e expressivo (por extensão).",
+      "examples": [
+        "O autor é lapidar em poucas linhas.",
+        "Uma frase lapidar encerra a peça."
+      ],
+      "synonyms": ["conciso", "incisivo"],
+      "antonyms": []
+    }
+  },
+  "pt-BR-zumbi": {
+    "sense1": {
+      "definition": "Figura lendária ou ficcional de pessoa morta que retorna à vida, geralmente sem vontade própria."
+    },
+    "sense2": {
+      "definition": "No vodu, pessoa submetida a controle sobrenatural.",
+      "examples": [
+        "Na crença vodu, o feiticeiro podia transformar um homem em zumbi.",
+        "Os trabalhadores fugiam com medo de virar zumbi do feiticeiro."
+      ],
+      "synonyms": [],
+      "antonyms": []
+    }
+  }
+}
