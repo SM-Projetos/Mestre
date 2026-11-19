@@ -6,9 +6,9 @@
   "entry_count": 1403,
   "expression_count": 60,
   "schema_version": 2,
-  "updated_at": "2026-11-19T23:31:02Z",
+  "updated_at": "2026-11-19T23:31:39Z",
   "integrity": {
     "algorithm": "sha256",
-    "database": "83210a8bc5964d36f6ed87f347dd1a514824338cc6f0ea56b0e1677a15599402"
+    "database": "85a7d1498376d5a0ce73328a116f81f4bc7dc39950ce0c108b6896470f579677"
   }
 }
