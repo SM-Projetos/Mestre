@@ -6,6 +6,11 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [não lançado]
 
+### Modificado — acervo pt-BR (lote 031: etimologias fundadas, 12ª leva)
+- Preenchida a etimologia de mais **24 verbetes** (353 → **377** com etimologia documentada): `hecatombe` (hekatómbē), `hermético` (Hermes Trismegisto, pela alquimia), `hipótese` (hypóthesis), `hégira` (árabe hijra), `herético` (haíresis), `ilícito`, `juízo`, `obtuso`, `nauseante`, `nacarado`, `abundância`, entre outras de alta confiança.
+- Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
+- Registro detalhado em `SOURCE_AUDIT_LOTE-031.md`.
+
 ### Modificado — acervo pt-BR (lote 030: etimologias fundadas, 11ª leva)
 - Preenchida a etimologia de mais **27 verbetes** (326 → **353** com etimologia documentada): `xampu` (hindi, pelo inglês), `xale` (persa), `zumbi` (quimbundo), `zero` (árabe ṣifr), `zircão` (persa/árabe), `zepelim` (Zeppelin), `xenófobo`/`xenofilia` (xénos), `xilofone`, `xisto`, `zéfiro`, `vertiginoso` (vertigo), entre outras de alta confiança.
 - Validações executadas: `python3 -m tools.validate_entries pt-BR` (sem problemas), `python3 -m tools.check_duplicates pt-BR` (0 duplicatas), `python3 -m tools.build_database pt-BR` (banco regenerado) e `cargo test` (42 testes verdes).
